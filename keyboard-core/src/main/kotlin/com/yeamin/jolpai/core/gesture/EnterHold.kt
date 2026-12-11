@@ -1,5 +1,6 @@
 package com.yeamin.jolpai.core.gesture
 
+import com.yeamin.jolpai.bangla.BanglaChars
 import com.yeamin.jolpai.core.model.KeyAction
 import com.yeamin.jolpai.core.model.Panel
 import java.text.BreakIterator
@@ -148,6 +149,10 @@ object SlideSelection {
             val next = if (chars > 0) graphemes.following(at) else graphemes.preceding(at)
             if (next == BreakIterator.DONE) return at
             at = next
+            // The host JDK's grapheme breaks split a Bangla letter from its kar (ম|ি), so a
+            // slide would stop mid-letter. Keep going over the kar/hasanta that belong to it.
+            if (chars > 0) while (at < text.length && (BanglaChars.isKar(text[at]) || text[at] == BanglaChars.HASANTA)) at++
+            else while (at > 0 && (BanglaChars.isKar(text[at - 1]) || text[at - 1] == BanglaChars.HASANTA)) at--
         }
         return at
     }
