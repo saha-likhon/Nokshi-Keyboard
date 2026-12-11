@@ -52,6 +52,7 @@ class LayoutFactory(
                 LayoutId.AVRO -> qwerty(LayoutId.AVRO, shifted, field, enter)
                 LayoutId.NATIONAL -> national(shifted, field, enter)
                 LayoutId.PROBHAT -> probhat(shifted, field, enter)
+                LayoutId.GBOARD -> gboard(shifted, field, enter)
                 LayoutId.SANSKRIT -> sanskrit(shifted, field, enter)
             }
             KeyboardPage.SYMBOLS -> symbols(id, field, enter)
@@ -147,6 +148,52 @@ class LayoutFactory(
         val digits = if (numberRow) listOf(KeyRow(BANGLA_DIGITS.mapIndexed { i, d -> textKey(d.toString(), listOf(DIGITS[i].toString())) })) else emptyList()
         // The grid is 12 keys wide: the space bar takes the two extra units.
         return KeyboardLayout(digits + rows.map { KeyRow(it) } + bottomRow(LayoutId.PROBHAT, field, enter, "?১২৩", KeyboardPage.SYMBOLS, extraSpace = 2f))
+    }
+
+    // ---------------------------------------------------------------- Gboard "বাংলা (বাংলাদেশ)"
+
+    /**
+     * Gboard's "বাংলা (বাংলাদেশ)" (v1.0.3, update list #1): the layout Likhon's sister uses,
+     * copied from her screenshot — 10 keys wide, alphabetical rows (vowels, then the consonants
+     * in varnamala order), delete at the end of row 5. Two keys show a dotted circle in the
+     * label (◌্য, ◌ঁ) but type the bare sign, so [GboardKeyMap.typed] strips it for the action.
+     * Shift is derived, not screenshotted: the vowel row shifts to the vowel signs (া ি ী ু ূ
+     * ৃ ে ৈ ো ৌ), and each consonant shifts to the next letter in its row (ক→খ, গ→ঘ, চ→ছ …,
+     * like National/Probhat's unaspirated→aspirated pairs); the last key of a row shifts to its
+     * National partner (ঞ→ং, ষ→স, ঁ→ঃ). Long-press is verified from her screen recording:
+     * a consonant offers its vowel-sign forms, a vowel offers the whole vowel row.
+     */
+    private fun gboard(shifted: Boolean, field: FieldInfo, enter: Key): KeyboardLayout {
+        val primary = if (shifted) GboardKeyMap.SHIFT else GboardKeyMap.NORMAL
+        val other = if (shifted) GboardKeyMap.NORMAL else GboardKeyMap.SHIFT
+        val rows = primary.indices.map { r ->
+            val keys = primary[r].indices.map { k ->
+                val label = primary[r][k]
+                val typedLabel = GboardKeyMap.typed(label)
+                // The corner letter is the other layer's key. Row 5 shifts like the
+                // others: each key shifts to the next letter in its row (স→হ, …, ৎ→◌্য,
+                // ◌্য→ক্ষ, ক্ষ→◌ঁ, ঁ→ঃ), so every letter key shows a corner letter.
+                val hint = other[r][k].takeIf { it != label }
+                val digit = if (r == 0 && !numberRow) BANGLA_DIGITS[k].toString() else null
+                // Long-press: the corner letter first, then the other shift state, the digit,
+                // then the key's extras (vowel-sign forms for a consonant, the vowel row for
+                // a vowel). Popup labels stay as shown; their actions type the bare string.
+                val choices = (listOfNotNull(hint, other[r][k], digit) + GboardKeyMap.EXTRAS[typedLabel].orEmpty())
+                    .distinct()
+                    .filter { it != label }
+                Key(
+                    label, KeyAction.Text(typedLabel), hint = hint,
+                    popup = choices.map { PopupItem(it, KeyAction.Text(GboardKeyMap.typed(it))) },
+                )
+            }
+            when (r) {
+                2 -> listOf(shiftKey()) + keys + deleteKey()
+                4 -> keys + deleteKey()
+                else -> keys
+            }
+        }
+        val digits = if (numberRow) listOf(KeyRow(BANGLA_DIGITS.mapIndexed { i, d -> textKey(d.toString(), listOf(DIGITS[i].toString())) })) else emptyList()
+        return KeyboardLayout(digits + rows.map { KeyRow(it) } + bottomRow(LayoutId.GBOARD, field, enter, "?১২৩", KeyboardPage.SYMBOLS))
     }
 
     // ---------------------------------------------------------------- Sanskrit (संस्कृत)
@@ -595,6 +642,70 @@ object ProbhatKeyMap {
         "্" to listOf("্র", "্য", "ৎ"),
         "ঁ" to listOf("ং"),
     )
+}
+
+/**
+ * Gboard's "বাংলা (বাংলাদেশ)" (v1.0.3): the five rows from Likhon's sister's screenshot,
+ * verified key by key (row 5's last three keys confirmed from the zooms: ্‌য, ক্ষ, ঁ — the
+ * earlier "ঋ" reading was wrong). Labels carry a dotted circle for the two bare signs
+ * (◌্য, ◌ঁ); [typed] strips it, because the key must type the sign itself.
+ *
+ * Long-press (from her screen recording): a consonant offers its nine vowel-sign forms
+ * (e.g. ণ → ণা ণি ণী ণু ণূ ণে ণৈ ণো ণৌ); a vowel offers the whole vowel row. SHIFT was not
+ * in the screenshot: the vowel row shifts to the vowel signs, consonants to the next letter
+ * in their row (see [Layouts.gboard]).
+ */
+object GboardKeyMap {
+    /** Display labels; "◌্য" and "◌ঁ" show a dotted circle, the typed string does not. */
+    val NORMAL: List<List<String>> = listOf(
+        listOf("অ", "আ", "ই", "ঈ", "উ", "ঊ", "এ", "ঐ", "ও", "ঔ"),
+        listOf("ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ"),
+        listOf("ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন"),
+        listOf("প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ"),
+        listOf("স", "হ", "ড়", "ঢ়", "য়", "ৎ", "◌্য", "ক্ষ", "◌ঁ"),
+    )
+    val SHIFT: List<List<String>> = listOf(
+        listOf("া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ"),
+        listOf("খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ", "ং"),
+        listOf("ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং"),
+        listOf("ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"),
+        listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "◌্য", "ক্ষ", "◌ঁ", "ঃ"),
+    )
+
+    /** What a display label types: the dotted circle is only for show. */
+    fun typed(label: String): String = when (label) {
+        "◌্য" -> "্য"
+        "◌ঁ" -> "ঁ"
+        else -> label
+    }
+
+    private val VOWELS = listOf("অ", "আ", "ই", "ঈ", "উ", "ঊ", "এ", "ঐ", "ও", "ঔ")
+    private val VOWEL_SIGNS = listOf("া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ")
+    /** The nine signs a consonant takes on long-press — as in the recording, no ৃ form. */
+    private val CONSONANT_SIGNS = listOf("া", "ি", "ী", "ু", "ূ", "ে", "ৈ", "ো", "ৌ")
+
+    /** The consonants that take vowel-sign forms on long-press (row 5's ৎ, ্‌য, ক্ষ, ঁ do not). */
+    private val CONSONANTS = listOf(
+        "ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ",
+        "ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন",
+        "প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ",
+        "স", "হ", "ড়", "ঢ়", "য়",
+    )
+
+    /** Long-press choices after the corner letter, the other shift state and the digit. */
+    val EXTRAS: Map<String, List<String>> = buildMap {
+        // A vowel offers the whole vowel row; a consonant its nine vowel-sign forms.
+        VOWELS.forEach { put(it, VOWELS) }
+        CONSONANTS.forEach { c -> put(c, CONSONANT_SIGNS.map { c + it }) }
+        // The phala letters, as on National/Probhat — after the vowel-sign forms.
+        put("র", (CONSONANT_SIGNS.map { "র$it" } + listOf("্র", "র্", "র‍্য")))
+        put("য", (CONSONANT_SIGNS.map { "য$it" } + listOf("্য")))
+        put("ত", (CONSONANT_SIGNS.map { "ত$it" } + listOf("ৎ")))
+        // The signs themselves: ৃ gives its full vowel, ঁ its partners, ্‌য its letter.
+        put("ৃ", listOf("ঋ"))
+        put("ঁ", listOf("ং", "ঃ"))
+        put("্য", listOf("য"))
+    }
 }
 
 /**
