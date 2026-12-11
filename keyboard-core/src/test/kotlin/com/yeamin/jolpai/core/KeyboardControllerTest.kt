@@ -98,11 +98,17 @@ class KeyboardControllerTest {
     }
 
     @Test fun `next layout cycles and is reported`() {
+        // Sanskrit joined the default cycle in v1.0.2 (DEFAULT_ENABLED is English, Avro,
+        // National, Sanskrit), so the cycle is four long now — the old three-long
+        // expectation was stale, not a bug in the cycling itself.
         key(KeyAction.NextLayout)
         assertEquals(LayoutId.AVRO, controller.state.value.layoutId)
         key(KeyAction.NextLayout)
         assertEquals(LayoutId.NATIONAL, controller.state.value.layoutId)
         assertEquals(listOf(LayoutId.AVRO, LayoutId.NATIONAL), chosen)
+        key(KeyAction.NextLayout)
+        assertEquals(LayoutId.SANSKRIT, controller.state.value.layoutId)
+        assertEquals(listOf(LayoutId.AVRO, LayoutId.NATIONAL, LayoutId.SANSKRIT), chosen)
         key(KeyAction.NextLayout)
         assertEquals(LayoutId.ENGLISH, controller.state.value.layoutId)
     }

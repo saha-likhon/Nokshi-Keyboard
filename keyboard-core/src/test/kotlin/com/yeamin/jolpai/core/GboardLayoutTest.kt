@@ -36,7 +36,7 @@ class GboardLayoutTest {
         assertEquals(listOf("ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ"), l.labels(1))
         assertEquals(listOf("⇧", "ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "⌫"), l.labels(2))
         assertEquals(listOf("প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ"), l.labels(3))
-        assertEquals(listOf("স", "হ", "ড়", "ঢ়", "য়", "ৎ", "◌্য", "ক্ষ", "◌ঁ", "⌫"), l.labels(4))
+        assertEquals(listOf("স", "হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ", "⌫"), l.labels(4))
     }
 
     @Test fun `shifted letters are the vowel signs and the next letter in each row`() {
@@ -45,7 +45,7 @@ class GboardLayoutTest {
         assertEquals(listOf("খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ", "ং"), l.labels(1))
         assertEquals(listOf("⇧", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং", "⌫"), l.labels(2))
         assertEquals(listOf("ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"), l.labels(3))
-        assertEquals(listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "◌্য", "ক্ষ", "◌ঁ", "ঃ", "⌫"), l.labels(4))
+        assertEquals(listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ", "ঃ", "⌫"), l.labels(4))
     }
 
     @Test fun `corners show the shifted letter, except the three keys that do not shift`() {
@@ -55,13 +55,13 @@ class GboardLayoutTest {
         assertEquals(listOf(null, "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং", null), l.hints(2))
         assertEquals(listOf("ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"), l.hints(3))
         // Row 5 shifts like the others: each key shifts to the next letter in its
-        // row (স→হ, …, ৎ→◌্য, ◌্য→ক্ষ, ক্ষ→◌ঁ, ঁ→ঃ), so every key shows a corner letter.
-        assertEquals(listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "◌্য", "ক্ষ", "◌ঁ", "ঃ", null), l.hints(4))
+        // row (স→হ, …, ৎ→্‌য, ্‌য→ক্ষ, ক্ষ→ঁ, ঁ→ঃ), so every key shows a corner letter.
+        assertEquals(listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ", "ঃ", null), l.hints(4))
     }
 
-    @Test fun `the dotted-circle labels type the bare sign`() {
-        assertEquals(KeyAction.Text("্য"), gboard().key("◌্য").action)
-        assertEquals(KeyAction.Text("ঁ"), gboard().key("◌ঁ").action)
+    @Test fun `the bare sign keys type the sign, with no dotted circle anywhere`() {
+        assertEquals(KeyAction.Text("্য"), gboard().key("্য").action)
+        assertEquals(KeyAction.Text("ঁ"), gboard().key("ঁ").action)
         assertEquals(KeyAction.Text("ক্ষ"), gboard().key("ক্ষ").action)
         // No popup ever types a dotted circle either.
         val typed = (gboard().rows + gboard(shifted = true).rows).flatMap { it.keys }
@@ -87,7 +87,7 @@ class GboardLayoutTest {
         // The key itself (অ) is not in its own popup; the other nine vowels are.
         assertTrue(listOf("আ", "ই", "ঈ", "উ", "ঊ", "এ", "ঐ", "ও", "ঔ").all { it in a })
         assertTrue("ঋ" in gboard(shifted = true).key("ৃ").popup.map { it.label })
-        assertTrue("য" in gboard().key("◌্য").popup.map { it.label })
+        assertTrue("য" in gboard().key("্য").popup.map { it.label })
     }
 
     @Test fun `top row holds the Bangla digits on long-press`() {
