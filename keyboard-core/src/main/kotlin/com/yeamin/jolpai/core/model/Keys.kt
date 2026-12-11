@@ -244,6 +244,13 @@ enum class LayoutId(
     /** Probhat (প্রভাত), the fixed Bangla layout of the free-software world (xkb `bd(probhat)`). */
     PROBHAT("bn-probhat", "বাংলা (প্রভাত)", "প্রভাত"),
 
+    /**
+     * Gboard's "বাংলা (বাংলাদেশ)" — the fixed Bangla layout Likhon's sister uses in Gboard
+     * (v1.0.3, update list #1). Alphabetical rows, not QWERTY positions; space bar says "বাংলা".
+     * NOT named "Gboard" anywhere in the UI.
+     */
+    GBOARD("bn-gboard", "বাংলা (বাংলাদেশ)", "বাংলা"),
+
     /** Sanskrit (সংস্কৃত) in Devanagari: a fixed layout like জাতীয়, with its own key map. */
     SANSKRIT("sa-devanagari", "সংস্কৃত", "সংস্কৃত");
 
@@ -251,7 +258,7 @@ enum class LayoutId(
     val spaceLabel: String get() = if (this == ENGLISH) displayName else shortLabel
 
     /** A fixed Bangla layout (each key types a Bangla letter): Bangla symbol pages, digits and labels. */
-    val isFixedBangla: Boolean get() = this == NATIONAL || this == PROBHAT
+    val isFixedBangla: Boolean get() = this == NATIONAL || this == PROBHAT || this == GBOARD
 
     /** A fixed Indic layout (Bangla or Sanskrit): its own symbol pages, digits and labels. */
     val isFixedIndic: Boolean get() = isFixedBangla || this == SANSKRIT
