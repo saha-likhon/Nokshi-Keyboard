@@ -171,8 +171,23 @@ class ClipboardRepository @Inject constructor(
     suspend fun addPacksOnce() = withContext(Dispatchers.IO) {
         val prefs = context.getSharedPreferences(PACK_PREFS, Context.MODE_PRIVATE)
         if (prefs.getInt(PACK_VERSION_KEY, 0) >= PACK_VERSION) return@withContext
+        mergeSanskritPackIntoSanatani()
         addSnippets(SnippetPack.entries.flatMap { it.items })
         prefs.edit().putInt(PACK_VERSION_KEY, PACK_VERSION).apply()
+    }
+
+    /**
+     * v3: the সংস্কৃত pack merged into সনাতনী (one category, 36 items). On an install that
+     * already has the old packs, drop the six Devanagari twins the new Bengali-script mantras
+     * replace, and move the three remaining Devanagari mantras into সনাতনী — otherwise the
+     * old pack would linger beside the new one and its shortcuts would block the new ones.
+     */
+    private suspend fun mergeSanskritPackIntoSanatani() {
+        val droppedShortcuts = setOf("@om", "@shanti", "@gayatri", "@mrityunjay", "@ganesh", "@lokah")
+        snippetDao.all().forEach { s ->
+            if (s.shortcut in droppedShortcuts) snippetDao.delete(s.id)
+            else if (s.category == "sanskrit") snippetDao.update(s.copy(category = SnippetCategory.SANATANI.storageKey))
+        }
     }
 
     private val packLock = kotlinx.coroutines.sync.Mutex()
@@ -187,7 +202,7 @@ class ClipboardRepository @Inject constructor(
         private const val PACK_PREFS = "snippet_packs"
         private const val PACK_VERSION_KEY = "added_version"
         /** Raise when packs gain items that existing installs should get too. */
-        private const val PACK_VERSION = 2
+        private const val PACK_VERSION = 3
         const val MAX_TEXT_CHARS = 50_000
         private const val SHARE_DIR = "clip-share"
         const val CODE_LIFETIME_MS = 60_000L

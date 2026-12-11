@@ -6,9 +6,10 @@ import com.yeamin.jolpai.data.SnippetCategory
 data class PackSnippet(val title: String, val text: String, val shortcut: String, val category: SnippetCategory)
 
 /**
- * Ready-made snippets people use every day: Islamic greetings and everyday messages, in Bangla
- * and English. Both packs are added once on their own (see [ClipboardRepository.addPacksOnce]);
- * the Snippets screen can add them again. Type a shortcut, then space, to insert the text.
+ * Ready-made snippets people use every day: Islamic greetings, Sanatani greetings and mantras
+ * (one merged সনাতনী pack since v1.0.3), and everyday messages, in Bangla and English. The
+ * packs are added once on their own (see [ClipboardRepository.addPacksOnce]); the Snippets
+ * screen can add them again. Type a shortcut, then space, to insert the text.
  */
 enum class SnippetPack(val label: String, val items: List<PackSnippet>) {
     ISLAMIC(
@@ -35,7 +36,7 @@ enum class SnippetPack(val label: String, val items: List<PackSnippet>) {
         ),
     ),
     SANATANI(
-        "সনাতনী শুভেচ্ছা",
+        "সনাতনী",
         listOf(
             PackSnippet("নমস্কার", "নমস্কার", "@nomoskar", SnippetCategory.SANATANI),
             PackSnippet("জয় শ্রী কৃষ্ণ", "জয় শ্রী কৃষ্ণ", "@joykrishna", SnippetCategory.SANATANI),
@@ -51,45 +52,68 @@ enum class SnippetPack(val label: String, val items: List<PackSnippet>) {
             PackSnippet("জয় মা কালী", "জয় মা কালী", "@joykali", SnippetCategory.SANATANI),
             PackSnippet("রাধে রাধে", "রাধে রাধে", "@radhe", SnippetCategory.SANATANI),
             PackSnippet("হর হর মহাদেব", "হর হর মহাদেব", "@mahadev", SnippetCategory.SANATANI),
-        ),
-    ),
-    SANSKRIT(
-        "সংস্কৃত মন্ত্র",
-        listOf(
-            PackSnippet("ॐ নমঃ শিবায়", "ॐ নমঃ শিবায়", "@om", SnippetCategory.SANSKRIT),
-            PackSnippet("শান্তি মন্ত্র", "ॐ শান্তিঃ শান্তিঃ শান্তিঃ", "@shanti", SnippetCategory.SANSKRIT),
+            // Mantras (v1.0.3, update list #2): Likhon's own Bengali-script versions. The six
+            // Devanagari twins they replace (@om, @shanti, @gayatri, @mrityunjay, @ganesh,
+            // @lokah) are dropped; see ClipboardRepository's v3 merge for existing installs.
+            PackSnippet("বিষ্ণু মন্ত্র", "ওঁ বিষ্ণু, ওঁ বিষ্ণু, ওঁ বিষ্ণু।", "@bishnu", SnippetCategory.SANATANI),
+            PackSnippet("নারায়ণ মন্ত্র", "ওঁ নমো নারায়ণায়।", "@narayan", SnippetCategory.SANATANI),
+            PackSnippet("শিব মন্ত্র", "ওঁ নমঃ শিবায়।", "@shiv", SnippetCategory.SANATANI),
+            PackSnippet("কালী মন্ত্র", "ওঁ ক্রীং কালিকায়ৈ নমঃ।", "@kali", SnippetCategory.SANATANI),
+            PackSnippet("দুর্গা মন্ত্র", "ওঁ দুং দুর্গায়ৈ নমঃ।", "@durga", SnippetCategory.SANATANI),
+            PackSnippet("গণেশ মন্ত্র", "ওঁ গং গণপতয়ে নমঃ।", "@ganesh", SnippetCategory.SANATANI),
+            PackSnippet("হরে কৃষ্ণ", "হরে কৃষ্ণ হরে কৃষ্ণ, কৃষ্ণ কৃষ্ণ হরে হরে।", "@krishna", SnippetCategory.SANATANI),
+            PackSnippet("শ্রী রাম", "শ্রী রাম জয় রাম জয় জয় রাম।", "@ram", SnippetCategory.SANATANI),
             PackSnippet(
                 "গায়ত্রী মন্ত্র",
-                "ॐ ভূর্ভুবঃ স্বঃ তৎসবিতুর্বরেণ্যং ভর্গো দেবস্য ধীমহি ধিয়ো যো নঃ প্রচোদয়াৎ",
+                "ওঁ ভূর্ভুবঃ স্বঃ। তৎ সবিতুর্বরেণ্যং ভর্গো দেবস্য ধীমহি। ধিয়ো যো নঃ প্রচোদয়াৎ॥",
                 "@gayatri",
-                SnippetCategory.SANSKRIT,
+                SnippetCategory.SANATANI,
             ),
             PackSnippet(
                 "মহামৃত্যুঞ্জয় মন্ত্র",
-                "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात्॥",
-                "@mrityunjay",
-                SnippetCategory.SANSKRIT,
+                "ওঁ ত্র্যম্বকং যজামহে সুগন্ধিং পুষ্টিবর্ধনম্। উর্বারুকমিব বন্ধনান্ মৃত্যোর্মুক্ষীয় মামৃতাৎ॥",
+                "@maha",
+                SnippetCategory.SANATANI,
             ),
+            PackSnippet("সরস্বতী মন্ত্র", "ওঁ ঐং সরস্বত্যৈ নমঃ।", "@saraswati", SnippetCategory.SANATANI),
+            PackSnippet("লক্ষ্মী মন্ত্র", "ওঁ শ্রীং মহালক্ষ্ম্যৈ নমঃ।", "@lokkhi", SnippetCategory.SANATANI),
+            PackSnippet("বাসুদেব মন্ত্র", "ওঁ নমো ভগবতে বাসুদেবায়।", "@vasudev", SnippetCategory.SANATANI),
+            PackSnippet("চণ্ডী মন্ত্র", "ওঁ ঐং হ্রীং ক্লীং চামুণ্ডায়ৈ বিচ্চে।", "@chandi", SnippetCategory.SANATANI),
             PackSnippet(
-                "সর্বে ভবন্তু সুখিনঃ",
+                "যাত্রা মন্ত্র",
+                "বক্রতুণ্ড মহাকায় সূর্যকোটিসমপ্রভ। নির্বিঘ্নং কুরু মে দেব সর্বকার্যেষু সর্বদা॥",
+                "@jatra",
+                SnippetCategory.SANATANI,
+            ),
+            PackSnippet("সর্বে ভবন্তু সুখিনঃ", "সর্বে ভবন্তু সুখিনঃ।", "@sukhi", SnippetCategory.SANATANI),
+            PackSnippet("লোকাঃ সমস্তাঃ", "লোকাঃ সমস্তাঃ সুখিনো ভবন্তু।", "@lokah", SnippetCategory.SANATANI),
+            PackSnippet("শান্তি মন্ত্র", "ওঁ শান্তিঃ শান্তিঃ শান্তিঃ।", "@shanti", SnippetCategory.SANATANI),
+            PackSnippet(
+                "সর্বমঙ্গল মন্ত্র",
+                "সর্বমঙ্গলমাঙ্গল্যে শিবে সর্বার্থসাধিকে। শরণ্যে ত্র্যম্বকে গৌরী নারায়ণী নমোস্তুতে॥",
+                "@mangal",
+                SnippetCategory.SANATANI,
+            ),
+            // Moved from the old সংস্কৃত pack (v1.0.3 merge): no Bengali-script twin exists
+            // for these three, so the Devanagari text stays, under সনাতনী like the rest.
+            PackSnippet(
+                "সর্বে ভবন্তু সুখিনঃ (পূর্ণ)",
                 "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः। सर्वे भद्राणि पश्यन्तु मा कश्चिद् दुःखभाग् भवेत्॥",
                 "@sarve",
-                SnippetCategory.SANSKRIT,
+                SnippetCategory.SANATANI,
             ),
             PackSnippet(
                 "তমসো মা জ্যোতির্গময়",
                 "असतो मा सद्गमय। तमसो मा ज्योतिर्गमय। मृत्योर्मा अमृतं गमय॥",
                 "@tamaso",
-                SnippetCategory.SANSKRIT,
+                SnippetCategory.SANATANI,
             ),
-            PackSnippet("গণেশ মন্ত্র", "ॐ गं गणपतये नमः", "@ganesh", SnippetCategory.SANSKRIT),
             PackSnippet(
                 "গুরু মন্ত্র",
                 "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः। गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः॥",
                 "@guru",
-                SnippetCategory.SANSKRIT,
+                SnippetCategory.SANATANI,
             ),
-            PackSnippet("লোকাঃ সমস্তাঃ", "लोकाः समस्ताः सुखिनो भवन्तु", "@lokah", SnippetCategory.SANSKRIT),
         ),
     ),
     EVERYDAY(
