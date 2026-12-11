@@ -27,7 +27,15 @@ object Deletion {
         val graphemes = BreakIterator.getCharacterInstance()
         graphemes.setText(text)
         val end = graphemes.last()
-        val start = graphemes.previous().let { if (it == BreakIterator.DONE) 0 else it }
+        var start = graphemes.previous().let { if (it == BreakIterator.DONE) 0 else it }
+        // The host JDK's grapheme breaks (and some older Android ICU) split a ZWJ emoji
+        // sequence (👨‍👩‍👧) at the last joiner, so one Backspace would leave a broken family
+        // behind. Walk back over (ZWJ + cluster) links so the whole sequence goes in one press.
+        while (start >= 1 && text[start - 1] == BanglaChars.ZWJ) {
+            val prev = graphemes.preceding(start - 1).let { if (it == BreakIterator.DONE) 0 else it }
+            if (prev >= start - 1) break // no progress guard
+            start = prev
+        }
         val clusterHasBangla = (start until end).any { i -> BanglaChars.isBangla(text[i]) }
         return if (clusterHasBangla) Character.charCount(text.codePointBefore(len)) else end - start
     }
