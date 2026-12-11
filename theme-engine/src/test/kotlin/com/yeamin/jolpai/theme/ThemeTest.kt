@@ -30,9 +30,9 @@ class ThemeTest {
         assertTrue(BuiltInThemes.forSystem(true).dynamic && BuiltInThemes.forSystem(true).dark)
     }
 
-    @Test fun `the default theme on a fresh install is Olive night`() {
-        assertEquals(BuiltInThemes.OLIVE_NIGHT, BuiltInThemes.DEFAULT)
-        assertEquals(BuiltInThemes.OLIVE_NIGHT, BuiltInThemes.byId(KeyboardTheme.DEFAULT_ID))
+    @Test fun `the default theme on a fresh install is Black`() {
+        assertEquals(BuiltInThemes.NOKSHI_BLACK, BuiltInThemes.DEFAULT)
+        assertEquals(BuiltInThemes.NOKSHI_BLACK, BuiltInThemes.byId(KeyboardTheme.DEFAULT_ID))
     }
 
     @Test fun `enter and caps lock icons are readable on the accent colour`() {
