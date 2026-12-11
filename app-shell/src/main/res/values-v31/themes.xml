@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ launch screen: the app icon on Nokshi's dark green background. -->
+    <style name="Theme.Nokshi" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nokshi_background</item>
+        <item name="android:colorBackground">@color/nokshi_background</item>
+        <item name="android:colorAccent">@color/nokshi_green</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground">@color/nokshi_background</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimationDuration">1000</item>
+    </style>
+</resources>
