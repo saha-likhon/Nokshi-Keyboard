@@ -156,7 +156,7 @@ class LayoutFactory(
      * Gboard's "বাংলা (বাংলাদেশ)" (v1.0.3, update list #1): the layout Likhon's sister uses,
      * copied from her screenshot — 10 keys wide, alphabetical rows (vowels, then the consonants
      * in varnamala order), delete at the end of row 5. Two keys show a dotted circle in the
-     * label (◌্য, ◌ঁ) but type the bare sign, so [GboardKeyMap.typed] strips it for the action.
+     * label (্য, ঁ) but type the bare sign, so [GboardKeyMap.typed] strips it for the action.
      * Shift is derived, not screenshotted: the vowel row shifts to the vowel signs (া ি ী ু ূ
      * ৃ ে ৈ ো ৌ), and each consonant shifts to the next letter in its row (ক→খ, গ→ঘ, চ→ছ …,
      * like National/Probhat's unaspirated→aspirated pairs); the last key of a row shifts to its
@@ -171,8 +171,8 @@ class LayoutFactory(
                 val label = primary[r][k]
                 val typedLabel = GboardKeyMap.typed(label)
                 // The corner letter is the other layer's key. Row 5 shifts like the
-                // others: each key shifts to the next letter in its row (স→হ, …, ৎ→◌্য,
-                // ◌্য→ক্ষ, ক্ষ→◌ঁ, ঁ→ঃ), so every letter key shows a corner letter.
+                // others: each key shifts to the next letter in its row (স→হ, …, ৎ→্য,
+                // ্‌য→ক্ষ, ক্ষ→ঁ, ঁ→ঃ), so every letter key shows a corner letter.
                 val hint = other[r][k].takeIf { it != label }
                 val digit = if (r == 0 && !numberRow) BANGLA_DIGITS[k].toString() else null
                 // Long-press: the corner letter first, then the other shift state, the digit,
@@ -648,7 +648,7 @@ object ProbhatKeyMap {
  * Gboard's "বাংলা (বাংলাদেশ)" (v1.0.3): the five rows from Likhon's sister's screenshot,
  * verified key by key (row 5's last three keys confirmed from the zooms: ্‌য, ক্ষ, ঁ — the
  * earlier "ঋ" reading was wrong). Labels carry a dotted circle for the two bare signs
- * (◌্য, ◌ঁ); [typed] strips it, because the key must type the sign itself.
+ * (্য, ঁ); [typed] strips a dotted circle if one ever arrives, because the key must type the sign itself.
  *
  * Long-press (from her screen recording): a consonant offers its nine vowel-sign forms
  * (e.g. ণ → ণা ণি ণী ণু ণূ ণে ণৈ ণো ণৌ); a vowel offers the whole vowel row. SHIFT was not
@@ -656,20 +656,22 @@ object ProbhatKeyMap {
  * in their row (see [Layouts.gboard]).
  */
 object GboardKeyMap {
-    /** Display labels; "◌্য" and "◌ঁ" show a dotted circle, the typed string does not. */
+    /** Display labels; "্য" and "ঁ" are bare signs — v1.0.4 shows them without the dotted
+     * circle Gboard puts in front (the user said the circles looked broken). DisplayLabel
+     * gives a bare sign an invisible base and draws it centred, like the vowel signs. */
     val NORMAL: List<List<String>> = listOf(
         listOf("অ", "আ", "ই", "ঈ", "উ", "ঊ", "এ", "ঐ", "ও", "ঔ"),
         listOf("ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ"),
         listOf("ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন"),
         listOf("প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ"),
-        listOf("স", "হ", "ড়", "ঢ়", "য়", "ৎ", "◌্য", "ক্ষ", "◌ঁ"),
+        listOf("স", "হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ"),
     )
     val SHIFT: List<List<String>> = listOf(
         listOf("া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ"),
         listOf("খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ", "ং"),
         listOf("ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং"),
         listOf("ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"),
-        listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "◌্য", "ক্ষ", "◌ঁ", "ঃ"),
+        listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ", "ঃ"),
     )
 
     /** What a display label types: the dotted circle is only for show. */
