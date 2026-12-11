@@ -42,6 +42,28 @@ class AppUpdatesTest {
         assertNull(AppUpdates.parseLatest(release, listOf("mips"))!!.apkUrl)
     }
 
+    private val universalRelease = """
+        {"tag_name":"v1.0.3","html_url":"https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v1.0.3",
+         "assets":[
+           {"name":"NokshiKeyboard-1.0.3.apk","browser_download_url":"https://x/nokshi.apk","size":52495358},
+           {"name":"SHA256SUMS.txt","browser_download_url":"https://x/sums"}
+         ]}
+    """.trimIndent()
+
+    @Test fun `one universal APK is picked when no ABI-specific file matches`() {
+        val r = AppUpdates.parseLatest(universalRelease, listOf("arm64-v8a", "armeabi-v7a"))!!
+        assertEquals("1.0.3", r.version)
+        assertEquals("NokshiKeyboard-1.0.3.apk", r.apkName)
+        assertEquals("https://x/nokshi.apk", r.apkUrl)
+        assertEquals(52495358L, r.apkSize)
+        assertEquals("https://x/sums", r.sumsUrl)
+        // The same with an empty processor list (as in unit tests): still the one APK.
+        assertEquals("https://x/nokshi.apk", AppUpdates.parseLatest(universalRelease, emptyList())!!.apkUrl)
+    }
+
+    @Test fun `share text carries the download link`() {
+        assertTrue(shareText().contains("https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest"))
+    }
     @Test fun `in-app update gets the APK's name, size and the checksum file`() {
         val r = AppUpdates.parseLatest(release, listOf("arm64-v8a"))!!
         assertEquals("jolpai-keyboard-0.8.0-arm64-v8a.apk", r.apkName)
@@ -71,18 +93,18 @@ class AppUpdatesTest {
         assertNull(AppUpdates.tagFromReleaseUrl(null))
     }
 
-    @Test fun `links built from a tag match the release workflow's file names`() {
-        // As published for v0.10.0 (release.yml: jolpai-keyboard-<version>-<abi>.apk, SHA256SUMS.txt).
+    @Test fun `links built from a tag match the release's fixed file names`() {
+        // As published (one universal APK: NokshiKeyboard-<version>.apk, SHA256SUMS.txt).
         val r = AppUpdates.releaseFromTag("v0.10.0", listOf("arm64-v8a", "armeabi-v7a", "armeabi"))
         assertEquals("0.10.0", r.version)
-        assertEquals("jolpai-keyboard-0.10.0-arm64-v8a.apk", r.apkName)
-        assertEquals("https://github.com/Yeamin-Talukder/jolpai-keyboard/releases/download/v0.10.0/jolpai-keyboard-0.10.0-arm64-v8a.apk", r.apkUrl)
-        assertEquals("https://github.com/Yeamin-Talukder/jolpai-keyboard/releases/download/v0.10.0/SHA256SUMS.txt", r.sumsUrl)
-        assertEquals("https://github.com/Yeamin-Talukder/jolpai-keyboard/releases/tag/v0.10.0", r.pageUrl)
+        assertEquals("NokshiKeyboard-0.10.0.apk", r.apkName)
+        assertEquals("https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v0.10.0/NokshiKeyboard-0.10.0.apk", r.apkUrl)
+        assertEquals("https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v0.10.0/SHA256SUMS.txt", r.sumsUrl)
+        assertEquals("https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v0.10.0", r.pageUrl)
         assertEquals(0L, r.apkSize)
-        // A 32-bit-only phone gets armeabi-v7a; a processor with no release APK gets none.
-        assertEquals("jolpai-keyboard-0.10.0-armeabi-v7a.apk", AppUpdates.releaseFromTag("v0.10.0", listOf("armeabi-v7a", "armeabi")).apkName)
-        assertNull(AppUpdates.releaseFromTag("v0.10.0", listOf("mips")).apkUrl)
+        // One APK for every processor: a 32-bit phone and an unknown one get the same file.
+        assertEquals("NokshiKeyboard-0.10.0.apk", AppUpdates.releaseFromTag("v0.10.0", listOf("armeabi-v7a", "armeabi")).apkName)
+        assertEquals("NokshiKeyboard-0.10.0.apk", AppUpdates.releaseFromTag("v0.10.0", listOf("mips")).apkName)
     }
 
     @Test fun `bad or empty replies give no release`() {
@@ -93,9 +115,9 @@ class AppUpdatesTest {
     @Test fun `bug report link carries device details but nothing typed`() {
         val info = DeviceInfo("0.7.0", 2, "17", 37, "Google", "Pixel 7 Pro", "arm64-v8a")
         val url = AppUpdates.issueUrl(info) { URLEncoder.encode(it, "UTF-8") }
-        assertTrue(url.startsWith("https://github.com/Yeamin-Talukder/jolpai-keyboard/issues/new?labels=bug&title="))
+        assertTrue(url.startsWith("mailto:sahalikhon.official@gmail.com?subject="))
         val body = URLDecoder.decode(url.substringAfter("&body="), "UTF-8")
-        assertTrue(body.contains("Jolpai Keyboard 0.7.0 (2)"))
+        assertTrue(body.contains("Nokshi Keyboard 0.7.0 (2)"))
         assertTrue(body.contains("Android: 17 (API 37)"))
         assertTrue(body.contains("Phone: Google Pixel 7 Pro"))
         assertTrue(body.contains("Processor: arm64-v8a"))
@@ -108,6 +130,6 @@ class AppUpdatesTest {
         assertTrue(rs.drop(1).all { it.released })
         val released = rs.filter { it.released }.map { it.version }
         assertEquals(released.sortedWith { a, b -> AppUpdates.compareVersions(b, a) }, released)
-        assertTrue(released.contains("0.7.0"))
+        assertTrue(released.contains("1.0.0"))
     }
 }

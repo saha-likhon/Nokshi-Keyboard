@@ -16,11 +16,11 @@ class BugReportTest {
     private val encode: (String) -> String = { URLEncoder.encode(it, "UTF-8") }
 
     private fun bodyOf(url: String) = URLDecoder.decode(url.substringAfter("&body="), "UTF-8")
-    private fun titleOf(url: String) = URLDecoder.decode(url.substringAfter("&title=").substringBefore("&body="), "UTF-8")
+    private fun titleOf(url: String) = URLDecoder.decode(url.substringAfter("?subject=").substringBefore("&body="), "UTF-8")
 
     @Test fun `issue carries the words and the phone details`() {
         val url = BugReport.issueUrl(BugReportText("ৎ doesn't type", "Holding ত in WhatsApp types nothing", "1. Open WhatsApp", "ৎ"), details, encode)
-        assertTrue(url.startsWith("https://github.com/Yeamin-Talukder/jolpai-keyboard/issues/new?labels=bug&title="))
+        assertTrue(url.startsWith("mailto:sahalikhon.official@gmail.com?subject="))
         assertEquals("Bug: ৎ doesn't type", titleOf(url))
         val body = bodyOf(url)
         assertTrue(body.contains("Holding ত in WhatsApp types nothing"))
@@ -28,7 +28,7 @@ class BugReportTest {
         assertTrue(body.contains("| Phone | Google Pixel 7 Pro (cheetah) |"))
         assertTrue(body.contains("| Android | 17 (API 37) |"))
         assertTrue(body.contains("| Memory | 11.6 GB |"))
-        assertTrue(body.contains("| Jolpai turned on / in use | yes / yes |"))
+        assertTrue(body.contains("| Nokshi turned on / in use | yes / yes |"))
         assertTrue(body.contains("| Style | Modern |"))
     }
 
@@ -44,7 +44,7 @@ class BugReportTest {
         assertTrue(long.length <= 86 && long.endsWith("…"))
     }
 
-    @Test fun `a very long report is shortened so GitHub still opens it, details kept`() {
+    @Test fun `a very long report is shortened so the mail still opens, details kept`() {
         val url = BugReport.issueUrl(BugReportText("Long", "ক্ষ ".repeat(3000)), details, encode)
         assertTrue(url.length <= BugReport.MAX_URL_LENGTH)
         val body = bodyOf(url)
