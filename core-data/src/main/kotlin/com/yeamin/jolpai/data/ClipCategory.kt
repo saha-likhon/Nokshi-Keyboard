@@ -72,7 +72,6 @@ enum class SnippetCategory(val storageKey: String, val label: String) {
     MESSAGE("message", "Messages"),
     ISLAMIC("islamic", "Islamic"),
     SANATANI("sanatani", "সনাতনী"),
-    SANSKRIT("sanskrit", "সংস্কৃত"),
     REPLY("reply", "Quick replies"),
     SIGNATURE("signature", "Signatures"),
     ADDRESS("address", "Addresses"),
@@ -96,7 +95,7 @@ enum class SnippetCategory(val storageKey: String, val label: String) {
         /** Greetings and phrases that make a snippet "Sanatani" (Bangla). */
         private val SANATANI_WORDS = listOf(
             "নমস্কার", "জয় শ্রী", "জয় মা", "জয় গীতা", "জয় জগন্নাথ", "হরে কৃষ্ণ", "হরে রাম",
-            "রাধে রাধে", "হর হর", "ঈশ্বর", "শুভ সকাল", "শুভ সন্ধ্যা", "শুভ রাত্রি",
+            "রাধে রাধে", "হর হর", "ঈশ্বর", "শুভ সকাল", "শুভ সন্ধ্যা", "শুভ রাত্রি", "ওঁ",
         )
 
         /** A sensible category for new snippet text. */
@@ -108,7 +107,8 @@ enum class SnippetCategory(val storageKey: String, val label: String) {
                 ClipCategory.ADDRESS -> ADDRESS
                 ClipCategory.CODE -> CODE
                 else -> when {
-                    t.any { it in 'ऀ'..'ॿ' } -> SANSKRIT
+                    // Devanagari mantras are Sanatani too — the সংস্কৃত pack merged into সনাতনী (v1.0.3).
+                    t.any { it in 'ऀ'..'ॿ' } -> SANATANI
                     ISLAMIC_WORDS.any { t.contains(it, ignoreCase = true) } -> ISLAMIC
                     SANATANI_WORDS.any { t.contains(it, ignoreCase = true) } -> SANATANI
                     t.lines().size >= 2 && (t.contains('@') || t.count { it.isDigit() } >= 7) && t.length < 400 -> SIGNATURE
