@@ -1,0 +1,42 @@
+name: Build Nokshi Keyboard
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # Noto Color Emoji font (25 MB) is not stored in the repo; fetch the
+      # canonical OFL file from google/fonts so the emoji keyboard builds.
+      - name: Download Noto Color Emoji font
+        run: |
+          mkdir -p keyboard-ui/src/main/res/font
+          curl -sL -o keyboard-ui/src/main/res/font/noto_color_emoji.ttf https://github.com/google/fonts/raw/main/ofl/notocoloremoji/NotoColorEmoji.ttf
+          ls -la keyboard-ui/src/main/res/font/noto_color_emoji.ttf
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        run: ./gradlew :app-shell:assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NokshiKeyboard-debug
+          path: app-shell/build/outputs/apk/debug/**/*.apk
