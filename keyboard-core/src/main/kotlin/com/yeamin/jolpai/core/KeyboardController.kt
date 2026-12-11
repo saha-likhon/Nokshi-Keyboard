@@ -352,6 +352,9 @@ class KeyboardController(
         LayoutId.NATIONAL to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }),
         // Probhat types in the same logical order as the National layout, so it shares its composer.
         LayoutId.PROBHAT to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }),
+        // Gboard's বাংলা (বাংলাদেশ) types fixed Bangla letters in the same logical order, so it
+        // shares the National composer too.
+        LayoutId.GBOARD to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }),
         // Sanskrit commits Devanagari directly; the phone's text shaper forms the conjuncts.
         LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }),
     )
@@ -1675,7 +1678,7 @@ class KeyboardController(
                 script = TypingScript.AVRO
                 prefix = processor.composition?.roman.orEmpty()
             }
-            LayoutId.NATIONAL, LayoutId.PROBHAT -> {
+            LayoutId.NATIONAL, LayoutId.PROBHAT, LayoutId.GBOARD -> {
                 script = TypingScript.NATIONAL
                 prefix = WordContext.bangla(editor.textBeforeCursor(CONTEXT_CHARS)).current
             }
