@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.likhon.nokshikeyboard.R
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -154,11 +155,14 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
     val context = LocalContext.current
     val info = remember { deviceInfo(context) }
     val version = info.appVersion
+    // The update row/card: manual check, and the card when the automatic check found one.
+    val updateState by AppUpdater.state.collectAsStateWithLifecycle()
     var showChanges by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf<String?>(null) }
 
     SettingsScaffold(tr("About Nokshi", "নকশী কিবোর্ড সম্পর্কে"), onBack) {
         AboutHeader(version)
+        UpdateSection(updateState, version)
 
         SettingsNote(
             tr(

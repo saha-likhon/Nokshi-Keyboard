@@ -97,8 +97,8 @@ fun TutorialScreen(
             icon = UiR.drawable.ms_language,
             title = tr("Pick a language and layout", "ভাষা ও লেআউট বেছে নিন"),
             detail = tr(
-                "জাতীয়, Avro, প্রভাত, সংস্কৃত or English. While typing, tap the arrow or globe key beside the space bar to switch.",
-                "জাতীয়, Avro, প্রভাত, সংস্কৃত বা English — যেটা দিয়ে লিখতে ভালো লাগে। লেখার সময় স্পেসবারের পাশের তীর বা গ্লোব চিহ্ন চেপে বদলানো যায়।",
+                "জাতীয়, Avro, প্রভাত, বাংলা (বাংলাদেশ), সংস্কৃত or English. While typing, tap the arrow or globe key beside the space bar to switch.",
+                "জাতীয়, Avro, প্রভাত, বাংলা (বাংলাদেশ), সংস্কৃত বা English — যেটা দিয়ে লিখতে ভালো লাগে। লেখার সময় স্পেসবারের পাশের তীর বা গ্লোব চিহ্ন চেপে বদলানো যায়।",
             ),
             done = false,
             actionLabel = tr("Choose layout", "লেআউট বেছে নিন"),

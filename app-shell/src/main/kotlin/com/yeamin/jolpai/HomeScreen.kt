@@ -48,6 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yeamin.jolpai.core.model.LayoutId
 import com.yeamin.jolpai.core.settings.KeyboardSettings
 import com.yeamin.jolpai.theme.KeyboardTheme
@@ -89,6 +90,20 @@ fun HomeScreen(
 
         BrandHeader(setupDone)
         SearchPill { onOpen(Destination.SEARCH) }
+
+        // An update the automatic check found: the same card About shows, so it can be
+        // installed from home. Nothing here while up to date (the About page keeps the
+        // manual "Check for updates" row).
+        val updateState by AppUpdater.state.collectAsStateWithLifecycle()
+        if (updateState is UpdateState.Available || updateState is UpdateState.Downloading ||
+            updateState is UpdateState.Verifying || updateState is UpdateState.Installing ||
+            updateState is UpdateState.NeedsPermission || updateState is UpdateState.SignedDifferently ||
+            (updateState as? UpdateState.Failed)?.release != null
+        ) {
+            val context = LocalContext.current
+            val version = remember { deviceInfo(context).appVersion }
+            UpdateSection(updateState, version)
+        }
 
         if (!setupDone) {
             // Guided setup: three numbered steps, with progress. Always visible until done,
@@ -519,5 +534,6 @@ fun layoutBadge(id: LayoutId): String = when (id) {
     LayoutId.AVRO -> "অ"
     LayoutId.NATIONAL -> "জা"
     LayoutId.PROBHAT -> "প্র"
+    LayoutId.GBOARD -> "বা"
     LayoutId.SANSKRIT -> "सं"
 }

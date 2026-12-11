@@ -1,6 +1,9 @@
 package com.yeamin.jolpai
 
+import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.widget.EditText
 import android.widget.Toast
 import android.view.ViewGroup
@@ -13,6 +16,8 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.SizeTransform
@@ -88,6 +93,14 @@ class MainActivity : ComponentActivity() {
     /** Screen requested by the keyboard (e.g. "Manage" in the clipboard panel). */
     private val requestedScreen = mutableStateOf<Destination?>(null)
 
+    /**
+     * Android 13+ notification permission, for the update notification. Asked once (see
+     * onCreate); refused or not, the in-app update card still appears, so nothing here
+     * depends on the answer.
+     */
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     @OptIn(ExperimentalLayoutApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         // The settings app is Light by default (Dark is a choice in settings), so the system
@@ -98,6 +111,18 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         AppLanguage.load(this)
+        // First launch of a version with update notifications: ask once for the
+        // notification permission (Android 13+). Never asked again after this, granted
+        // or refused — the in-app update card works either way.
+        if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            val prefs = getSharedPreferences(AppUpdater.UPDATE_PREFS, Context.MODE_PRIVATE)
+            if (!prefs.getBoolean("notif_perm_asked", false)) {
+                prefs.edit().putBoolean("notif_perm_asked", true).apply()
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
         if (savedInstanceState == null) playLaunchAnimation()
         if (savedInstanceState == null) handleScreenExtra(intent)
         setContent {
@@ -411,12 +436,17 @@ class MainActivity : ComponentActivity() {
             "voice" -> requestedScreen.value = Destination.VOICE
             "gifs", "stickers" -> requestedScreen.value = Destination.MEDIA
             "themes" -> requestedScreen.value = Destination.THEMES
+            "about" -> requestedScreen.value = Destination.ABOUT // update notification tap
         }
     }
 
     override fun onResume() {
         super.onResume()
         viewModel.refreshSetup()
+        // Continue an update that waited for the "install unknown apps" permission, and
+        // check for a new version (at most once a day — the throttle lives in autoCheck).
+        AppUpdater.onResume(this)
+        AppUpdater.autoCheck(this, deviceInfo(this).appVersion)
     }
 
     /** The keyboard picker is a dialog over this screen, so focus returns here when it closes. */

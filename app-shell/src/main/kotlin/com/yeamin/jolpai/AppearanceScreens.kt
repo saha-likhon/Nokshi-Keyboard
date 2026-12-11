@@ -594,6 +594,7 @@ private val ThemeFamily.galleryLabel: String
         ThemeFamily.DYNAMIC -> tr("Dynamic", "চলমান")
         ThemeFamily.IPHONE -> tr("iPhone", "আইফোন")
         ThemeFamily.GLASS -> tr("Glass", "কাচ")
+        ThemeFamily.ORBIT -> tr("Orbit", "অরবিট")
     }
 
 /** A theme type's name in the app's language; a type this list doesn't know keeps its own name. */

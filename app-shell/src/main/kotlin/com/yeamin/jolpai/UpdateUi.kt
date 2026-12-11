@@ -49,8 +49,9 @@ import java.util.Locale
 import com.yeamin.jolpai.ui.R as UiR
 
 /**
- * "Check for updates" in About: a plain row while checking or offering an update, and an
- * animated card while an update downloads, is checked and installs.
+ * "Check for updates" in About, and the update card on Home when an update is waiting:
+ * a plain row while checking or offering an update, and an animated card while an update
+ * downloads, is checked and installs.
  */
 @Composable
 fun UpdateSection(state: UpdateState, version: String) {
@@ -79,7 +80,7 @@ private fun UpdateRow(state: UpdateState, version: String) {
                 tr("downloads and installs here", "এখানেই ডাউনলোড ও ইনস্টল হবে"),
             ).joinToString(" · ")
             is UpdateState.Failed -> failureText(state)
-            else -> tr("Version $version · asks GitHub only when you tap", "ভার্সন ${version.digits()} · ট্যাপ করলে তবেই GitHub-এ দেখে")
+            else -> tr("Version $version · checks when the app opens, or tap to check now", "ভার্সন ${version.digits()} · অ্যাপ খুললে নিজে থেকেই দেখে, বা ট্যাপ করলে এখনই দেখে")
         },
         UiR.drawable.ms_system_update,
         showChevron = false,

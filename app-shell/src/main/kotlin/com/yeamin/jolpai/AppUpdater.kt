@@ -104,6 +104,12 @@ object AppUpdater {
 
     private const val DIR = "updates"
 
+    /** Automatic checks (see [autoCheck]): last check time and last notified version. */
+    internal const val UPDATE_PREFS = "update_check"
+    private const val KEY_LAST_CHECK_MS = "last_check_ms"
+    private const val KEY_NOTIFIED_VERSION = "notified_version"
+    private const val CHECK_INTERVAL_MS = 24L * 60 * 60 * 1000 // one day
+
     fun check(context: Context, installedVersion: String) {
         if (_state.value is UpdateState.Checking || busy()) return
         _state.value = UpdateState.Checking
@@ -116,6 +122,43 @@ object AppUpdater {
                     else UpdateState.UpToDate(found.release.version)
             }
             clearCache(context.applicationContext)
+        }
+    }
+
+    /**
+     * Automatic update check, run when the app opens (see MainActivity.onResume).
+     *
+     * - At most once a day: the last check time is kept in the app's own preferences, so
+     *   opening the app ten times does not ask GitHub ten times. GitHub cannot push to
+     *   the phone, so the notification appears at the next check after a release, not the
+     *   second it is published — a delay of up to a day is expected.
+     * - Silent when there is nothing new: no internet or no release leaves the screen
+     *   exactly as it was (no failure card for a check nobody asked for).
+     * - When a newer version is found, the in-app update card appears (the same
+     *   [UpdateState.Available] the About page shows) and a notification is posted once
+     *   for that version — never again for the same version, even if the user ignores it.
+     */
+    fun autoCheck(context: Context, installedVersion: String) {
+        val app = context.applicationContext
+        val prefs = app.getSharedPreferences(UPDATE_PREFS, Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        if (now - prefs.getLong(KEY_LAST_CHECK_MS, 0L) < CHECK_INTERVAL_MS) return
+        prefs.edit().putLong(KEY_LAST_CHECK_MS, now).apply()
+        scope.launch {
+            val found = runCatching { AppUpdates.lookupLatest(installedVersion) }
+                .getOrElse { LatestLookup.Unavailable }
+            if (found !is LatestLookup.Found) return@launch
+            if (!AppUpdates.isNewer(found.release.version, installedVersion)) {
+                if (_state.value is UpdateState.Idle) _state.value = UpdateState.UpToDate(found.release.version)
+                return@launch
+            }
+            if (_state.value is UpdateState.Idle || _state.value is UpdateState.UpToDate) {
+                _state.value = UpdateState.Available(found.release)
+            }
+            if (prefs.getString(KEY_NOTIFIED_VERSION, null) != found.release.version) {
+                prefs.edit().putString(KEY_NOTIFIED_VERSION, found.release.version).apply()
+                UpdateNotifier.postUpdateNotification(app, found.release)
+            }
         }
     }
 

@@ -76,6 +76,7 @@ private fun layoutHint(id: LayoutId): String = when (id) {
     LayoutId.AVRO -> tr("Type how it sounds: ami → আমি · reph: rr", "উচ্চারণ মতো লিখুন: ami → আমি · রেফ: rr")
     LayoutId.NATIONAL -> tr("Same as Ridmik · hold a key for its corner letter", "রিদমিকের মতো · কোণের অক্ষর পেতে কী চেপে ধরুন")
     LayoutId.PROBHAT -> tr("As on a computer · corners show the Shift letter", "কম্পিউটারের মতো · কোণে শিফটের অক্ষর")
+    LayoutId.GBOARD -> tr("বাংলা (বাংলাদেশ) · hold a consonant for its vowel forms", "বাংলা (বাংলাদেশ) · ব্যঞ্জন চেপে ধরলে তার কার-চিহ্ন আসে")
     LayoutId.SANSKRIT -> tr("Devanagari for Sanskrit · vowels on Shift", "সংস্কৃতের জন্য দেবনাগরী · শিফটে স্বরবর্ণ")
 }
 
@@ -190,8 +191,8 @@ fun TypingScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () -> Un
             SettingsSwitch(
                 tr("Fix vowel signs", "কার নিজে থেকে ঠিক হবে"),
                 tr(
-                    "জাতীয় and প্রভাত: ি alone becomes ই, ে + া becomes ো. Off: exactly as typed, like Ridmik.",
-                    "জাতীয় ও প্রভাত: একা ি হয় ই, ে + া হয় ো। বন্ধ থাকলে রিদমিকের মতো যা চাপবেন তা-ই বসবে।",
+                    "জাতীয়, প্রভাত and বাংলা (বাংলাদেশ): ি alone becomes ই, ে + া becomes ো. Off: exactly as typed, like Ridmik.",
+                    "জাতীয়, প্রভাত ও বাংলা (বাংলাদেশ): একা ি হয় ই, ে + া হয় ো। বন্ধ থাকলে রিদমিকের মতো যা চাপবেন তা-ই বসবে।",
                 ),
                 settings.banglaAutoVowels, vm::setBanglaAutoVowels, UiR.drawable.ms_auto_awesome,
             )
@@ -384,7 +385,7 @@ fun SuggestionsScreen(vm: MainViewModel, settings: KeyboardSettings, personalWor
             )
             SettingsSwitch(
                 tr("Bangla model", "বাংলা মডেল"),
-                tr("Next-word and context ranking for Avro, জাতীয় and প্রভাত", "অভ্র, জাতীয় ও প্রভাতে পরের শব্দ ও প্রসঙ্গ অনুযায়ী সাজেশন"),
+                tr("Next-word and context ranking for Avro, জাতীয়, প্রভাত and বাংলা (বাংলাদেশ)", "অভ্র, জাতীয়, প্রভাত ও বাংলা (বাংলাদেশ)-এ পরের শব্দ ও প্রসঙ্গ অনুযায়ী সাজেশন"),
                 settings.banglaModel, vm::setBanglaModel, UiR.drawable.ms_auto_awesome, enabled = modelsOn,
             )
             SettingsSwitch(

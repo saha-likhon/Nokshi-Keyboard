@@ -72,6 +72,7 @@ fun QuickSetupScreen(
                 LayoutId.AVRO to tr("Phonetic: ami → আমি", "উচ্চারণ মতো: ami → আমি"),
                 LayoutId.NATIONAL to tr("The same as Ridmik's National", "রিদমিকের জাতীয় লেআউটের মতোই"),
                 LayoutId.PROBHAT to tr("The fixed layout used on Linux", "Linux-এ প্রচলিত ফিক্সড লেআউট"),
+                LayoutId.GBOARD to tr("বাংলা (বাংলাদেশ) layout", "বাংলা (বাংলাদেশ) লেআউট"),
             )) {
                 SettingsSwitch(
                     layout.uiName, summary, layout in on, { vm.setLayoutEnabled(layout, it) },

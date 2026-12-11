@@ -351,6 +351,11 @@ private fun BanglaPage(choices: WelcomeChoices, onChange: (WelcomeChoices) -> Un
         tr("The Bangla layout used on Linux computers", "Linux কম্পিউটারে যে বাংলা লেআউট চলে"),
         LayoutId.PROBHAT in choices.bangla,
     ) { toggle(LayoutId.PROBHAT) }
+    Check(
+        tr("বাংলা (বাংলাদেশ)", "বাংলা (বাংলাদেশ)"),
+        tr("Alphabetical Bangla rows: vowels, then ক খ গ ঘ ঙ …", "বর্ণমালার ক্রমে বাংলা সারি: স্বরবর্ণ, তারপর ক খ গ ঘ ঙ …"),
+        LayoutId.GBOARD in choices.bangla,
+    ) { toggle(LayoutId.GBOARD) }
     SettingsNote(
         if (choices.bangla.isEmpty()) {
             tr(

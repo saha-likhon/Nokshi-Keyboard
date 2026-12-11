@@ -79,7 +79,7 @@ fun KeyFontScreen(vm: MainViewModel, settings: KeyboardSettings, theme: Keyboard
 
     // The live keyboard shows the letters being chosen: Bangla for a Bangla font or the Bangla
     // side of a mix (so the clean vowel-sign keys show too), English otherwise. 🌐 in it switches.
-    val banglaLayout = listOf(LayoutId.NATIONAL, LayoutId.PROBHAT, LayoutId.AVRO).firstOrNull { it in settings.enabledLayouts }
+    val banglaLayout = listOf(LayoutId.NATIONAL, LayoutId.PROBHAT, LayoutId.GBOARD, LayoutId.AVRO).firstOrNull { it in settings.enabledLayouts }
     val showBangla = if (mixed) editingBangla else settings.keyFont.bangla && settings.keyFont != KeyFont.SYSTEM
     val previewLayout = if (showBangla && banglaLayout != null) banglaLayout else LayoutId.ENGLISH
 

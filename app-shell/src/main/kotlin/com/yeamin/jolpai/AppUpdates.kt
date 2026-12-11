@@ -11,20 +11,21 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** Nokshi Keyboard's developer contact. There is no public repo or release page yet, so
- *  in-app update checks are off: [AppUpdates.lookupLatest] reports "unavailable" and the
- *  About page offers no update download. Nothing here invents a repo URL. */
+/** Nokshi Keyboard's developer contact and public repo. In-app update checks ask GitHub's
+ *  releases API ([AppUpdates.lookupLatest]); a new version is announced with a notification
+ *  and an update card, and installs inside the app ([AppUpdater]) — no uninstall. */
 object NokshiLinks {
     const val DEVELOPER_NAME = "Rakesh Saha Likhon"
     const val DEVELOPER_EMAIL = "sahalikhon.official@gmail.com"
-    const val REPO = ""
-    const val RELEASES = ""
-    const val LATEST_RELEASE = ""
-    const val NEW_ISSUE = ""
-    const val LATEST_RELEASE_API = ""
+    const val REPO = "https://github.com/saha-likhon/Nokshi-Keyboard"
+    const val RELEASES = "https://github.com/saha-likhon/Nokshi-Keyboard/releases"
+    const val LATEST_RELEASE = "https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest"
+    const val NEW_ISSUE = "https://github.com/saha-likhon/Nokshi-Keyboard/issues/new"
+    const val LATEST_RELEASE_API = "https://api.github.com/repos/saha-likhon/Nokshi-Keyboard/releases/latest"
 }
 
 /**
@@ -38,6 +39,15 @@ data class ChangelogRelease(val version: String, val date: String?, val changes:
 object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
+        ChangelogRelease(
+            "1.0.3", "11 Dec 2026",
+            listOf(
+                "বাংলা (বাংলাদেশ) layout: Gboard's alphabetical Bangla rows — vowels, then ক খ গ ঘ ঙ … — with long-press vowel forms on every consonant",
+                "সনাতনী snippets are now one pack of 36: greetings plus 19 mantras in Bengali script, including গায়ত্রী, মহামৃত্যুঞ্জয়, হরে কৃষ্ণ and more",
+                "15 Orbit Board themes: Orbit, Nothing Dark and Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark and Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System and Dynamic Nothing",
+                "Automatic update check: when a new version is on GitHub, the app shows a notification and an update card, and updates inside the app — no uninstall, settings, snippets and themes stay",
+            ),
+        ),
         ChangelogRelease(
             "1.0.2", "11 Dec 2026",
             listOf(
@@ -101,7 +111,8 @@ data class DeviceInfo(
 
 /**
  * Update checks against GitHub Releases and the text for bug reports. The parsing and comparing
- * here is plain Kotlin so it is unit-tested on the PC; only [fetchLatest] touches the network.
+ * here is plain Kotlin so it is unit-tested on the PC; only [AppUpdates.fetchLatestBody]
+ * touches the network.
  */
 object AppUpdates {
     private val json = Json { ignoreUnknownKeys = true }
@@ -128,6 +139,9 @@ object AppUpdates {
     /**
      * Reads GitHub's "latest release" JSON. Picks the APK whose file name contains the first of
      * [abis] that matches (the phone's preferred processor type comes first), or null.
+     * Nokshi publishes ONE universal APK (NokshiKeyboard-<version>.apk, no processor in the
+     * name), so when no ABI-specific APK matches and the release holds exactly one .apk, that
+     * one is picked. With several APKs and no ABI match, there is nothing safe to pick: null.
      */
     fun parseLatest(body: String, abis: List<String>): LatestRelease? = runCatching {
         val o = json.parseToJsonElement(body).jsonObject
@@ -142,6 +156,7 @@ object AppUpdates {
         }
         val apks = assets.filter { it.name.endsWith(".apk", ignoreCase = true) }
         val apk = abis.firstNotNullOfOrNull { abi -> apks.firstOrNull { it.name.contains("-$abi.") || it.name.contains("-$abi-") } }
+            ?: apks.singleOrNull()
         val sums = assets.firstOrNull { it.name.equals("SHA256SUMS.txt", ignoreCase = true) }
         LatestRelease(tag.removePrefix("v"), page, apk?.url, apk?.name, apk?.size ?: 0L, sums?.url)
     }.getOrNull()
@@ -177,9 +192,6 @@ object AppUpdates {
     fun issueUrl(info: DeviceInfo, encode: (String) -> String): String =
         "mailto:${NokshiLinks.DEVELOPER_EMAIL}?subject=${encode("Nokshi Keyboard: সমস্যা")}&body=${encode(issueBody(info))}"
 
-    /** Processor types the release workflow builds an APK for (file names end in -<abi>.apk). */
-    val RELEASE_ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
-
     /**
      * The tag in the address GitHub's ".../releases/latest" page redirects to
      * (".../releases/tag/v0.10.0" → "v0.10.0"), or null (e.g. no release yet: ".../releases").
@@ -189,18 +201,20 @@ object AppUpdates {
             ?.takeIf { it.isNotBlank() }
 
     /**
-     * The release for [tag] built from the release workflow's fixed file names, for when GitHub's
-     * API can't be used. The size is unknown (0): the download's own length is used.
+     * The release for [tag] built from the release's fixed file names, for when GitHub's
+     * API can't be used. Nokshi publishes one universal APK, so the processor list does not
+     * change the file name. The size is unknown (0): the download's own length is used.
+     * The v1.0.3 GitHub release MUST also publish SHA256SUMS.txt: [AppUpdater.verify] refuses
+     * to install any download it cannot check (NO_CHECKSUM) — verification is never skipped.
      */
     fun releaseFromTag(tag: String, abis: List<String>): LatestRelease {
         val version = tag.removePrefix("v")
-        val abi = abis.firstOrNull { it in RELEASE_ABIS }
         val base = "${NokshiLinks.REPO}/releases/download/$tag"
-        val apkName = abi?.let { "nokshi-keyboard-$version-$it.apk" }
+        val apkName = "NokshiKeyboard-$version.apk"
         return LatestRelease(
             version = version,
             pageUrl = "${NokshiLinks.REPO}/releases/tag/$tag",
-            apkUrl = apkName?.let { "$base/$it" },
+            apkUrl = "$base/$apkName",
             apkName = apkName,
             apkSize = 0,
             sumsUrl = "$base/SHA256SUMS.txt",
@@ -208,11 +222,43 @@ object AppUpdates {
     }
 
     /**
-     * Update checks are OFF for Nokshi Keyboard: there is no public release page yet, so
-     * this always reports "unavailable" without touching the network. The About page shows
-     * no update row at all.
+     * Asks GitHub's releases API for the newest release. [installedVersion] is kept for the
+     * caller's wording; whether it is newer is decided by the caller ([isNewer]).
+     * [Offline] when the phone cannot reach GitHub at all; [Unavailable] when GitHub
+     * answers but not with a release (busy, rate-limited, or no release published yet).
+     * The phone's processor list is empty in unit tests — [parseLatest] then falls back to
+     * the release's single universal APK.
      */
-    suspend fun lookupLatest(installedVersion: String): LatestLookup = LatestLookup.Unavailable
+    suspend fun lookupLatest(installedVersion: String): LatestLookup = withContext(Dispatchers.IO) {
+        val body = try {
+            fetchLatestBody()
+        } catch (e: IOException) {
+            return@withContext LatestLookup.Offline
+        } catch (e: Exception) {
+            return@withContext LatestLookup.Unavailable
+        } ?: return@withContext LatestLookup.Unavailable
+        val release = parseLatest(body, Build.SUPPORTED_ABIS?.toList().orEmpty())
+            ?: return@withContext LatestLookup.Unavailable
+        LatestLookup.Found(release)
+    }
+
+    /**
+     * The "latest release" JSON from GitHub, or null when GitHub answered without one.
+     * Throws [IOException] when the phone cannot reach GitHub at all.
+     */
+    private fun fetchLatestBody(): String? {
+        val conn = URL(NokshiLinks.LATEST_RELEASE_API).openConnection() as HttpURLConnection
+        try {
+            conn.connectTimeout = 10_000
+            conn.readTimeout = 10_000
+            conn.setRequestProperty("User-Agent", "NokshiKeyboard")
+            conn.setRequestProperty("Accept", "application/vnd.github+json")
+            if (conn.responseCode !in 200..299) return null
+            return conn.inputStream.use { it.readBytes().decodeToString() }
+        } finally {
+            conn.disconnect()
+        }
+    }
 }
 
 /** What [AppUpdates.lookupLatest] found. */
@@ -262,18 +308,22 @@ fun Context.startFirst(vararg intents: Intent): Boolean = intents.any { intent -
     runCatching { startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
 }
 
-/** Android's share sheet with a short pitch, in the app's language (no download link yet). */
+/** The share text, in the app's language, with the download link. */
+fun shareText(): String = tr(
+    "Nokshi Keyboard (নকশী কিবোর্ড) — a free, private Bangla & English keyboard for Android: " +
+        "Avro phonetic, the National (জাতীয়) layout, offline translation and many themes. No ads.\n" +
+        "Download here: ${NokshiLinks.LATEST_RELEASE}",
+    "নকশী কিবোর্ড — Android-এর জন্য ফ্রি ও প্রাইভেট বাংলা-ইংরেজি কীবোর্ড: " +
+        "অভ্র ফোনেটিক, জাতীয় লেআউট, অফলাইন অনুবাদ আর অনেক থিম। কোনো বিজ্ঞাপন নেই।\n" +
+        "ডাউনলোড করুন: ${NokshiLinks.LATEST_RELEASE}",
+)
+
+/** Android's share sheet with a short pitch, in the app's language, with the download link. */
 fun shareNokshi(context: Context) {
-    val text = tr(
-        "Nokshi Keyboard (নকশী কিবোর্ড) — a free, private Bangla & English keyboard for Android: " +
-            "Avro phonetic, the National (জাতীয়) layout, offline translation and many themes. No ads.",
-        "নকশী কিবোর্ড — Android-এর জন্য ফ্রি ও প্রাইভেট বাংলা-ইংরেজি কীবোর্ড: " +
-            "অভ্র ফোনেটিক, জাতীয় লেআউট, অফলাইন অনুবাদ আর অনেক থিম। কোনো বিজ্ঞাপন নেই।",
-    )
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_SUBJECT, tr("Nokshi Keyboard", "নকশী কিবোর্ড"))
-        putExtra(Intent.EXTRA_TEXT, text)
+        putExtra(Intent.EXTRA_TEXT, shareText())
     }
     runCatching {
         context.startActivity(

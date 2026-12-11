@@ -513,7 +513,6 @@ private val SnippetCategory.shownLabel: String
         SnippetCategory.MESSAGE -> tr("Messages", "মেসেজ")
         SnippetCategory.ISLAMIC -> tr("Islamic", "ইসলামিক")
         SnippetCategory.SANATANI -> tr("Sanatani", "সনাতনী")
-        SnippetCategory.SANSKRIT -> tr("Sanskrit", "সংস্কৃত")
         SnippetCategory.REPLY -> tr("Quick replies", "দ্রুত উত্তর")
         SnippetCategory.SIGNATURE -> tr("Signatures", "সিগনেচার")
         SnippetCategory.ADDRESS -> tr("Addresses", "ঠিকানা")
@@ -526,8 +525,7 @@ private val SnippetCategory.shownLabel: String
 private val SnippetPack.shownLabel: String
     get() = when (this) {
         SnippetPack.ISLAMIC -> tr("Islamic greetings", "ইসলামিক শুভেচ্ছা")
-        SnippetPack.SANATANI -> tr("Sanatani greetings", "সনাতনী শুভেচ্ছা")
-        SnippetPack.SANSKRIT -> tr("Sanskrit mantras", "সংস্কৃত মন্ত্র")
+        SnippetPack.SANATANI -> tr("Sanatani", "সনাতনী")
         SnippetPack.EVERYDAY -> tr("Everyday messages", "প্রতিদিনের মেসেজ")
     }
 
@@ -536,7 +534,6 @@ private val SnippetPack.iconCategory: SnippetCategory
     get() = when (this) {
         SnippetPack.ISLAMIC -> SnippetCategory.ISLAMIC
         SnippetPack.SANATANI -> SnippetCategory.SANATANI
-        SnippetPack.SANSKRIT -> SnippetCategory.SANSKRIT
         SnippetPack.EVERYDAY -> SnippetCategory.MESSAGE
     }
 
@@ -557,7 +554,6 @@ fun snippetIcon(k: SnippetCategory): Int = when (k) {
     SnippetCategory.MESSAGE -> UiR.drawable.ms_chat
     SnippetCategory.ISLAMIC -> UiR.drawable.ms_dark_mode
     SnippetCategory.SANATANI -> UiR.drawable.ms_auto_awesome
-    SnippetCategory.SANSKRIT -> UiR.drawable.ms_menu_book
     SnippetCategory.REPLY -> UiR.drawable.ms_quickreply
     SnippetCategory.SIGNATURE -> UiR.drawable.ms_signature
     SnippetCategory.ADDRESS -> UiR.drawable.ms_home
