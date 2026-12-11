@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Always dark with Nokshi's deep-green background, so the app never flashes white while
+         it starts (the Compose screens use the same colours, see NokshiColors.kt). -->
+    <style name="Theme.Nokshi" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nokshi_background</item>
+        <item name="android:colorBackground">@color/nokshi_background</item>
+        <item name="android:colorAccent">@color/nokshi_green</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
