@@ -136,6 +136,10 @@ class MainActivity : ComponentActivity() {
                 AppThemeMode.SYSTEM -> systemDark
             }
             NokshiTheme(appDark) {
+                // v1.0.4 opening interface: shown once per fresh app launch (a rotation keeps
+                // the same value, so it never replays for turning the phone). Only here, in
+                // the app — the keyboard service never shows it.
+                var showIntro by rememberSaveable { mutableStateOf(savedInstanceState == null) }
                 val setup by viewModel.setup.collectAsStateWithLifecycle()
                 val personalWords by viewModel.personalWords.collectAsStateWithLifecycle()
                 val learnedCount by viewModel.learnedWordCount.collectAsStateWithLifecycle()
@@ -394,6 +398,9 @@ class MainActivity : ComponentActivity() {
                 }
                 }
             }
+                // The opening interface, over welcome and home alike (it is a later child, so
+                // it draws on top), and gone as soon as it is dismissed.
+                IntroOverlay(visible = showIntro, onDismiss = { showIntro = false })
         }
     }
     }
