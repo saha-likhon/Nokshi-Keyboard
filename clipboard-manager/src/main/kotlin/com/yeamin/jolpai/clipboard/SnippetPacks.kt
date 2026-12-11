@@ -1,0 +1,118 @@
+package com.yeamin.jolpai.clipboard
+
+import com.yeamin.jolpai.data.SnippetCategory
+
+/** One ready-made snippet in a [SnippetPack]. */
+data class PackSnippet(val title: String, val text: String, val shortcut: String, val category: SnippetCategory)
+
+/**
+ * Ready-made snippets people use every day: Islamic greetings and everyday messages, in Bangla
+ * and English. Both packs are added once on their own (see [ClipboardRepository.addPacksOnce]);
+ * the Snippets screen can add them again. Type a shortcut, then space, to insert the text.
+ */
+enum class SnippetPack(val label: String, val items: List<PackSnippet>) {
+    ISLAMIC(
+        "Islamic greetings",
+        listOf(
+            PackSnippet("আসসালামু আলাইকুম", "আসসালামু আলাইকুম", "@salam", SnippetCategory.ISLAMIC),
+            PackSnippet("সালাম (পূর্ণ)", "আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহু", "@salamf", SnippetCategory.ISLAMIC),
+            PackSnippet("সালামের উত্তর", "ওয়ালাইকুম আসসালাম", "@walaikum", SnippetCategory.ISLAMIC),
+            PackSnippet("সালামের উত্তর (পূর্ণ)", "ওয়ালাইকুম আসসালাম ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহু", "@walaikumf", SnippetCategory.ISLAMIC),
+            PackSnippet("Assalamu Alaikum", "Assalamu Alaikum", "@as", SnippetCategory.ISLAMIC),
+            PackSnippet("Wa Alaikum Assalam", "Wa Alaikum Assalam", "@ws", SnippetCategory.ISLAMIC),
+            PackSnippet("বিসমিল্লাহ", "বিসমিল্লাহির রাহমানির রাহিম", "@bismillah", SnippetCategory.ISLAMIC),
+            PackSnippet("আলহামদুলিল্লাহ", "আলহামদুলিল্লাহ", "@alhamd", SnippetCategory.ISLAMIC),
+            PackSnippet("ইনশাআল্লাহ", "ইনশাআল্লাহ", "@insha", SnippetCategory.ISLAMIC),
+            PackSnippet("মাশাআল্লাহ", "মাশাআল্লাহ", "@masha", SnippetCategory.ISLAMIC),
+            PackSnippet("সুবহানাল্লাহ", "সুবহানাল্লাহ", "@subhan", SnippetCategory.ISLAMIC),
+            PackSnippet("আস্তাগফিরুল্লাহ", "আস্তাগফিরুল্লাহ", "@astag", SnippetCategory.ISLAMIC),
+            PackSnippet("জাযাকাল্লাহু খাইরান", "জাযাকাল্লাহু খাইরান", "@jazak", SnippetCategory.ISLAMIC),
+            PackSnippet("আমিন", "আমিন", "@amin", SnippetCategory.ISLAMIC),
+            PackSnippet("ইন্না লিল্লাহ", "ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন", "@inna", SnippetCategory.ISLAMIC),
+            PackSnippet("ঈদ মোবারক", "ঈদ মোবারক! আপনাকে ও আপনার পরিবারকে ঈদের শুভেচ্ছা।", "@eid", SnippetCategory.ISLAMIC),
+            PackSnippet("রমজান মোবারক", "রমজান মোবারক!", "@ramadan", SnippetCategory.ISLAMIC),
+            PackSnippet("জুমা মোবারক", "জুমা মোবারক!", "@jumma", SnippetCategory.ISLAMIC),
+        ),
+    ),
+    SANATANI(
+        "সনাতনী শুভেচ্ছা",
+        listOf(
+            PackSnippet("নমস্কার", "নমস্কার", "@nomoskar", SnippetCategory.SANATANI),
+            PackSnippet("জয় শ্রী কৃষ্ণ", "জয় শ্রী কৃষ্ণ", "@joykrishna", SnippetCategory.SANATANI),
+            PackSnippet("হরে কৃষ্ণ হরে রাম", "হরে কৃষ্ণ হরে রাম", "@harekrishna", SnippetCategory.SANATANI),
+            PackSnippet("জয় মা দুর্গা", "জয় মা দুর্গা", "@joydurga", SnippetCategory.SANATANI),
+            PackSnippet("জয় শ্রী রাম", "জয় শ্রী রাম", "@joyram", SnippetCategory.SANATANI),
+            PackSnippet("শুভ সকাল", "শুভ সকাল, জয় শ্রী কৃষ্ণ", "@shuvosokal", SnippetCategory.SANATANI),
+            PackSnippet("শুভ সন্ধ্যা", "শুভ সন্ধ্যা", "@shuvosondha", SnippetCategory.SANATANI),
+            PackSnippet("শুভ রাত্রি", "শুভ রাত্রি, জয় শ্রী কৃষ্ণ", "@shuvoratri", SnippetCategory.SANATANI),
+            PackSnippet("ঈশ্বর আপনার মঙ্গল করুন", "ঈশ্বর আপনার মঙ্গল করুন", "@mongol", SnippetCategory.SANATANI),
+            PackSnippet("জয় গীতা", "জয় গীতা", "@joygita", SnippetCategory.SANATANI),
+            PackSnippet("জয় জগন্নাথ", "জয় জগন্নাথ", "@joyjagannath", SnippetCategory.SANATANI),
+            PackSnippet("জয় মা কালী", "জয় মা কালী", "@joykali", SnippetCategory.SANATANI),
+            PackSnippet("রাধে রাধে", "রাধে রাধে", "@radhe", SnippetCategory.SANATANI),
+            PackSnippet("হর হর মহাদেব", "হর হর মহাদেব", "@mahadev", SnippetCategory.SANATANI),
+        ),
+    ),
+    SANSKRIT(
+        "সংস্কৃত মন্ত্র",
+        listOf(
+            PackSnippet("ॐ নমঃ শিবায়", "ॐ নমঃ শিবায়", "@om", SnippetCategory.SANSKRIT),
+            PackSnippet("শান্তি মন্ত্র", "ॐ শান্তিঃ শান্তিঃ শান্তিঃ", "@shanti", SnippetCategory.SANSKRIT),
+            PackSnippet(
+                "গায়ত্রী মন্ত্র",
+                "ॐ ভূর্ভুবঃ স্বঃ তৎসবিতুর্বরেণ্যং ভর্গো দেবস্য ধীমহি ধিয়ো যো নঃ প্রচোদয়াৎ",
+                "@gayatri",
+                SnippetCategory.SANSKRIT,
+            ),
+            PackSnippet(
+                "মহামৃত্যুঞ্জয় মন্ত্র",
+                "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात्॥",
+                "@mrityunjay",
+                SnippetCategory.SANSKRIT,
+            ),
+            PackSnippet(
+                "সর্বে ভবন্তু সুখিনঃ",
+                "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः। सर्वे भद्राणि पश्यन्तु मा कश्चिद् दुःखभाग् भवेत्॥",
+                "@sarve",
+                SnippetCategory.SANSKRIT,
+            ),
+            PackSnippet(
+                "তমসো মা জ্যোতির্গময়",
+                "असतो मा सद्गमय। तमसो मा ज्योतिर्गमय। मृत्योर्मा अमृतं गमय॥",
+                "@tamaso",
+                SnippetCategory.SANSKRIT,
+            ),
+            PackSnippet("গণেশ মন্ত্র", "ॐ गं गणपतये नमः", "@ganesh", SnippetCategory.SANSKRIT),
+            PackSnippet(
+                "গুরু মন্ত্র",
+                "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः। गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः॥",
+                "@guru",
+                SnippetCategory.SANSKRIT,
+            ),
+            PackSnippet("লোকাঃ সমস্তাঃ", "लोकाः समस्ताः सुखिनो भवन्तु", "@lokah", SnippetCategory.SANSKRIT),
+        ),
+    ),
+    EVERYDAY(
+        "Everyday messages",
+        listOf(
+            PackSnippet("কেমন আছেন?", "কেমন আছেন?", "@kemon", SnippetCategory.REPLY),
+            PackSnippet("ধন্যবাদ", "অনেক ধন্যবাদ!", "@dhonno", SnippetCategory.REPLY),
+            PackSnippet("শুভ সকাল", "শুভ সকাল!", "@shokal", SnippetCategory.MESSAGE),
+            PackSnippet("শুভ রাত্রি", "শুভ রাত্রি!", "@ratri", SnippetCategory.MESSAGE),
+            PackSnippet("ব্যস্ত আছি", "এখন একটু ব্যস্ত আছি, পরে কথা বলছি।", "@bbusy", SnippetCategory.REPLY),
+            PackSnippet("আসছি", "আমি আসছি, একটু অপেক্ষা করো।", "@aschi", SnippetCategory.REPLY),
+            PackSnippet("পরে ফোন দিচ্ছি", "একটু পরে ফোন দিচ্ছি।", "@phone", SnippetCategory.REPLY),
+            PackSnippet("শুভ জন্মদিন", "শুভ জন্মদিন! তোমার জীবন আনন্দে ভরে উঠুক। 🎂", "@jonmo", SnippetCategory.MESSAGE),
+            PackSnippet("অভিনন্দন", "অভিনন্দন! 🎉", "@ovi", SnippetCategory.MESSAGE),
+            PackSnippet("Thank you", "Thank you so much!", "@ty", SnippetCategory.REPLY),
+            PackSnippet("Good morning", "Good morning! Have a great day.", "@gm", SnippetCategory.MESSAGE),
+            PackSnippet("Good night", "Good night, sleep well.", "@gn", SnippetCategory.MESSAGE),
+            PackSnippet("On my way", "I'm on my way.", "@otw", SnippetCategory.REPLY),
+            PackSnippet("Busy", "I'm busy right now, I'll call you back soon.", "@busy", SnippetCategory.REPLY),
+            PackSnippet("Missed call", "Sorry, I missed your call. I'll call you back soon.", "@missed", SnippetCategory.REPLY),
+            PackSnippet("Happy birthday", "Happy birthday! Wishing you a wonderful year ahead. 🎂", "@hbd", SnippetCategory.MESSAGE),
+            PackSnippet("Congratulations", "Congratulations! 🎉", "@congrats", SnippetCategory.MESSAGE),
+            PackSnippet("Get well soon", "Get well soon! Take care.", "@gws", SnippetCategory.MESSAGE),
+        ),
+    ),
+}
