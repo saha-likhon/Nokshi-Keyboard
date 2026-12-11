@@ -60,21 +60,6 @@ internal object DisplayLabel {
         }
     }
 
-    /** Draws a sign hint with its drawn shape tucked into the corner: top-right at ([right], [top]). */
-    fun drawSignTopRight(canvas: Canvas, label: String, right: Float, top: Float, paint: Paint) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            val shaped = shaped(label, paint)
-            if (shaped != null) return shaped.draw(canvas, right - shaped.ink.right, top - shaped.ink.top, paint)
-        }
-        withSignTypeface(paint) {
-            paint.getTextBounds(label, 0, label.length, bounds)
-            val align = paint.textAlign
-            paint.textAlign = Paint.Align.LEFT
-            canvas.drawText(label, right - bounds.right, top - bounds.top, paint)
-            paint.textAlign = align
-        }
-    }
-
     /** Android 11 and older: a font without a no-break space draws signs in the phone's font. */
     private inline fun withSignTypeface(paint: Paint, draw: () -> Unit) {
         val typeface = paint.typeface

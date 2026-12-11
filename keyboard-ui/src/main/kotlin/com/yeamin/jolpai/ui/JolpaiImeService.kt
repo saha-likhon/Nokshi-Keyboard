@@ -276,12 +276,20 @@ class JolpaiImeService : InputMethodService(), LifecycleOwner, SavedStateRegistr
         favoriteEmoji = emojiDao.observeFavorites().map { l -> l.map { it.emoji } }
             .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
-        // Avro rules first (needed for the first Bangla key press), then history, dictionaries, emoji.
+        // v1.0.4: emoji loads first (see the launch below), then Avro rules (needed for the
+        // first Bangla key press), history and dictionaries.
         scope.launch(Dispatchers.Default) {
+            // v1.0.4: emoji first. The panel used to show "Loading emoji…" on its first open
+            // (the data loaded after the dictionaries), and its first composition paid for
+            // the 25 MB colour-font parse plus a per-emoji draw check for ~1800 emoji on the
+            // main thread — that was the freeze / blank grid. All three are warmed here,
+            // off the main thread, before the panel can open.
+            emojiData = traced("Jolpai.loadEmoji") { EmojiData.load() }
+            prewarmEmojiFont(this@JolpaiImeService)
+            emojiData?.all?.forEach { canDraw(it.value) } // warms the glyph cache
             beginAsyncTrace("Jolpai.loadDictionaries", 0)
             traced("Jolpai.loadAvro") { controller.preloadAvro() }
             suggestionResources.loadAll { scope.launch { controller.onSuggestionDataLoaded() } }
-            emojiData = traced("Jolpai.loadEmoji") { EmojiData.load() }
             buildEmojiPredictor()
             endAsyncTrace("Jolpai.loadDictionaries", 0)
             scope.launch { controller.onSuggestionDataLoaded() }

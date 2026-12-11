@@ -87,6 +87,16 @@ import kotlinx.coroutines.withContext
  */
 private val EmojiFont by lazy { FontFamily(Font(R.font.noto_color_emoji)) }
 
+/**
+ * v1.0.4: warms the bundled colour-emoji font off the main thread. The 25 MB font file is
+ * only parsed the first time the emoji panel opens, and that parse froze / blanked the
+ * first open. Call from the service's background start-up (not at keyboard start): the
+ * font lands in the Resources cache, so the panel's first composition finds it ready.
+ */
+internal fun prewarmEmojiFont(context: android.content.Context) {
+    runCatching { context.resources.getFont(R.font.noto_color_emoji) }
+}
+
 /** What the emoji panel asks the keyboard service to do. */
 interface EmojiPanelActions {
     fun insert(text: String)

@@ -88,13 +88,10 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     private class Cell(val key: Key, val hit: RectF, val draw: RectF) {
         // Prepared once, so drawing doesn't build strings.
         val label: String = DisplayLabel.of(key.label)
-        val hint: String? = key.hint?.let(DisplayLabel::of)
         // Bangla labels use the Bangla letters font (they differ when the fonts are mixed).
         val bangla: Boolean = DisplayLabel.isBangla(label)
-        val hintBangla: Boolean = hint != null && DisplayLabel.isBangla(hint)
         // Devanagari labels use the bundled Noto Sans Devanagari (Hind Siliguri has no Devanagari).
         val devanagari: Boolean = DisplayLabel.isDevanagari(label)
-        val hintDevanagari: Boolean = hint != null && DisplayLabel.isDevanagari(hint)
     }
 
     private var layout = KeyboardLayout(emptyList())
@@ -152,15 +149,9 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         textAlign = Paint.Align.CENTER
         if (palette.boldLabels) typeface = Typeface.DEFAULT_BOLD
     }
-    // The small letter above each key (e.g. ঠ on the ট key): big, bold and full-opacity
-    // so it reads clearly at a glance on a phone — never faint or tiny.
-    private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.RIGHT
-        color = palette.hint
-        alpha = 255
-        isFakeBoldText = true
-        textSize = sp(13f) * palette.labelScale
-    }
+    // v1.0.4: the small corner letters are gone (the user asked for them off the keys).
+    // Key.hint stays in the layout data — it is still the first long-press choice — but
+    // nothing draws it any more, on any layout or symbol page.
     // Colour roles for icons: 0 = label, 1 = on the accent colour, 2 = accent.
     private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent))
     private var regular: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
@@ -169,9 +160,6 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     private var banglaMedium: Typeface = medium
     private var devanagariRegular: Typeface = regular
     private var devanagariMedium: Typeface = medium
-    private var hintTypeface: Typeface = Typeface.DEFAULT
-    private var banglaHintTypeface: Typeface = Typeface.DEFAULT
-    private var devanagariHintTypeface: Typeface = Typeface.DEFAULT
 
     /**
      * Uses the chosen key fonts (regular for letters, medium for labels): [fonts] for English
@@ -188,9 +176,6 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         banglaMedium = bangla?.second?.let { if (bold) KeyFonts.bold(it) else it } ?: defaultMedium
         devanagariRegular = devanagari?.first?.let { if (bold) KeyFonts.bold(it) else it } ?: defaultRegular
         devanagariMedium = devanagari?.second?.let { if (bold) KeyFonts.bold(it) else it } ?: defaultMedium
-        hintTypeface = fonts?.first ?: Typeface.DEFAULT
-        banglaHintTypeface = bangla?.first ?: Typeface.DEFAULT
-        devanagariHintTypeface = devanagari?.first ?: Typeface.DEFAULT
         invalidate()
     }
 
@@ -435,12 +420,26 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         invalidate()
     }
 
+    /**
+     * v1.0.4: keys scale with the phone's width. A fixed 56 dp row is right on a 400 dp-wide
+     * phone, but on a 360 dp phone the same row is tall next to its narrow keys, and the
+     * fixed 23 sp letters look oversized — that is why small phones looked wrong while
+     * Likhon's looked fine. The scale is 1.0 at 400 dp, clamped to 0.85–1.08, so a narrow
+     * phone gets proportionally shorter keys and smaller letters, and a wide one slightly
+     * larger ones. Before layout the view width is 0, so the screen width stands in.
+     */
+    private val widthScale: Float
+        get() {
+            val wDp = (if (width > 0) width else resources.displayMetrics.widthPixels) / density
+            return (wDp / 400f).coerceIn(0.85f, 1.08f)
+        }
+
     private val rowHeight: Float
         get() {
             val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
             // A number row adds a fifth row; keep the keyboard's total height about the same.
             val rowsFactor = if (layout.rows.size > 4) 4f / layout.rows.size * 1.12f else 1f
-            return (if (landscape) 44 else 56) * density * heightScale * rowsFactor.coerceAtMost(1f)
+            return (if (landscape) 44 else 56) * density * heightScale * rowsFactor.coerceAtMost(1f) * widthScale
         }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -625,16 +624,6 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (DisplayLabel.isSign(cell.label)) DisplayLabel.drawSignCentered(canvas, cell.label, r.centerX(), r.centerY(), labelPaint)
             else canvas.drawText(cell.label, r.centerX(), baseline, labelPaint)
         }
-
-        cell.hint?.let { hint ->
-            hintPaint.typeface = when {
-                cell.hintDevanagari -> devanagariHintTypeface
-                cell.hintBangla -> banglaHintTypeface
-                else -> hintTypeface
-            }
-            if (DisplayLabel.isSign(hint)) DisplayLabel.drawSignTopRight(canvas, hint, r.right - 4 * density, r.top + 5 * density, hintPaint)
-            else canvas.drawText(hint, r.right - 4 * density, r.top + 3 * density + hintPaint.textSize, hintPaint)
-        }
     }
 
     private fun keyboardIcon(icon: KeyIcon): KeyboardIcon = when (icon) {
@@ -655,7 +644,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         KeyIcon.EMOJI -> KeyboardIcon.EMOJI
     }
 
-    private fun labelSize(key: Key): Float = palette.labelScale * when {
+    private fun labelSize(key: Key): Float = palette.labelScale * widthScale * when {
         key.style == KeyStyle.SPACE -> sp(13f)
         key.label.length > 2 -> sp(15f)
         key.style == KeyStyle.CHARACTER -> sp(23f)
