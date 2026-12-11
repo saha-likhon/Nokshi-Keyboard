@@ -1282,7 +1282,104 @@ object BuiltInThemes {
         LIGHT, DARK, AMOLED, CLOUD, SKY, MINT, LAVENDER, PEACH, SAKURA, ROSE_GOLD, LAGOON,
         OLIVE_NIGHT, MISTY_BLUE, ARCTIC_NIGHT, MIDNIGHT, MOCHA, GRAPHITE, EMERALD, SAPPHIRE, RUBY, GRAPE,
     ).map(::glassOf)
-    val all: List<KeyboardTheme> = classic + coolDark + chameleon + ambient + dynamicThemes + iphone + classicGlass
+    // ---------------------------------------------------------------- Orbit Board (v1.0.3)
+    // The 15 presets of Orbit Board (fahitakrim/Orbit-Board, Apache 2.0 — LICENSE.md verified
+    // at build time; only the colour values are ported, no Orbit code). Each theme appears
+    // once: "Deep Sea", "Emerald" and "Cotton Candy" already exist in Jolpai with different
+    // colours, so the Orbit ones carry "(Orbit)" in the name. "Dynamic System" is the
+    // wallpaper-colour theme Jolpai already ships as Material You; "Dynamic Nothing" is the
+    // Nothing palette with wallpaper colours. Default stays builtin:nokshi-black.
+    val ORBIT = KeyboardTheme(
+        id = "builtin:orbit", name = "Orbit", dark = true,
+        background = c(0xFF000000), key = c(0xFF1C1D20), keyPressed = c(0xFF2B2D31), functionKey = c(0xFF121212),
+        text = c(0xFFFFFFFF), hint = c(0xFFEAE6E1), accent = c(0xFFE2B438), onAccent = c(0xFF121212),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_NOTHING_DARK = KeyboardTheme(
+        id = "builtin:orbit-nothing-dark", name = "Nothing Dark", dark = true,
+        background = c(0xFF000000), key = c(0xFF1B1A1F), keyPressed = c(0xFF49454F), functionKey = c(0xFF0D0C11),
+        text = c(0xFFE6E1E5), hint = c(0xFFCAC4D0), accent = c(0xFFD71921), onAccent = c(0xFFF1F1F1),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_NOTHING_LIGHT = KeyboardTheme(
+        id = "builtin:orbit-nothing-light", name = "Nothing Light", dark = false,
+        background = c(0xFFFFFBFE), key = c(0xFFFFFFFF), keyPressed = c(0xFFD5D5D5), functionKey = c(0xFFD5D5D5),
+        text = c(0xFF1C1B1F), hint = c(0xFF49454F), accent = c(0xFFD71921), onAccent = c(0xFFFFFFFF),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_AMOLED_NOTHING = KeyboardTheme(
+        id = "builtin:orbit-amoled-nothing", name = "AMOLED Nothing", dark = true,
+        background = c(0xFF000000), key = c(0xFF151419), keyPressed = c(0xFF1B1A1F), functionKey = c(0xFF0D0C11),
+        text = c(0xFFE6E1E5), hint = c(0xFFCAC4D0), accent = c(0xFFD0BCFF), onAccent = c(0xFF381E72),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_AMOLED_DARK_PURPLE = KeyboardTheme(
+        id = "builtin:orbit-amoled-dark-purple", name = "AMOLED Dark Purple", dark = true,
+        background = c(0xFF000000), key = c(0xFF1E1A24), keyPressed = c(0xFF4F378B), functionKey = c(0xFF000000),
+        text = c(0xFFE6E1E5), hint = c(0xFFCCC2DC), accent = c(0xFFD0BCFF), onAccent = c(0xFF381E72),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_CLASSIC_MATERIAL_DARK = KeyboardTheme(
+        id = "builtin:orbit-classic-material-dark", name = "Classic Material Dark", dark = true,
+        background = c(0xFF21272B), key = c(0xFF263238), keyPressed = c(0xFF34434B), functionKey = c(0xFF1B2126),
+        text = c(0xFFFFFFFF), hint = c(0xFFBEC9C7), accent = c(0xFF80CBC4), onAccent = c(0xFF00332F),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_CLASSIC_MATERIAL_LIGHT = KeyboardTheme(
+        id = "builtin:orbit-classic-material-light", name = "Classic Material Light", dark = false,
+        background = c(0xFFE4E7E9), key = c(0xFFECEFF1), keyPressed = c(0xFFCCE8E4), functionKey = c(0xFFDAE5E2),
+        text = c(0xFF191C1C), hint = c(0xFF3F4947), accent = c(0xFF4DB6AC), onAccent = c(0xFF00201D),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_COTTON_CANDY = KeyboardTheme(
+        id = "builtin:orbit-cotton-candy", name = "Cotton Candy (Orbit)", dark = false,
+        background = c(0xFFFFECF9), key = c(0xFFFFFFFF), keyPressed = c(0xFFFFA5F5), functionKey = c(0xFFF2DDEB),
+        text = c(0xFF21191F), hint = c(0xFF51434E), accent = c(0xFFEC5EB4), onAccent = c(0xFF2E001F),
+        shadow = false, keyRadiusDp = 12f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_DEEP_SEA = KeyboardTheme(
+        id = "builtin:orbit-deep-sea", name = "Deep Sea (Orbit)", dark = true,
+        background = c(0xFF12132D), key = c(0xFF1E2038), keyPressed = c(0xFF2A2D55), functionKey = c(0xFF12132A),
+        text = c(0xFFE3E1EC), hint = c(0xFFC5C5DA), accent = c(0xFFBEC2FF), onAccent = c(0xFF000CA5),
+        shadow = false, keyRadiusDp = 12f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_EMERALD = KeyboardTheme(
+        id = "builtin:orbit-emerald", name = "Emerald (Orbit)", dark = true,
+        background = c(0xFF0D1A0B), key = c(0xFF1A2217), keyPressed = c(0xFF242C21), functionKey = c(0xFF161E13),
+        text = c(0xFFDCE5D5), hint = c(0xFFBCCBB4), accent = c(0xFF67FB59), onAccent = c(0xFF003A02),
+        shadow = false, keyRadiusDp = 12f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_SNOWFALL = KeyboardTheme(
+        id = "builtin:orbit-snowfall", name = "Snowfall", dark = false,
+        background = c(0xFFF8F8F8), key = c(0xFFFFFFFF), keyPressed = c(0xFFE5E2E1), functionKey = c(0xFFE0E3E3),
+        text = c(0xFF000000), hint = c(0xFF212525), accent = c(0xFF212223), onAccent = c(0xFFFFFFFF),
+        border = c(0xFFE0E0E0), shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_STEEL_GREY = KeyboardTheme(
+        id = "builtin:orbit-steel-grey", name = "Steel Grey", dark = false,
+        background = c(0xFFA8A8A8), key = c(0xFFBBBBBB), keyPressed = c(0xFFDDD9D9), functionKey = c(0xFF9A9A9A),
+        text = c(0xFF000000), hint = c(0xFF212525), accent = c(0xFF212223), onAccent = c(0xFFFFFFFF),
+        shadow = false, keyRadiusDp = 8f,
+    ).let(ThemeColors::accessible)
+    val ORBIT_SUNFLOWER = KeyboardTheme(
+        id = "builtin:orbit-sunflower", name = "Sunflower", dark = false,
+        background = c(0xFFFFF9EE), key = c(0xFFFFFFFF), keyPressed = c(0xFFF8E287), functionKey = c(0xFFEAE2D0),
+        text = c(0xFF1E1B13), hint = c(0xFF4B4739), accent = c(0xFF6D5E0F), onAccent = c(0xFFFFFFFF),
+        shadow = false, keyRadiusDp = 12f,
+    ).let(ThemeColors::accessible)
+    /** Wallpaper colours (Material You), like Orbit's DynamicSystem. */
+    val ORBIT_DYNAMIC_SYSTEM = MATERIAL_YOU_DARK.copy(id = "builtin:orbit-dynamic-system", name = "Dynamic System", dynamic = true)
+    /** Nothing Dark with wallpaper colours, like Orbit's DynamicNothing. */
+    val ORBIT_DYNAMIC_NOTHING = ORBIT_NOTHING_DARK.copy(id = "builtin:orbit-dynamic-nothing", name = "Dynamic Nothing", dynamic = true)
+
+    val orbit: List<KeyboardTheme> = listOf(
+        ORBIT, ORBIT_NOTHING_DARK, ORBIT_NOTHING_LIGHT, ORBIT_AMOLED_NOTHING, ORBIT_AMOLED_DARK_PURPLE,
+        ORBIT_CLASSIC_MATERIAL_DARK, ORBIT_CLASSIC_MATERIAL_LIGHT, ORBIT_COTTON_CANDY, ORBIT_DEEP_SEA,
+        ORBIT_EMERALD, ORBIT_SNOWFALL, ORBIT_STEEL_GREY, ORBIT_SUNFLOWER,
+        ORBIT_DYNAMIC_SYSTEM, ORBIT_DYNAMIC_NOTHING,
+    )
+
+    val all: List<KeyboardTheme> = classic + coolDark + chameleon + ambient + dynamicThemes + iphone + classicGlass + orbit
 
     // ---------------------------------------------------------------- festivals (2026-11-08)
     // Shown on their own in Themes, and used for the day when "Festival themes" is on (see [Festivals]).
