@@ -72,6 +72,7 @@ enum class SnippetCategory(val storageKey: String, val label: String) {
     MESSAGE("message", "Messages"),
     ISLAMIC("islamic", "Islamic"),
     SANATANI("sanatani", "সনাতনী"),
+    WINTER("winter", "শীত"),
     REPLY("reply", "Quick replies"),
     SIGNATURE("signature", "Signatures"),
     ADDRESS("address", "Addresses"),
