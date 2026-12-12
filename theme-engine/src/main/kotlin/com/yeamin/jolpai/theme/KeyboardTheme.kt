@@ -1426,7 +1426,34 @@ object BuiltInThemes {
 
     val festivals: List<KeyboardTheme> = listOf(BOISHAKH, EKUSHEY, BIJOY, RAMADAN, EID)
 
-    fun byId(id: String): KeyboardTheme? = all.firstOrNull { it.id == id } ?: festivals.firstOrNull { it.id == id }
+    // ---------------------------------------------------------------- winter (শীত)
+    val WINTER_SNOW = KeyboardTheme(
+        id = "builtin:winter-snow", name = "শীতের সকাল", dark = false,
+        background = c(0xFFEAF2F8), backgroundEnd = c(0xFFDCE9F2), key = c(0xFFFFFFFF), keyPressed = c(0xFFD6E4EF),
+        functionKey = c(0xFFDDE8F1), text = c(0xFF22384A), hint = c(0xFF6E879C), accent = c(0xFF2E7CB6), onAccent = c(0xFFFFFFFF),
+        border = c(0xFFC9D9E6), keyRadiusDp = 12f,
+    )
+    val WINTER_FOG = KeyboardTheme(
+        id = "builtin:winter-fog", name = "কুয়াশা", dark = false,
+        background = c(0xFFE8EAE6), backgroundEnd = c(0xFFD8DCD4), key = c(0xFFF7F8F5), keyPressed = c(0xFFD9DDD6),
+        functionKey = c(0xFFDEE1DA), text = c(0xFF35413A), hint = c(0xFF7A857C), accent = c(0xFF4E7A5F), onAccent = c(0xFFFFFFFF),
+        border = c(0xFFCBD2C8), shadow = false, keyRadiusDp = 12f,
+    )
+    val WINTER_NIGHT = KeyboardTheme(
+        id = "builtin:winter-night", name = "শীতের রাত", dark = true,
+        background = c(0xFF101C2A), backgroundEnd = c(0xFF1A2C40), key = c(0xFF24384C), keyPressed = c(0xFF33506B),
+        functionKey = c(0xFF182838), text = c(0xFFF2F7FB), hint = c(0xFFA9C2D6), accent = c(0xFFFFB84D), onAccent = c(0xFF2A1A00),
+        shadow = false, keyRadiusDp = 12f,
+    )
+    val WINTER_PITHA = KeyboardTheme(
+        id = "builtin:winter-pitha", name = "পিঠা-পুলি", dark = false,
+        background = c(0xFFFBF1DF), backgroundEnd = c(0xFFF5E3C4), key = c(0xFFFFFBF2), keyPressed = c(0xFFF0DDB8),
+        functionKey = c(0xFFF3E2C6), text = c(0xFF5A3A1E), hint = c(0xFF9A7A52), accent = c(0xFFB45F2E), onAccent = c(0xFFFFFFFF),
+        border = c(0xFFE4CBA3), keyRadiusDp = 12f,
+    )
+    val winter: List<KeyboardTheme> = listOf(WINTER_SNOW, WINTER_FOG, WINTER_NIGHT, WINTER_PITHA)
+
+    fun byId(id: String): KeyboardTheme? = all.firstOrNull { it.id == id } ?: festivals.firstOrNull { it.id == id } ?: winter.firstOrNull { it.id == id }
 
     /**
      * What the "System" theme (the default on a fresh install) draws: Material You in the phone's
