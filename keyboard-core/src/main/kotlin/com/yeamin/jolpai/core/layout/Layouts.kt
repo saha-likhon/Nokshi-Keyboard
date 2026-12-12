@@ -187,7 +187,9 @@ class LayoutFactory(
                 )
             }
             when (r) {
-                2 -> listOf(shiftKey()) + keys + deleteKey()
+                // Gboard exactly (v2.0.0): shift starts row 4 (প…ষ), delete ends row 5
+                // only — row 3 (ট…ন) has neither.
+                3 -> listOf(shiftKey()) + keys
                 4 -> keys + deleteKey()
                 else -> keys
             }
@@ -442,6 +444,9 @@ class LayoutFactory(
                 pageSwitch,
                 *when {
                     field.isPassword -> arrayOf(comma.copy(zone = GestureZone.COMMA), spaceKey(id, 5f + extraSpace))
+                    // The বাংলা (বাংলাদেশ) layout matches Gboard's bottom row: comma, emoji,
+                    // space, cursor-move, then । and enter. Tap moves right, hold moves left.
+                    id == LayoutId.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 3f + extraSpace), cursorKey())
                     // Gboard puts the comma before the emoji key.
                     look == com.yeamin.jolpai.core.settings.KeyLook.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 4f + extraSpace))
                     else -> arrayOf(emojiKey(), comma.copy(zone = GestureZone.COMMA), spaceKey(id, 4f + extraSpace))
@@ -451,6 +456,12 @@ class LayoutFactory(
             ),
         )
     }
+
+    private fun cursorKey(): Key = Key(
+        "⇄", KeyAction.MoveCursor(1), style = KeyStyle.FUNCTION,
+        popup = listOf(PopupItem("←", KeyAction.MoveCursor(-1)), PopupItem("→", KeyAction.MoveCursor(1))),
+        longPress = KeyAction.MoveCursor(-1),
+    )
 
     private fun emojiKey(): Key =
         Key("😊", KeyAction.ShowPanel(Panel.EMOJI), style = KeyStyle.FUNCTION, icon = KeyIcon.EMOJI)
