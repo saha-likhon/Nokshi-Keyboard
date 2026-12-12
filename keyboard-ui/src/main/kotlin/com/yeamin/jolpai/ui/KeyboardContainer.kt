@@ -89,6 +89,8 @@ class KeyboardContainer(
         val customFontVersion: Long = 0,
         /** Keys split into two halves (worked out from the setting and the orientation). */
         val split: Boolean = false,
+        /** Soft snowfall over the keys (winter, off by default). */
+        val winterSnowfall: Boolean = false,
     )
 
     sealed interface ModeChange {
@@ -830,9 +832,13 @@ class KeyboardContainer(
                     outline.setRoundRect(0, 0, view.width, view.height + r.toInt(), r)
                 }
             }
-            addView(column, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+            addView(column, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
+                // Flush with the bottom edge even if the window ends up taller than the keys.
+                gravity = Gravity.BOTTOM
+            })
         }
         addView(popupView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+        if (options.winterSnowfall) addView(SnowfallView(context), LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         voicePill.visibility = View.GONE
         addView(voicePill, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
 
@@ -1034,6 +1040,7 @@ class KeyboardContainer(
     }
 
     fun render(state: KeyboardUiState) {
+        keyboardView.showKeyHints = state.layoutId == LayoutId.NATIONAL
         keyboardView.setKeyboard(state.layout, state.shift)
         keyboardView.cursorSwipe = state.cursorSwipe
         keyboardView.spaceLanguageSwipe = state.spaceLanguageSwipe

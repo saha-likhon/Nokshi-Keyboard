@@ -521,6 +521,7 @@ class JolpaiImeService : InputMethodService(), LifecycleOwner, SavedStateRegistr
             keyFont = settings.keyFont,
             banglaKeyFont = settings.banglaKeyFont,
             customFontVersion = settings.customKeyFontVersion,
+            winterSnowfall = settings.winterSnowfall,
             split = when (settings.splitKeys) {
                 com.yeamin.jolpai.core.settings.SplitKeys.OFF -> false
                 com.yeamin.jolpai.core.settings.SplitKeys.LANDSCAPE -> landscape
@@ -616,6 +617,7 @@ class JolpaiImeService : InputMethodService(), LifecycleOwner, SavedStateRegistr
                     recents = recents,
                     favorites = favorites,
                     stickers = stickers,
+                    winterStickers = WinterStickers.ensure(this@JolpaiImeService),
                     skinTone = state.emojiSkinTone,
                     gifSource = GifSources.name(settings),
                     startTab = state.emojiTab,

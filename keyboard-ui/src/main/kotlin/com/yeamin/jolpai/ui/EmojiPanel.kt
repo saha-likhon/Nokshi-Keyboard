@@ -84,8 +84,19 @@ import kotlinx.coroutines.withContext
  * the receiving phone draws them with its own system font.
  * Lazy: the 25 MB font file is only touched the first time the emoji panel actually opens,
  * never at app/keyboard startup.
+ *
+ * v2.0.1: this font is COLRv1, which Android only renders from Android 13 (API 33). Below
+ * that every glyph drew blank (reported on Android 10: empty black emoji grid, tapping still
+ * inserted), so older phones use their own system emoji font instead — see
+ * [com.yeamin.jolpai.core.fonts.EmojiFontSupport].
  */
-private val EmojiFont by lazy { FontFamily(Font(R.font.noto_color_emoji)) }
+private val EmojiFont by lazy {
+    if (com.yeamin.jolpai.core.fonts.EmojiFontSupport.useBundledEmojiFont(android.os.Build.VERSION.SDK_INT)) {
+        FontFamily(Font(R.font.noto_color_emoji))
+    } else {
+        FontFamily.Default
+    }
+}
 
 /**
  * v1.0.4: warms the bundled colour-emoji font off the main thread. The 25 MB font file is
@@ -94,6 +105,8 @@ private val EmojiFont by lazy { FontFamily(Font(R.font.noto_color_emoji)) }
  * font lands in the Resources cache, so the panel's first composition finds it ready.
  */
 internal fun prewarmEmojiFont(context: android.content.Context) {
+    // Below Android 13 the panel uses the system emoji font; don't parse 25 MB for nothing.
+    if (!com.yeamin.jolpai.core.fonts.EmojiFontSupport.useBundledEmojiFont(android.os.Build.VERSION.SDK_INT)) return
     runCatching { context.resources.getFont(R.font.noto_color_emoji) }
 }
 
@@ -131,6 +144,7 @@ class EmojiPanelData(
     val recents: List<String>,
     val favorites: List<String>,
     val stickers: List<Sticker>,
+    val winterStickers: List<Sticker> = emptyList(),
     val skinTone: Int,
     /** The GIF service in use ("KLIPY", "GIPHY"), or null when GIF search is off or unavailable. */
     val gifSource: String?,
@@ -144,6 +158,7 @@ private enum class Mode(val icon: String, val label: String) {
     GIFS("GIF", "GIFs"),
     STICKERS("🖼️", "Stickers"),
     KAOMOJI("(^_^)", "Kaomoji"),
+    WINTER("❄️", "শীত"),
 }
 
 /**
@@ -224,6 +239,7 @@ fun EmojiPanel(data: EmojiPanelData, query: String, colors: PanelColors, actions
                 Mode.GIFS -> GifGrid(data.gifSource, query, colors, actions) { notice = it }
                 Mode.STICKERS -> StickerGrid(data.stickers, colors, actions) { notice = it }
                 Mode.KAOMOJI -> KaomojiList(colors, actions)
+                Mode.WINTER -> StickerGrid(data.winterStickers, colors, actions) { notice = it }
             }
             // Long-press: floating bar with skin tones and favourite.
             menuFor?.let { e ->

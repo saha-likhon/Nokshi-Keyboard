@@ -149,9 +149,16 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         textAlign = Paint.Align.CENTER
         if (palette.boldLabels) typeface = Typeface.DEFAULT_BOLD
     }
-    // v1.0.4: the small corner letters are gone (the user asked for them off the keys).
-    // Key.hint stays in the layout data — it is still the first long-press choice — but
-    // nothing draws it any more, on any layout or symbol page.
+    // v2.1.0: corner hint letters are back on the জাতীয় layout only (user request,
+    // Ridmik-style: ঠ above ট, long-press types it). Other layouts stay clean.
+    var showKeyHints: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+    private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
     // Colour roles for icons: 0 = label, 1 = on the accent colour, 2 = accent.
     private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent))
     private var regular: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
@@ -623,6 +630,19 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             val baseline = r.centerY() - (fm.ascent + fm.descent) / 2
             if (DisplayLabel.isSign(cell.label)) DisplayLabel.drawSignCentered(canvas, cell.label, r.centerX(), r.centerY(), labelPaint)
             else canvas.drawText(cell.label, r.centerX(), baseline, labelPaint)
+            // জাতীয় corner hint (ঠ on ট): small, top-right, first long-press choice.
+            val hint = key.hint
+            if (showKeyHints && hint != null && key.style == KeyStyle.CHARACTER) {
+                hintPaint.color = palette.hint
+                hintPaint.textSize = palette.labelScale * widthScale * sp(11f)
+                hintPaint.typeface = banglaRegular
+                val hfm = hintPaint.fontMetrics
+                val hx = r.right - 4 * density
+                val hy = r.top + 3 * density - hfm.ascent
+                val hintLabel = DisplayLabel.of(hint)
+                if (DisplayLabel.isSign(hintLabel)) DisplayLabel.drawSignCentered(canvas, hintLabel, hx - hintPaint.measureText(hintLabel) / 2, r.top + 8 * density, hintPaint)
+                else canvas.drawText(hintLabel, hx, hy, hintPaint)
+            }
         }
     }
 
