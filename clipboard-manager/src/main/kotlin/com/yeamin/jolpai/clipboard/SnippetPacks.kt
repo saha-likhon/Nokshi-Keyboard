@@ -139,4 +139,21 @@ enum class SnippetPack(val label: String, val items: List<PackSnippet>) {
             PackSnippet("Get well soon", "Get well soon! Take care.", "@gws", SnippetCategory.MESSAGE),
         ),
     ),
+    WINTER(
+        "শীতের শুভেচ্ছা",
+        listOf(
+            PackSnippet("শীতের শুভেচ্ছা", "শীতের শুভেচ্ছা! কুয়াশা-ঢাকা সকালটা ভালো কাটুক। ❄️", "@shit", SnippetCategory.WINTER),
+            PackSnippet("শুভ শীতের সকাল", "শুভ শীতের সকাল! গরম চা আর রোদে দিনটা শুরু হোক। ☀️", "@shitsokal", SnippetCategory.WINTER),
+            PackSnippet("পিঠা খেতে এসো", "বাড়িতে পিঠা-পুলি বানানো হচ্ছে, খেতে এসো কিন্তু! 🍮", "@pitha", SnippetCategory.WINTER),
+            PackSnippet("খেজুরের রস", "খেজুরের রস এসেছে, গ্লাস নিয়ে চলে এসো! 🌴", "@ros", SnippetCategory.WINTER),
+            PackSnippet("গুড়ের পায়েস", "নতুন গুড়ের পায়েস রান্না হয়েছে, এক বাটি খেয়ে যাও।", "@payesh", SnippetCategory.WINTER),
+            PackSnippet("কুয়াশা", "আজ খুব কুয়াশা, সাবধানে যেও। 🌫️", "@kuasha", SnippetCategory.WINTER),
+            PackSnippet("গরম কাপড়", "বাইরে ঠান্ডা, গরম কাপড় পরে বের হয়ো। 🧣", "@thanda", SnippetCategory.WINTER),
+            PackSnippet("শীতের রাত", "শীতের রাতে কম্বলের ভেতর গল্প জমুক, শুভ রাত্রি! 🌙", "@shitratri", SnippetCategory.WINTER),
+            PackSnippet("ভাপা পিঠা", "ভাপা পিঠা গরম গরম, দেরি করলে শেষ! 😋", "@vapa", SnippetCategory.WINTER),
+            PackSnippet("চিতই পিঠা", "চিতই পিঠা আর গরুর মাংস — শীতের সেরা জুটি!", "@chitoi", SnippetCategory.WINTER),
+            PackSnippet("সরষে ফুল", "সরষে ফুলে মাঠ হলুদ, শীত এসে গেছে! 🌼", "@shorshe", SnippetCategory.WINTER),
+            PackSnippet("নতুন বছর", "নতুন বছরের শুভেচ্ছা! শীতের মতোই সতেজ হোক বছরটা। 🎉", "@notunbochor", SnippetCategory.WINTER),
+        ),
+    ),
 }

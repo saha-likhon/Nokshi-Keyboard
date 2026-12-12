@@ -202,7 +202,7 @@ class ClipboardRepository @Inject constructor(
         private const val PACK_PREFS = "snippet_packs"
         private const val PACK_VERSION_KEY = "added_version"
         /** Raise when packs gain items that existing installs should get too. */
-        private const val PACK_VERSION = 3
+        private const val PACK_VERSION = 4
         const val MAX_TEXT_CHARS = 50_000
         private const val SHARE_DIR = "clip-share"
         const val CODE_LIFETIME_MS = 60_000L
