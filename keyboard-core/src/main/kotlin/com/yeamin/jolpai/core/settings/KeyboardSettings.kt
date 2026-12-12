@@ -102,6 +102,13 @@ data class KeyboardSettings(
     val festivalThemes: Boolean = true,
     /** Soft snowfall animation over the keys (winter). Off by default. */
     val winterSnowfall: Boolean = false,
+    /** Prayer-time notifications. OFF by default; user turns on in Settings. */
+    val prayerNotifications: Boolean = false,
+    val prayerCity: String = "ঢাকা",
+    val prayerLat: Double = 23.8103,
+    val prayerLon: Double = 90.4125,
+    val emojiFontName: String? = null,
+    val emojiFontVersion: Long = 0,
     /** Keyboard height, percent of normal (70–140), separately for portrait and landscape. Nokshi
      *  starts tall (120% in portrait) with large keys, so it is easy to read and tap. */
     val heightPortrait: Int = 120,
@@ -216,6 +223,9 @@ enum class KeyFont(val storageKey: String, val label: String, val group: Group, 
     ALKATRA("alkatra", "Alkatra", Group.BANGLA_STYLISH),
     TIRO_BANGLA_ITALIC("tiroitalic", "Tiro Bangla Italic", Group.BANGLA_STYLISH),
     BALOO_DA_HEAVY("baloodaheavy", "Baloo Da 2 Heavy", Group.BANGLA_STYLISH),
+    // Bengali calligraphy pack (OFL fonts from Google Fonts).
+    ANEK_BANGLA("anekbangla", "Anek Bangla ক্যালিগ্রাফি", Group.BANGLA_STYLISH),
+    NOTO_SANS_BENGALI("notosansbn", "Noto Sans Bengali", Group.BANGLA_STYLISH),
 
     // English letters only.
     POPPINS("poppins", "Poppins", Group.ENGLISH),
@@ -382,6 +392,12 @@ class KeyboardSettingsRepository @Inject constructor(
                 themeId = p[THEME_ID] ?: KeyboardTheme.DEFAULT_ID,
                 festivalThemes = p[FESTIVAL_THEMES] ?: true,
                 winterSnowfall = p[WINTER_SNOWFALL] ?: false,
+                prayerNotifications = p[PRAYER_NOTIFICATIONS] ?: false,
+                prayerCity = p[PRAYER_CITY] ?: "ঢাকা",
+                prayerLat = (p[PRAYER_LAT] ?: 23.8103f).toDouble(),
+                prayerLon = (p[PRAYER_LON] ?: 90.4125f).toDouble(),
+                emojiFontName = p[EMOJI_FONT_NAME],
+                emojiFontVersion = p[EMOJI_FONT_VERSION] ?: 0L,
                 heightPortrait = (p[HEIGHT_PORTRAIT] ?: 120).coerceIn(70, 140),
                 heightLandscape = (p[HEIGHT_LANDSCAPE] ?: 100).coerceIn(70, 140),
                 numberRow = p[NUMBER_ROW] ?: false,
@@ -457,6 +473,14 @@ class KeyboardSettingsRepository @Inject constructor(
     suspend fun setThemeId(value: String) = dataStore.edit { it[THEME_ID] = value }
     suspend fun setFestivalThemes(value: Boolean) = dataStore.edit { it[FESTIVAL_THEMES] = value }
     suspend fun setWinterSnowfall(value: Boolean) = dataStore.edit { it[WINTER_SNOWFALL] = value }
+    suspend fun setPrayerNotifications(value: Boolean) = dataStore.edit { it[PRAYER_NOTIFICATIONS] = value }
+    suspend fun setPrayerCity(city: String, lat: Double, lon: Double) = dataStore.edit {
+        it[PRAYER_CITY] = city; it[PRAYER_LAT] = lat.toFloat(); it[PRAYER_LON] = lon.toFloat()
+    }
+    suspend fun setEmojiFont(name: String?) = dataStore.edit {
+        if (name == null) it.remove(EMOJI_FONT_NAME) else it[EMOJI_FONT_NAME] = name
+        it[EMOJI_FONT_VERSION] = System.currentTimeMillis()
+    }
     suspend fun setHeight(portrait: Boolean, percent: Int) = dataStore.edit {
         it[if (portrait) HEIGHT_PORTRAIT else HEIGHT_LANDSCAPE] = percent.coerceIn(70, 140)
     }
@@ -567,6 +591,12 @@ class KeyboardSettingsRepository @Inject constructor(
         val BANGLA_AUTO_VOWELS = booleanPreferencesKey("bangla_auto_vowels")
         val FESTIVAL_THEMES = booleanPreferencesKey("festival_themes")
         val WINTER_SNOWFALL = booleanPreferencesKey("winter_snowfall")
+        val PRAYER_NOTIFICATIONS = booleanPreferencesKey("prayer_notifications")
+        val PRAYER_CITY = stringPreferencesKey("prayer_city")
+        val PRAYER_LAT = floatPreferencesKey("prayer_lat")
+        val PRAYER_LON = floatPreferencesKey("prayer_lon")
+        val EMOJI_FONT_NAME = stringPreferencesKey("emoji_font_name")
+        val EMOJI_FONT_VERSION = longPreferencesKey("emoji_font_version")
         val GIF_SEARCH = booleanPreferencesKey("gif_search")
         val REMEMBER_LAST_LAYOUT = booleanPreferencesKey("remember_last_layout")
         val DEFAULT_LAYOUT = stringPreferencesKey("default_layout")
