@@ -1,0 +1,1052 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Nokshi Keyboard — free Bangla keyboard for Android" width="100%">
+</p>
+
+# Nokshi Keyboard — Free Bangla Keyboard for Android · নকশী কিবোর্ড
+
+<p align="center">
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.1.0/NokshiKeyboard-v2.1.0.apk"><img src="https://img.shields.io/badge/Download-APK%20v2.1.0-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download Nokshi Keyboard APK v2.1.0"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases"><img src="https://img.shields.io/badge/All-Releases-174B36?style=for-the-badge&logo=github&logoColor=white" alt="All Nokshi Keyboard releases"></a>
+  <img src="https://img.shields.io/badge/Ads-None-A83232?style=for-the-badge" alt="No ads">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-174B36?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0 and newer">
+  <img src="https://img.shields.io/badge/License-Apache%202.0-174B36?style=for-the-badge" alt="Apache 2.0 license">
+</p>
+
+<p align="center">
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases"><img src="https://img.shields.io/github/downloads/saha-likhon/Nokshi-Keyboard/total?label=downloads&color=6E8A2C&logo=android&logoColor=white" alt="Total downloads"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/stargazers"><img src="https://img.shields.io/github/stars/saha-likhon/Nokshi-Keyboard?style=flat&color=B5C94A&logo=github" alt="GitHub stars"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest"><img src="https://img.shields.io/github/v/release/saha-likhon/Nokshi-Keyboard?color=B5C94A" alt="Latest release"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/blob/main/LICENSE"><img src="https://img.shields.io/github/license/saha-likhon/Nokshi-Keyboard?color=4E6120" alt="Apache 2.0 license"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/saha-likhon/Nokshi-Keyboard/build.yml?branch=main&label=build&logo=githubactions&logoColor=white" alt="Build status"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/commits/main"><img src="https://img.shields.io/github/last-commit/saha-likhon/Nokshi-Keyboard?color=4E6120" alt="Last commit"></a>
+  <img src="https://img.shields.io/badge/Kotlin-2.3.20-F6526F?logo=kotlin&logoColor=white" alt="Kotlin 2.3.20">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose, Material 3">
+  <img src="https://img.shields.io/badge/unit%20tests-617%20passing-6E8A2C" alt="617 unit tests passing">
+  <img src="https://img.shields.io/badge/Made%20in-Bangladesh-006A4E" alt="Made in Bangladesh">
+</p>
+
+<p align="center"><b>লিখুন নিজের মতো, বাংলার টানে</b> — Your keyboard. Your language. No ads, ever.</p>
+
+**Nokshi Keyboard** is a free Bangla keyboard for Android — the best Bangla keyboard for Android if you want Avro phonetic typing, Jatiya and Probhat layouts, Banglish, emoji, GIFs and themes in one clean app, with no ads and no account. Download the Bangla keyboard APK below and type Bangla the way you already think. It is a simple, fast Ridmik alternative made in Bangladesh, for Bangladesh. The **v2.1.0 winter update** adds winter keyboard themes, winter stickers, a snowfall animation, winter greeting snippets and Jatiya corner hint letters (ট → ঠ).
+
+**[🌐 Website](https://saha-likhon.github.io/Nokshi-Keyboard/)** · [What's new](#-whats-new) · [Features](#-features) · [All features](#-all-features) · [Screenshots](#-see-it-in-action) · [Download](#-download-nokshi-keyboard-apk-v210) · [Architecture](#-architecture) · [Build](#-build-from-source) · [FAQ](#-faq--bangla-keyboard-download-and-avro-keyboard-questions) · [বাংলা](#বাংলায়--নকশী-কিবোর্ড-ফ্রি-বাংলা-কিবোর্ড)
+
+## Contents
+
+- [Download](#-download-nokshi-keyboard-apk-v210)
+- [What is Nokshi Keyboard?](#-what-is-nokshi-keyboard)
+- [What's new](#-whats-new)
+- [Why Nokshi Keyboard?](#-why-nokshi-keyboard)
+- [See it in action](#-see-it-in-action)
+- [Features](#-features)
+- [All features](#-all-features)
+- [How to use](#-how-to-use)
+- [সব ফিচার](#-সব-ফিচার)
+- [Download & install](#-download--install)
+- [Architecture](#-architecture)
+- [Build from source](#-build-from-source)
+- [FAQ](#-faq--bangla-keyboard-download-and-avro-keyboard-questions)
+- [Contributing](#-contributing)
+- [Documents](#-documents)
+- [Third-party data](#-third-party-data)
+- [License](#-license)
+- [বাংলায়](#বাংলায়--নকশী-কিবোর্ড-ফ্রি-বাংলা-কিবোর্ড)
+
+## ⬇️ Download Nokshi Keyboard APK (v2.1.0)
+
+| | |
+|---|---|
+| **Latest version** | **v2.1.0** (versionCode 8) — winter update ❄️ |
+| **Download APK** | [**NokshiKeyboard-v2.1.0.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.1.0/NokshiKeyboard-v2.1.0.apk) — 38,496,827 bytes (~37 MB) |
+| **Release page** | [Nokshi Keyboard v2.1.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) |
+| **All versions** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
+| **Package** | `com.likhon.nokshikeyboard` |
+| **Requires** | Android 8.0 (Oreo) or newer |
+| **Price** | Free, no ads, no subscription, no account |
+
+**Which file do I download?** One universal APK for every phone: `NokshiKeyboard-v2.1.0.apk`. There are no separate files for different phones — the same APK installs on old phones, new phones, big screens and small screens. See [Download & install](#-download--install) below for the install steps.
+
+### Verify the download
+
+- **SHA-256:** `752255bc7807edbe173d98e60b73ac021e2f90efd5c517410d54f30348c2b3b8`
+- See `SHA256SUMS.txt` on the [v2.1.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0). The in-app updater checks this file before installing an update, so it is published with every release.
+
+> **No uninstall needed.** v2.1.0 is signed with the same key as earlier versions, so it updates in place — just install it over your current version. Your words, settings, snippets and themes stay.
+
+## 🧵 What is Nokshi Keyboard?
+
+Most keyboards on a phone today are made somewhere else, for someone else. **Nokshi Keyboard** was made in Bangladesh, for Bangladesh — a Bangla-first keyboard that is simple enough for everyone, whether you are an expert or picking up a smartphone for the first time.
+
+It started as a simple idea by **Rakesh Saha Likhon**, a student from **Bangladesh**: *a keyboard that feels like home.* Its name and look come from **Nakshi Kantha** — the running stitch our grandmothers sewed into quilts. A needle, a red thread, and letters that sit right where your thumb expects them. The brand colours are Deep Green, Warm Cream, Nakshi Red and Terracotta, and the icon is a needle upright on a keycap, its red thread curling like a Kantha stitch.
+
+Type in Bangla with Avro phonetic, Jatiya or Probhat. Switch to English or Banglish in one tap. Save the lines you say every day as snippets and insert them with a shortcut. No ads. No account. No clutter. Just your words.
+
+When you open the app, **VEXON** — a friendly white ghost — greets you with the tagline **“লিখুন নিজের মতো, বাংলার টানে”** and guides you on your first run, in Bangla or English. The app itself opens in Bangla, written simply so anyone can use it, and can be switched to English any time.
+
+> **Also known as:** Nokshi Bangla Keyboard · নকশী কিবোর্ড · নকশী বাংলা কিবোর্ড · Nokshi Avro Keyboard
+
+## 🆕 What's new
+
+### v2.1.0 — winter update ❄️ (12 Dec 2026)
+
+- **4 winter themes** — শীতের সকাল (winter morning), কুয়াশা (fog), শীতের রাত (winter night) and পিঠা-পুলি, in their own Winter section in the theme gallery. **221 built-in themes** in total.
+- **8 winter stickers** — Nokshi's own drawn winter sticker set in the emoji panel's ❄️ Winter tab; tap one and it sends as an image.
+- **Snowfall animation** — soft snow falling over the keys while you type. Turn it on in Themes → Winter; it is **off by default** and never blocks a tap.
+- **Winter greetings snippet pack (12)** — শীতের শুভেচ্ছা, পিঠা-পুলি and খেজুরের রস ready messages. **84 ready-made snippets in 4 packs** now.
+- **VEXON in winter dress** — the guide ghost wears a red cap and muffler on the opening and welcome screens.
+- **জাতীয় corner hint letters are back** — small hint letters in the key corners again (ট key shows ঠ, ড shows ঢ, and so on), and long-press types the hinted letter.
+- **Emoji panel fixed on Android 12 and below** — on older phones (for example Android 10) the emoji grid could come up blank; those phones now use the phone's own emoji font, so every emoji shows. Android 13+ is unchanged.
+- **New app UI** — the whole app (home, themes, snippets, settings, tutorial, about) redesigned, light and dark.
+
+### v2.0.0 — new app UI, Gboard-exact বাংলা (বাংলাদেশ) layout (12 Dec 2026)
+
+- **New app UI** — every app screen redesigned in a fresh professional design system, light and dark, with VEXON the guide ghost.
+- **বাংলা (বাংলাদেশ) layout matches Gboard exactly** — same rows, same keys, delete on row 5 only.
+
+### v1.0.4 — cleaner keys, fits every phone, emoji fixed (11 Dec 2026)
+
+- **Cleaner keys** — the small corner letters are gone from the keys. Long-press still shows all the hidden characters.
+- **Fits every phone** — key size and letters now scale with the screen, so small phones no longer look oversized. The key proportions stay the same from a 320 dp phone to a large one.
+- **বাংলা (বাংলাদেশ) layout fixed** — the last keys of row 5 (্‌য, ক্ষ, ঁ) now show and type correctly, with no broken dotted circles.
+- **Emoji panel fixed** — emojis appear right away the first time you open the panel. No blank grid, no freeze.
+- **Lag fixes** — Backspace removes a whole family emoji in one press, and sliding to select moves by whole Bangla letters with their kar.
+- **New opening screen** — when you open the app, VEXON the ghost greets you with the tagline “লিখুন নিজের মতো, বাংলার টানে”. It leaves on its own after 1.8 seconds, and a tap anywhere or Back leaves at once.
+
+### v1.0.3 — Gboard layout, Sanatani 36, 15 extra themes, auto-update (11 Dec 2026)
+
+- **বাংলা (বাংলাদেশ) layout** — the familiar Gboard alphabetical Bangla rows — vowels, then ক খ গ ঘ ঙ … — with long-press vowel forms on every consonant.
+- **Sanatani snippets, one pack of 36** — greetings plus 19 mantras in Bengali script, including গায়ত্রী, মহামৃত্যুঞ্জয়, হরে কৃষ্ণ and more.
+- **15 extra themes** — Orbit, Nothing Dark and Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark and Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System and Dynamic Nothing.
+- **Automatic update check** — when a new version is on GitHub, the app shows a notification and an update card, and updates inside the app. No uninstall; settings, snippets and themes stay.
+
+### v1.0.2 — rebuilt home, Sanskrit layout, faster (11 Dec 2026)
+
+- Fully rebuilt, tidy home: a compact brand header, one theme preview, four quick cards — থিম, স্নিপেট and সেটিংস as tabs at the bottom.
+- Bottom navigation in the VEXON MUSIC style: the active tab sits in a red pill.
+- App mode is Light by default — Dark is a choice in the সেটিংস tab.
+- Welcome page rebuilt in deep green, with VEXON the ghost guide, who also explains the how-to-use tutorial.
+- **Sanskrit layout (সংস্কৃত)** in Devanagari, beside Bangla and English, with its own bundled font.
+- **Sanatani snippets, ready to tap** — নমস্কার, জয় শ্রী কৃষ্ণ, হরে কৃষ্ণ, জয় মা দুর্গা, ওঁ নমঃ শিবায়, গায়ত্রী মন্ত্র and more, including Devanagari mantras (one merged Sanatani pack since v1.0.3; there is no separate Sanskrit snippet pack — Sanskrit is a layout).
+- Snippets screen rebuilt with search, filter chips and ready-made packs with counts.
+- Faster everywhere: the app opens at once, pages slide in quicker, and sounds get ready in the background.
+
+### v1.0.1 — guided setup and tutorial (11 Dec 2026)
+
+- New settings home: branded deep-green header, guided 3-step setup, big category cards and visual theme cards with a mini keyboard preview.
+- How-to-use tutorial inside the app, in simple Bangla — shown once after setup, and any time from the home page.
+- Key hints (the small letter above each key, like ঠ on ট) made bigger, bolder and much easier to read.
+- Settings icons as rounded-square tiles in the Nokshi style; Nokshi themes featured first in the theme gallery.
+
+### v1.0.0 — first release (11 Dec 2026)
+
+- Avro phonetic, জাতীয় and প্রভাত layouts, Banglish and English.
+- On-device suggestions, offline spelling check and offline English–Bangla translation.
+- Voice typing, emoji, GIFs, stickers and kaomoji, clipboard manager, gestures and number pad.
+- Default Black theme and a Nokshi Kantha theme; dark and light modes in settings.
+- Bangla first: the app opens in Bangla, written simply so anyone can use it.
+- Free, no ads, no account, no tracking — everything you type stays on your phone.
+
+[All releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) · [v1.0.4 release notes](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v1.0.4)
+
+## ⭐ Why Nokshi Keyboard?
+
+|  | Nokshi Keyboard | Gboard | Ridmik |
+|---|---|---|---|
+| Avro phonetic typing | ✓ | – | ✓ |
+| Jatiya (জাতীয়) layout | ✓ | ✗ | ✓ |
+| Probhat (প্রভাত) layout | ✓ | ✗ | ✗ |
+| Gboard বাংলা (বাংলাদেশ) layout | ✓ | ✓ | ✗ |
+| Banglish typing | ✓ | – | – |
+| Snippet packs — 84 ready-made (Islamic 18, Sanatani 36, Everyday 18, Winter greetings 12), with `@` shortcuts | ✓ | ✗ | ✗ |
+| 221 built-in themes, incl. Nokshi Kantha and the Orbit 15 | ✓ | – | – |
+| Tall, large keys | ✓ | – | – |
+| No ads | ✓ | ✓ | – |
+| No account needed | ✓ | ✓ | ✓ |
+| Works fully offline | ✓ | ✓ | ✓ |
+| Emoji, GIFs, stickers, kaomoji | ✓ | ✓ | – |
+| Voice typing | ✓ | ✓ | – |
+| Offline English↔Bangla translation | ✓ | – | – |
+
+✓ = built in · ✗ = not included · – = partly, different, or varies by version. Checked against the apps' public feature lists, Dec 2026.
+
+## 👀 See it in action
+
+<p align="center">
+  <img src="assets/icon.png" width="90" alt="Nokshi Keyboard icon — a needle on a keycap with a red Kantha thread">
+  <br>
+  <b>Nokshi Keyboard</b> · নকশী কিবোর্ড — লিখুন নিজের মতো, বাংলার টানে
+</p>
+
+> **Screenshots:** phone screenshots of the keyboard, the themes gallery and the opening screen are being added. The banner above and the icon are the real brand art used in the app. If you want to see a layout or a theme before installing, check the [v2.1.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) and the feature list below — every layout and theme named there is in the app.
+
+## ✨ Features — Avro keyboard, Bangla layouts, emoji, GIFs and more
+
+### ⌨️ Type Bangla your way
+
+| Layout | How you type | Example |
+|---|---|---|
+| **Avro phonetic** | Type Bangla sounds with English letters | `ami` → আমি, `valobashi` → ভালোবাসি, `kemon acho` → কেমন আছো |
+| **Jatiya (জাতীয়)** | Fixed Bangla keys — every key types what is on it | ক on its own key, ো as ে + া |
+| **Probhat (প্রভাত)** | The other classic fixed Bangla layout | Same large keys, Probhat key order |
+| **Gboard “বাংলা (বাংলাদেশ)”** | Alphabetical rows — vowels first, then ক খ গ ঘ ঙ … | Long-press any consonant for its vowel forms |
+| **Banglish** | Bangla in Latin letters, on the English keyboard | `valo achi` stays as Banglish, not “corrected” to English |
+| **English QWERTY** | Full English keyboard, beside Bangla | Standard QWERTY with English suggestions |
+| **Sanskrit (Devanagari)** | Devanagari keys with their own bundled font | Type mantras directly, e.g. ॐ नमः शिवाय |
+
+- 🔢 **Symbols and number pad** — `?১২৩` for symbols and Bengali digits, and a number pad by holding `?১২৩`.
+- 📱 **Fits every phone** — key size and letters scale with the screen width, from small phones to large ones. No more oversized keys on a small screen. Key proportions stay the same from a 320 dp phone to a large one, and the total keyboard height stays between 294 and 371 dp.
+- ⌨️ **Tall, large keys** — keys are tall and wide on purpose, so typing is easy for big thumbs and for first-time smartphone users too.
+
+### 🧠 Suggestions, spelling and next words — on your phone
+
+- 💡 **Word suggestions** — as you type, the suggestion strip offers the next word in Bangla, Banglish or English, from on-device dictionaries and models.
+- ✍️ **Next-word predictions** — the keyboard learns which word usually follows which, from your own typing, and suggests it. It also helps Avro pick the right Bangla word for what you typed.
+- 🔤 **Spelling check** — offline spelling help while you type, including Bangla words typed key by key on Jatiya (পরিক্ষা → পরীক্ষা, মুহুর্ত → মুহূর্ত).
+- 😀 **Emoji suggestions** — up to three emoji sit next to your words, and Bangla and Banglish words get emoji too: *valobashi* or ভালোবাসি gives ❤️, *shuvo jonmodin* gives 🎂.
+- 🔒 **You control the learning** — “Learn from my typing” and “Learn my touch” can be turned off in settings, and learned data can be cleared. Nothing typed in password fields is ever learned.
+
+### ✍️ Snippets — your words, one tap away
+
+- Save the lines you type every day and insert them with a shortcut: type `@shortcut` + space and it expands (it also appears in the suggestion strip).
+- **Three ready-made packs, 84 snippets in total**, added for you once and re-addable any time:
+
+| Pack | Count | Examples |
+|---|---|---|
+| 🌙 **Islamic greetings** | 18 | `@salam` আসসালামু আলাইকুম, `@salamf` (full form), `@walaikum`, `@bismillah`, `@alhamd` আলহামদুলিল্লাহ, `@eid` ঈদ মোবারক |
+| 🪔 **Sanatani** | 36 | `@nomoskar` নমস্কার, `@joykrishna`, `@harekrishna`, `@joydurga`, `@shiv`, `@gayatri` — 14 greetings + 19 Bengali mantras + 3 Devanagari mantras in one pack |
+| 💬 **Everyday messages** | 18 | `@kemon` কেমন আছেন?, `@dhonno`, `@bbusy`, `@jonmo` শুভ জন্মদিন, `@ty`, `@otw` |
+
+- 🔍 Add, edit, delete and search your own snippets, with 10 categories, starter templates and variables like `{date}`, `{time}` and `{bangla_date}` — see [All features](#-all-features).
+
+### 😀 Emoji, GIFs, stickers and clipboard
+
+- **Emoji** — colourful emoji that look the same everywhere, with fast search and recent/favourite emoji. The panel opens at once, even the first time (fixed in v1.0.4 — no more blank grid or freeze on first open).
+- **GIFs** — find and send GIFs from the keyboard. Add your own GIPHY API key in Settings → Media if you want GIPHY search. The app ships with no built-in GIF key, so GIF search needs your own free key — see the [FAQ](#-faq--bangla-keyboard-download-and-avro-keyboard-questions).
+- **Your own stickers and kaomoji** — import your own images as stickers (no built-in sticker packs), plus 54 kaomoji like `(^_^)` in the same panel.
+- **Clipboard manager** — copy history, pin the lines you reuse, paste in one tap. Clipboard history can be turned off, and how long items are kept can be set.
+- **Voice typing** — type by speaking, with a voice bar you can swipe left or right.
+- **English↔Bangla translation** — translate what you typed between English and Bangla from inside the keyboard. The first time you use it, the app asks you to download the offline Bangla pack; after that it works offline.
+
+### 👆 Gestures — learn them once, use them everywhere
+
+- ↔️ **Hold space, then slide** — move the cursor through your text without lifting your thumb.
+- 🔄 **Hold the language button, then slide** — pick a layout from the strip above it; double-tap to jump back to the last one.
+- ✂️ **Hold Enter and slide** — select text, sideways or up and down, by whole Bangla letters with their kar.
+- 👆 **Key shortcuts** — give any key a swipe, hold or double-tap shortcut of your own.
+- 🎓 **Learn gestures** — a “Learn gestures” card at the top of the home page teaches every gesture with short lessons, animations and a practice pad.
+
+### 🎨 Made to feel good
+
+- **Winter update ❄️** — 4 winter themes (শীতের সকাল, কুয়াশা, শীতের রাত, পিঠা-পুলি), 8 winter stickers in the emoji panel's ❄️ tab, a snowfall animation over the keys (Themes → Winter, off by default), a 12-message winter greetings snippet pack, and VEXON in a red cap and muffler.
+- **221 built-in themes** — Black by default, plus the **Nokshi Kantha** theme inspired by real embroidery, Light, Dark, AMOLED, Material You and high contrast, the Orbit 15 (Orbit, Nothing Dark and Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark and Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System and Dynamic Nothing), 5 festival themes that can apply themselves on the day, and a full gallery in 9 families — with a mini keyboard preview on every theme card and filter chips to browse.
+- **Search settings** — a search bar at the top of the home page finds any setting by name, by a similar word, even with a typo, in English, বাংলা or Banglish, and opens that page when you tap it.
+- **VEXON guide** — a friendly ghost who shows you around on your first run and explains the tutorial.
+- **Opening screen** — every time you open the app, VEXON greets you with the tagline “লিখুন নিজের মতো, বাংলার টানে” on deep green. It leaves on its own after 1.8 seconds; a tap anywhere or Back leaves at once. It never appears over the keyboard itself.
+- **Simple and clear** — built for every user in Bangladesh, expert or new; large keys, Bangla-first settings, dark and light modes.
+- **Backup & restore** — save your settings, snippets and themes to a backup file and restore them on a new phone.
+
+### 🔒 Private and offline
+
+- The keyboard works fully offline. Internet is only needed for GIF search, the first download of the offline translation pack, and checking for updates.
+- **No ads, no account, no tracking.** What you type stays on your phone, in an encrypted on-device database, and nothing you type leaves your phone.
+- Clipboard history, learned words and suggestions can all be turned off or cleared in settings.
+
+## 📋 All features
+
+Everything in Nokshi Keyboard, in one place. The [Features](#-features) section above is the highlights; this is the complete catalogue.
+
+### ⌨️ Layouts and keys
+
+| Layout | Notes |
+|---|---|
+| **English QWERTY** | Accents and digits on long-press; optional number row. Banglish is a mode on this layout (Banglish suggestions + model), not a separate layout |
+| **Avro অভ্র phonetic** | Type Bangla sounds in English letters (`ami` → আমি) and pick from candidates |
+| **জাতীয় Jatiya** | Classic fixed Bangla layout |
+| **প্রভাত Probhat** | Classic fixed Bangla layout; off by default, enable it in Settings |
+| **Gboard বাংলা (বাংলাদেশ)** | Alphabetical 5-row Bangla layout, added in v1.0.3; off by default, enable it in Settings |
+| **সংস্কৃত Sanskrit (Devanagari)** | Vowels on Shift, conjuncts on long-press, Devanagari digits |
+
+- **Symbols:** two symbol pages per script — Bangla digits and ৳ on the Bangla side; Devanagari with ₹, ॥ and ॐ on the Sanskrit side.
+- **Number pad:** calculator-style pad; hold a digit for its Bangla form. It opens by itself in number fields, and you can also open it from the toolbar `123`, by holding `?123`, or with a gesture. A phone pad opens by itself in phone-number fields.
+- **Switching layouts:** tap the language button for the next layout, swipe it for next/previous, double-tap for the previous one, or hold and slide to open the layout picker.
+- **Corner hint letters:** জাতীয় keys show small hint letters in the corner (ট → ঠ, ড → ঢ); long-press types the hinted letter.
+- **Long-press time** is adjustable from 150 to 800 ms.
+- **Optional Bangla auto-vowel fixing** (off by default).
+- **Tall, large keys:** portrait key height is 120% by default and adjustable from 70% to 140% for each orientation. Responsive width scaling fits small and large screens.
+- **Keyboard shapes:** optional number row, floating keyboard, one-handed mode (left or right) and a split keyboard for wide screens.
+
+### ✍️ Snippets — 84 ready-made, plus your own
+
+Three ready-made packs are added once for you and can be re-added any time. Type `@shortcut` + space to expand a snippet; matches also appear in the suggestion strip.
+
+| Pack | Count | Examples |
+|---|---|---|
+| 🌙 **Islamic greetings** | 18 | `@salam` আসসালামু আলাইকুম, `@salamf` (full form), `@walaikum`, `@bismillah`, `@alhamd` আলহামদুলিল্লাহ, `@eid` ঈদ মোবারক |
+| 🪔 **Sanatani** | 36 | 14 greetings + 19 Bengali mantras + 3 Devanagari mantras in one merged pack: `@nomoskar`, `@joykrishna`, `@harekrishna`, `@joydurga`, `@shiv`, `@gayatri` |
+| 💬 **Everyday messages** | 18 | `@kemon` কেমন আছেন?, `@dhonno`, `@bbusy`, `@jonmo` শুভ জন্মদিন, `@ty`, `@otw` |
+
+- **Your own snippets:** add, edit, delete and search.
+- **10 categories** — Messages, Islamic, Sanatani, Quick replies, Signatures, Addresses, Phone numbers, Emails, Code, Other — suggested automatically, with filter chips.
+- **6 starter templates** to copy and make yours (`@sig`, `@addr`, `@ph`, `@busy`, …).
+- **Variables** that fill themselves in: `{date}`, `{time}`, `{day}`, `{bangla_date}`, `{clipboard}`, `{cursor}` (Bengali variable names work too).
+
+### 🎨 Themes — 221 built-in
+
+221 built-in themes: 216 in the gallery plus 5 festival themes. Browse with filter chips and a mini keyboard preview on every card. Named favourites include **Black** (the default), **Nokshi Kantha**, **Light**, **Dark**, **AMOLED**, **Material You** (wallpaper colours on Android 12+) and **high contrast**.
+
+| Family | Themes | What it is |
+|---|---:|---|
+| Basics / Essentials | 8 | Everyday essentials |
+| Chameleon | 21 | Takes on the colour of the app you are typing in |
+| Dark | 33 | Dark themes |
+| Light | 25 | Light themes |
+| Ambient | 25 | Glow, spotlight and gradient-glass looks |
+| Dynamic | 37 | Key glow, bouncy dark/light, playful, time-of-day and drifting-glow themes |
+| iPhone-style | 27 | Classic, crystal-glass and liquid-glass looks |
+| Glass | 21 | Classic frosted glass |
+| Orbit | 15 | Orbit, Nothing Dark, Nothing Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark, Classic Material Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System, Dynamic Nothing |
+
+- **5 festival themes** — পহেলা বৈশাখ, একুশে ফেব্রুয়ারি, বিজয় দিবস, রমজান and ঈদ মোবারক. They can apply themselves on the day (on by default; Eid and Ramadan follow the Hijri calendar), and you can also pick any of them by hand.
+- **Custom themes:** duplicate a theme and edit 10 colours, corner radius, key gap and opacity, frosted blur, glass keys, bold labels and shadows; use your own background photo with a darken control; export and import a theme as text.
+- **15 key-press effects** — Ink, Backlight, Letter float, Halo, Light trail, Motes, Pop, Sheen, Sparkle, Droplet, Hearts, Glow line, Rubber, Squish and Jelly — plus bouncy rubber keys.
+
+### 🔤 Key fonts — 33 options
+
+31 bundled key fonts, plus your phone's default font, plus your own font file (`.ttf` / `.otf`, up to 32 MB). The default is **Hind Siliguri**.
+
+- **Bangla fonts** include Kalpurush, Baloo Da 2, Tiro Bangla, Mina, Kalaa and Noto Serif Bengali.
+- **Stylish Bangla fonts** include Galada, Atma and Alkatra.
+- **English fonts** include Poppins, Quicksand and Space Mono, plus 16 stylish English fonts such as Pacifico, Dancing Script and Lobster.
+- **Mix fonts:** pick one key font for English and a different one for Bangla.
+
+### 🧩 Keyboard styles and setup
+
+- **3 keyboard styles:** Classic (slide on space to change language, panels take the place of the keys), Simple, and Modern (tools in the top bar, panels above the keys). Customising a style makes it your Custom style.
+- **7-step welcome** — previous keyboard, style, layouts, and comfort choices (autocorrect, number row, sound, vibration).
+- **Quick and easy setup presets**, a **3-step guided setup** and a **5-step tutorial**.
+- **VEXON**, the white ghost guide, explains everything in Bangla or English.
+- **Opening screen** with the tagline **লিখুন নিজের মতো, বাংলার টানে** — 1.8 seconds, tap or Back to skip, in the app only (never over the keyboard).
+
+### 🧠 Smart typing
+
+- **Suggestions:** 3 candidates while you type, in English, Bangla, Avro and Banglish (Sanskrit has no suggestions), with **next-word prediction**.
+- **3 on-device LSTM models** — English (~4.7 MB), Bangla (~5.9 MB) and Banglish (~2.8 MB) — each can be turned off on its own.
+- **Dictionaries:** English 160,668 words, Bangla 159,425 words, Banglish 16,663 words.
+- **Autocorrect** is English-only and off by default. Bangla spelling fixes are offered as candidates and are never applied by themselves.
+- **Offline spelling and grammar check** in English and Bangla (a/an, repeated words, ি/ী, শ/ষ/স, ন/ণ and দাঁড়ি punctuation; Banglish is left alone) — fix one, fix all, or ignore.
+- **AI proofreading** for English on supported phones, up to 800 characters.
+- **Emoji suggestions:** up to 3, from English and Bangla keywords, Bangla/Banglish phrases, and meaning.
+- **Learning:** learned words, phrases and bigrams (with fading), Avro pick memory and a personal dictionary. Nothing is ever learned in password or private fields.
+- **Auto-capitalise** on by default; **double-space for a full stop** on by default.
+
+### 🎙️ Voice typing
+
+- Dictation through your phone's speech service, in বাংলা, English, or automatic by layout — and you can switch language in the middle of dictating.
+- **Spoken punctuation** — say comma, দাঁড়ি, নতুন লাইন and more.
+- Voice panel, voice bar and a floating pill. (Bangla voice quality depends on your phone's speech service; Nokshi does not claim offline Bangla voice.)
+
+### 🌐 Translation
+
+- **English ⇄ Bangla translation inside the keyboard**, offline after a one-time ~30 MB pack download (tap to download, delete it any time). Swap direction and insert the result in one tap.
+
+### 📋 Clipboard
+
+- **History for text and images** (images up to 10 MB, text up to 50,000 characters), recorded only while Nokshi is the active keyboard, and never from password or sensitive fields.
+- **Retention:** 1 hour, 1 day, 7 days (default), 30 days or forever; up to 100 unpinned items. Pinned items are never deleted automatically.
+- **Folders**, and tabs for Recent, Pinned and Snippets, with search.
+- **Smart categories:** Images, Links, Emails, Codes & OTPs, Phone, Addresses, Code and Text. OTPs expire by themselves after 60 seconds unless pinned.
+
+### 😀 Emoji, GIFs, stickers and kaomoji
+
+- **1,914 emoji** in 9 categories, with Recent and Favourites, 5 skin tones, and search in English and Bangla.
+- **GIFs:** trending, search, quick topics and your recent 24, with animated previews. GIF search needs your own free GIPHY key (Settings → Media); only your search words leave the phone.
+- **Stickers:** your own imported images (up to 2 MB each) — there are no built-in sticker packs.
+- **Kaomoji:** 54, in 6 groups.
+
+### 👆 Gestures
+
+| Gesture | What it does |
+|---|---|
+| Slide on space | Move the cursor |
+| Hold space | Trackpad |
+| Swipe up / down on space | Clipboard / emoji |
+| Slide on backspace | Select words and delete |
+| Hold backspace | Repeat delete |
+| Language button: tap / swipe / double-tap / hold + slide | Next layout / next–previous / previous / layout picker |
+| Double-tap Shift | Caps lock |
+| Slide on the top bar | Undo / redo — 40-step history that works across apps |
+| Swipe a panel down | Close the panel |
+| Shrink the voice bar | Make the voice bar smaller |
+| Long-press | Popups with hidden characters |
+| Long-press `x` / `c` / `v` | Cut / copy / paste |
+| Hold Enter for emoji; hold + slide Enter to select | Both off by default — enable them in Settings |
+
+- **Custom gestures:** assign your own swipe, hold or double-tap on zones (space, comma, full stop, Shift, backspace, top bar) to many actions — including inserting your own text, like `@gmail.com`. Sensitivity, distance and hold time are adjustable.
+- **Learn Gestures screen:** 14 animated lessons with a practice pad.
+
+### ✂️ Editing and tools
+
+- **Editing panel:** cursor pad with a Select toggle, line and word jumps, undo, delete-word and redo, and select all / copy / cut / paste with a preview.
+- **Insert date and time**, including বাংলা তারিখ from the বঙ্গাব্দ calendar.
+- **Calculator in the suggestion strip:** type `250*4` and get `1000`; Bangla digits work too (`১২+৩` → `১৫`).
+- **Fancy text:** 15 styles — Bold, Italic, Script, Gothic, Outline, Mono, Circled, Wide, Small caps, Strike, Underline and more (strike and underline work on Bangla too).
+- **Typing stats, counts only:** words today, total and in the last 7 days, Bangla vs English, WPM, accuracy, minutes typed and emoji count. The words themselves are never stored, and nothing is counted from password fields.
+
+### ⚙️ Settings and the app
+
+- **App language:** English or বাংলা, switched instantly (Bangla is the default).
+- **Settings search:** 106 entries, findable with Bangla, English and Banglish keywords.
+- **Try the keyboard** from a floating button, with text, number, phone, email and password test fields.
+- **Backup and restore** to your own JSON file: settings, dictionary, snippets, custom themes and (optionally) learned words. Clipboard, photos and keys are never in the backup.
+- **Updates:** a daily auto-update check with a notification, and in-app updating with SHA-256 verification and a same-signing-key check — no uninstall needed.
+- **Share** the app with its download link.
+- **Bug report form** that prepares a GitHub issue or email you can inspect first — it never includes your typing or clipboard.
+
+### 🔒 Privacy and permissions
+
+- Typing and suggestions are **offline**; what you type is not sent anywhere.
+- **Encrypted on-device database** (SQLCipher with a Keystore-wrapped key; clipboard pictures are encrypted too).
+- **No ads, no account.**
+- The network is used only for GIF search words, the translation-pack download, voice through your phone's speech service, update check/download, and links you tap yourself.
+- **Permissions:** notifications, install packages (for updates), vibrate, internet, and microphone (voice typing, asked at runtime).
+- **Version 1.0.4** (versionCode 5), Android 8.0+, package `com.likhon.nokshikeyboard`, 617 tests.
+
+
+## 📖 How to use
+
+### First setup — 3 steps
+
+1. Install the APK and open **Nokshi Keyboard**.
+2. Follow the 3-step setup: turn the keyboard on in Android Settings, choose it as your keyboard, and pick your layouts.
+3. VEXON walks you through the tutorial in simple Bangla. You can open the tutorial again any time from the home page.
+
+### Switch layouts
+
+- Tap the globe / language key to switch to the next layout.
+- Hold the language button and slide to pick one from the strip; double-tap it to jump back to the last layout.
+- Turn layouts on or off in Settings, and change their order. Avro, Jatiya, Probhat, বাংলা (বাংলাদেশ), Banglish, English and Sanskrit can all be on at once.
+
+### Hidden characters and symbols
+
+- **Long-press a key** to see its hidden characters — the first choice is the character that used to sit as a small corner letter on the key.
+- Tap `?১২৩` for symbols and Bengali digits, and hold it for the number pad.
+- On the বাংলা (বাংলাদেশ) layout, long-press any consonant for its vowel forms.
+
+### Snippets
+
+- Type a shortcut like `@namaskar` and tap the suggestion to insert the full line.
+- Add your own in the Snippets tab: write the line, give it a short `@shortcut`, and save it.
+- Search snippets, or filter by pack with the chips at the top.
+
+### Themes and appearance
+
+- Open the Themes tab, tap a theme card with its mini keyboard preview, and the keyboard changes at once.
+- Try Black, Nokshi Kantha, Light, or any of the 221 built-in themes. Dark and light app modes live in Settings.
+- Change the key font in Settings if you want a different look for the letters.
+
+### Emoji, GIFs and clipboard
+
+- Tap the emoji key on the keyboard to open emoji, GIFs, stickers and kaomoji in one panel.
+- Tap the clipboard key to see what you copied, pin what you reuse, and paste in one tap.
+- For GIF search, add your own free GIPHY API key once in Settings → Media (see the FAQ).
+
+### Update the app
+
+- Inside the app: **About → Update** checks GitHub for a new release and updates in place.
+- Or download the newest APK from the [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) page and install it over the old version. Your words and settings stay.
+
+## ⬇️ Download & install
+
+**Which file do I download?** One APK for most phones: `NokshiKeyboard-v2.1.0.apk` (~37 MB), from the [v2.1.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0). It works on Android 8.0 (Oreo) and newer — on old phones, new phones, big screens and small screens alike. There is no separate file per phone type.
+
+### How to install
+
+1. Tap **Download APK** at the top of this page.
+2. Open the downloaded `NokshiKeyboard-v2.1.0.apk` file.
+3. If Android asks, allow installing from your browser/files app.
+4. Open **Nokshi Keyboard**, follow the 3-step setup, and turn the keyboard on in Settings.
+5. Switch to it from any keyboard with the globe/switch key. ⌨️
+
+### If the install is blocked
+
+- **“App not installed”** — first uninstall any older Nokshi Keyboard that was signed with a different key (versions before v1.0.3 used a different signing key), then install v2.1.0 fresh. From v1.0.3 onwards every version uses the same key, so future updates install over the old version.
+- **“Install blocked / unknown sources”** — allow installing from your browser or files app when Android asks, then try again.
+- **“Parse error”** — the download may be incomplete. Check the file is 38,496,827 bytes and matches the SHA-256 above, then download it again.
+
+> Tip: keep the app updated from the [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) page, or from **About → Update** inside the app.
+
+## 🏗️ Architecture
+
+Nokshi Keyboard is built in Kotlin as a set of small modules, each doing one job:
+
+| Module | What it does |
+|---|---|
+| `app-shell` | The app itself: home, settings, themes and snippets screens, setup, tutorial, backup, update check |
+| `keyboard-core` | Layouts, typing logic, suggestions wiring, gestures, editing and deletion |
+| `keyboard-ui` | The keyboard view, emoji/GIF/clipboard panels, translation panel, key drawing |
+| `bangla-engine` | Bangla letters, Avro phonetic rules, Jatiya/Probhat composition |
+| `suggestion-engine` | Word suggestions, next-word models, spelling check, Banglish words, emoji hints |
+| `theme-engine` | The theme gallery, theme colours, press effects |
+| `emoji-engine` | Emoji data and emoji search |
+| `media` | GIF search and stickers |
+| `clipboard-manager` | Clipboard history and snippet packs |
+| `voice-input` | Voice typing |
+| `core-data` | On-device encrypted database for learned words, snippets and settings |
+| `lm-trainer` | Training tools for the on-device language models |
+
+The keyboard itself is an Android input method (IME): it runs inside any app — WhatsApp, Messenger, Facebook, Gmail, Chrome and more — and draws its own keys, suggestion strip and panels on top of the app you are typing in. The app (the `app-shell` module) is only the home, settings and setup; the keyboard works even when the app is closed.
+
+A GitHub Actions workflow (`.github/workflows/build.yml`) builds the APK automatically on every push to the main branch. The repo also has CI, release and Pages workflows.
+
+## 🛠️ Build from source
+
+### Requirements
+
+- **Android Studio** (latest stable), or the command line with the Android SDK
+- **JDK 17**
+- **Gradle 9.6.1** (the wrapper is included — `./gradlew` downloads it for you)
+- Kotlin 2.3.20, Jetpack Compose (Material 3)
+
+### Clone and build
+
+```sh
+git clone https://github.com/saha-likhon/Nokshi-Keyboard.git
+cd Nokshi-Keyboard
+./gradlew :app-shell:assembleDebug
+```
+
+The debug APK is produced under `app-shell/build/outputs/apk/debug/`.
+
+For a release build (needs the release keystore, which is not in the repo):
+
+```sh
+./gradlew :app-shell:assembleRelease -PstoreKey
+```
+
+### Testing
+
+```sh
+./gradlew test
+```
+
+The full test suite is **617 tests, 0 failures** in v1.0.4 (390 Android unit tests + 227 JVM tests, 7 pre-existing skips). Run the tests before sending a pull request — see [Contributing](#-contributing).
+
+### Notes for builders
+
+- The emoji font (Noto Color Emoji, 25 MB) is not stored in the repo — the build downloads it during the build.
+- The GIF provider has no built-in API key: GIF search in a build you compile yourself needs your own GIPHY key in Settings → Media, the same as in the released APK.
+- Never commit `gradle.properties`, `local.properties`, `keystore.properties`, or anything under `build/`.
+
+## ❓ FAQ — Bangla keyboard download and Avro keyboard questions
+
+**Is Nokshi Keyboard really free?**
+Yes. Free, no ads, no subscription, no locked features. Download the APK from the [v2.1.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) — nothing to pay, ever.
+
+**How do I download a Bangla keyboard APK for Android?**
+Tap the **Download APK** button at the top of this page, open the downloaded file, allow install from your browser if Android asks, then open Nokshi Keyboard and follow the 3-step setup. That is the whole Bangla keyboard download — no Play Store account needed.
+
+**Is this the best Bangla keyboard for Android?**
+Nokshi Keyboard is built for Bangla-first typing: Avro phonetic, Jatiya, Probhat and the Gboard বাংলা (বাংলাদেশ) layout, Banglish, 84 ready-made snippets (Islamic greetings 18, Sanatani 36, Everyday messages 18), 221 built-in themes, emoji and GIFs — free, offline, and with no ads. Try it and compare it with any other Bangla keyboard; see [Why Nokshi Keyboard?](#-why-nokshi-keyboard) for a side-by-side table.
+
+**How do I type Bangla with Avro?**
+Choose the Avro layout, then type Bangla sounds with English letters — `ami` becomes আমি, `valobashi` becomes ভালোবাসি. The keyboard suggests the right Bangla word as you type.
+
+**Avro, Jatiya or Probhat — which layout should I pick?**
+Pick Avro if you think in English letters (`ami` → আমি). Pick Jatiya if you learned the fixed Bangla keyboard and want every key to type what is on it. Pick Probhat if that is the layout you already know. You can turn on all three and switch with the globe key — try each for a day and keep the one your fingers like.
+
+**What is the difference between the Gboard বাংলা (বাংলাদেশ) layout and Jatiya?**
+The বাংলা (বাংলাদেশ) layout puts Bangla letters in alphabetical order — vowels first, then ক খ গ ঘ ঙ … — the way Gboard shows them. Jatiya is the classic fixed layout with its own key order. Both type the same Bangla; only the key positions differ. If your sister, friend or teacher uses the Gboard layout, pick that one and your fingers will already know where the letters are.
+
+**Does it work offline?**
+Yes. The keyboard works fully offline. Internet is only needed for GIF search, the first download of the offline translation pack, and for checking for updates.
+
+**Which Android versions does it support?**
+Android 8.0 (Oreo) and newer, on most phones and older phones alike.
+
+**How do I update Nokshi Keyboard without uninstalling?**
+In the app, go to **About → Update**, or download the newest APK from the [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) page and install it over the old version. From v1.0.3 onwards every version uses the same signing key, so updates install in place and your words and settings stay.
+
+**Is my typing private? What leaves my phone?**
+Nothing you type leaves your phone. There is no account, no analytics and no cloud: suggestions, learning, clipboard history and translation all run on your device, and learned words are kept in an encrypted on-device database. You can turn learning and clipboard history off, and clear learned data, in settings.
+
+**Why do GIFs ask for a GIPHY API key?**
+The app ships with no built-in GIF key, so GIF search needs a free key of your own. Make a free GIPHY developer account, create an app, copy its API key, and paste it once in the app under Settings → Media → GIPHY API key. Emoji, stickers and kaomoji need no key at all.
+
+**How do I change the theme?**
+Open the Themes tab in the app and tap any theme card. Black is the default; try Nokshi Kantha, Light, or any of the other 221 built-in themes, including the Orbit 15 and the 5 festival themes.
+
+**Are the keys really large?**
+Yes — the keys are tall and wide on purpose, and since v1.0.4 their size scales with your screen, so they stay in proportion on small phones too. If a key still looks wrong on your phone, open an issue with your phone model and a screenshot.
+
+**The emoji panel is blank the first time I open it. What do I do?**
+That was a bug, fixed in v1.0.4 — the panel now opens at once on first use. If you are on v1.0.4 and still see a blank panel, close the app fully and open it again; if it stays blank, open an issue with your phone model and Android version.
+
+**Does it have voice typing?**
+Yes. Tap the microphone key and speak — the voice bar can be swiped left or right. Voice typing uses your phone's speech recognition, so it needs the microphone permission and, on most phones, internet while you speak.
+
+**Can I back up my snippets and settings?**
+Yes. In the app, back up to a file and restore it on a new phone — your settings, snippets and themes come with it.
+
+**How do I report a bug?**
+Open an issue on GitHub with your phone model, Android version, the Nokshi Keyboard version (see About in the app), and what happened — a screenshot helps a lot. Never include anything you typed, your passwords or your clipboard in a bug report.
+
+**Can I help build Nokshi Keyboard?**
+Yes — see [Contributing](#-contributing) below. Bug fixes, new layouts, new themes and Bengali translations are all welcome.
+
+**Who made Nokshi Keyboard?**
+Rakesh Saha Likhon, a student developer from Bangladesh.
+
+## 🤝 Contributing
+
+Found a bug, or want a layout or a theme? Contributions are welcome.
+
+- **Report a bug:** open an issue on GitHub with your phone model, Android version, the Nokshi Keyboard version (see About in the app), and what happened. A screenshot helps. Never include anything you typed, your passwords or your clipboard.
+- **Suggest a feature:** open an issue and say what you want, why, and how you would use it.
+- **Send a fix:** fork the repo, make your change on a branch, run `./gradlew test` (all 617 tests must pass), and open a pull request with a short description of what changed and why.
+- **Code style:** Kotlin, Jetpack Compose for the app screens. Keep the code tidy, keep the Bangla-first design, keep the large keys and the simple wording — and add a test where a fix changes behaviour.
+- **Translations:** the app is Bangla-first with English alongside. If a screen is missing Bangla or a translation reads badly, a pull request fixing the words is welcome.
+
+## 📚 Documents
+
+- [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) — every version, with APK and release notes
+- [v2.1.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) — latest APK, SHA-256 and `SHA256SUMS.txt`
+- [LICENSE](LICENSE) — Apache License 2.0
+- [NOTO-COLOR-EMOJI-OFL.txt](NOTO-COLOR-EMOJI-OFL.txt) — licence for the Noto Color Emoji font
+
+## 📜 Third-party data
+
+- **Noto Color Emoji** — the emoji font, under the SIL Open Font License 1.1 (see `NOTO-COLOR-EMOJI-OFL.txt`). The 25 MB font is downloaded during the build, not stored in the repo.
+- **Hind Siliguri** — the Bangla font used across the app, under the SIL Open Font License.
+- **GIPHY** — GIF search uses GIPHY, but only with a key you add yourself in Settings → Media. No key is built into the app, and no GIF search happens without one.
+- **Avro phonetic rules** — the Avro transliteration scheme, as implemented in the open-source Avro phonetic layout data.
+
+## 📄 License
+
+Nokshi Keyboard is open source under the **Apache License 2.0** — see [LICENSE](LICENSE). Free to use, study and share, with credit.
+
+## 🔍 Keywords
+
+Bangla keyboard, Bengali keyboard, Bangla keyboard for Android, Avro keyboard, Avro keyboard download, Bangla keyboard APK, বাংলা কিবোর্ড, বাংলা কিবোর্ড ডাউনলোড, অভ্র কিবোর্ড, জাতীয় কিবোর্ড, প্রভাত কিবোর্ড, Banglish keyboard, Ridmik alternative, free Bangla keyboard, offline Bangla keyboard, Bengali typing keyboard, Gboard Bangla layout, Islamic snippets keyboard, Sanatani snippets, Bangla keyboard themes, ইসলামিক স্নিপেট, সনাতনী স্নিপেট, বাংলা কিবোর্ড থিম.
+
+## 🔗 Connect
+
+<p align="center">
+  <a href="https://sahalikhon.bro69.workers.dev"><img src="https://img.shields.io/badge/Portfolio-sahalikhon-A83232?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://facebook.com/61596651281388"><img src="https://img.shields.io/badge/Facebook-রাকেশ%20সাহা%20লিখন-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"></a>
+  <a href="https://instagram.com/saha006"><img src="https://img.shields.io/badge/Instagram-%40saha006-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="https://www.linkedin.com/in/rakesh-saha-likhon-8a9232452"><img src="https://img.shields.io/badge/LinkedIn-Rakesh%20Saha%20Likhon-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+</p>
+
+---
+
+<p align="center">
+  <img src="assets/icon.png" width="90" alt="Nokshi Keyboard icon">
+  <br>
+  <b>Nokshi Keyboard</b> · নকশী কিবোর্ড
+  <br>
+  Made with ❤️ in Bangladesh by <b>Rakesh Saha Likhon</b>
+</p>
+
+---
+
+# বাংলায় — নকশী কিবোর্ড: ফ্রি বাংলা কিবোর্ড
+
+<p align="center"><b>লিখুন নিজের মতো, বাংলার টানে</b> — আপনার কিবোর্ড। আপনার ভাষা। বিজ্ঞাপন নেই, কখনোই না।</p>
+
+**নকশী কিবোর্ড** অ্যান্ড্রয়েডের জন্য একটি ফ্রি বাংলা কিবোর্ড — অভ্র ফোনেটিক, জাতীয় ও প্রভাত লেআউট, বাংলিশ, ইমোজি, GIF আর থিম একসাথে, কোনো বিজ্ঞাপন ছাড়া, কোনো অ্যাকাউন্ট ছাড়া। নিচে থেকে বাংলা কিবোর্ড APK ডাউনলোড করুন আর যেভাবে ভাবেন, সেভাবেই বাংলা লিখুন।
+
+## 🧵 গল্প
+
+ফোনের বেশিরভাগ কিবোর্ড বানানো হয় অন্য দেশের, অন্য মানুষের জন্য। **নকশী কিবোর্ড** বানানো হয়েছে বাংলাদেশে, বাংলাদেশের মানুষের জন্য — এমন এক বাংলা কিবোর্ড, যা সবার জন্য সহজ, আপনি বিশেষজ্ঞ হোন বা প্রথমবার স্মার্টফোন ধরুন।
+
+এটা শুরু হয়েছিল **রাকেশ সাহা লিখন**-এর একটা সহজ ভাবনা থেকে: *নিজের ঘরের মতো একটা কিবোর্ড।* এর নাম আর রূপ এসেছে **নকশী কাঁথা** থেকে — যে সেলাই আমাদের দিদিমারা কাঁথায় ফুটিয়ে তুলতেন। একটা সুই, একটা লাল সুতো, আর আপনার আঙুলের নাগালে ঠিকঠাক অক্ষর।
+
+অ্যাপ খুললে **ভেক্সন** — এক বন্ধুসুলভ সাদা ভূত — আপনাকে স্বাগত জানায় আর প্রথমবার সব দেখিয়ে দেয়, বাংলায় বা ইংরেজিতে। অ্যাপটা বাংলায় খোলে, সহজ ভাষায় লেখা, যাতে যে কেউ ব্যবহার করতে পারে।
+
+## ⬇️ ডাউনলোড — বাংলা কিবোর্ড ডাউনলোড
+
+| | |
+|---|---|
+| **সর্বশেষ ভার্সন** | **v2.1.0** (versionCode 8) — শীতের আপডেট ❄️ |
+| **ডাউনলোড** | [**NokshiKeyboard-v2.1.0.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.1.0/NokshiKeyboard-v2.1.0.apk) — ~৩৭ MB |
+| **রিলিজ পেজ** | [Nokshi Keyboard v2.1.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) |
+| **সব ভার্সন** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
+| **প্যাকেজ** | `com.likhon.nokshikeyboard` |
+| **লাগবে** | Android 8.0 বা তার উপরে |
+| **দাম** | ফ্রি, বিজ্ঞাপন নেই |
+
+একটাই APK, সব ফোনের জন্য — আলাদা ফোনের জন্য আলাদা ফাইল নেই। ডাউনলোড যাচাই করতে SHA-256: `752255bc7807edbe173d98e60b73ac021e2f90efd5c517410d54f30348c2b3b8`।
+
+> **আনইনস্টল লাগবে না।** v2.1.0 আগের ভার্সনের ওপরেই আপডেট হবে। আপনার শব্দ, সেটিংস, স্নিপেট আর থিম থেকে যাবে।
+
+### ইনস্টল করবেন যেভাবে
+
+1. উপরে **Download APK**-এ ট্যাপ করুন।
+2. ডাউনলোড করা `NokshiKeyboard-v2.1.0.apk` ফাইলটি খুলুন।
+3. ফোন অনুমতি চাইলে ব্রাউজার/ফাইল অ্যাপ থেকে ইনস্টল করতে দিন।
+4. **নকশী কিবোর্ড** খুলে ৩ ধাপের সেটআপ শেষ করুন, তারপর Settings থেকে কিবোর্ডটি চালু করুন।
+5. যেকোনো কিবোর্ড থেকে গ্লোব/বদল বোতামে ট্যাপ করে এটাতে আসুন। ⌨️
+
+**ইনস্টল না হলে:** “App not installed” দেখালে আগের পুরোনো ভার্সনটি আনইনস্টল করে আবার ইনস্টল করুন (v1.0.3-এর আগের ভার্সনগুলোর সাইন আলাদা ছিল)। v1.0.3 থেকে সব ভার্সন একই সাইনে আপডেট হয়।
+
+## 🆕 নতুন যা আছে
+
+### v1.0.4 — পরিষ্কার কী, সব ফোনে মানানসই, ইমোজি ঠিক
+
+- কী থেকে ছোট কোণার অক্ষর সরানো হয়েছে — কিবোর্ড এখন আরও পরিষ্কার। লং-প্রেস করলে লুকানো অক্ষরগুলো আগের মতোই পাওয়া যাবে।
+- কিবোর্ড এখন সব ফোনে মানানসই: ছোট ফোনে আর বড় দেখাবে না, কী-র মাপ ফোনের স্ক্রিন অনুযায়ী বদলায়।
+- বাংলা (বাংলাদেশ) লেআউট ঠিক করা হয়েছে: ৫ম সারির শেষ কীগুলো (্‌য, ক্ষ, ঁ) এখন ঠিকমতো দেখায় ও লেখে, ভাঙা ডটেড সার্কেল আর নেই।
+- ইমোজি প্যানেল ঠিক করা হয়েছে: প্রথমবার খুললেই ইমোজি দেখা যাবে — ফাঁকা গ্রিড বা আটকে যাওয়া আর নেই।
+- ল্যাগ ঠিক করা হয়েছে: ব্যাকস্পেসে পুরো ফ্যামিলি ইমোজি একবারে মুছবে, আর সিলেক্ট করতে স্লাইড করলে বাংলা অক্ষর কারসহ একসাথে যাবে।
+- অ্যাপ খুললে নতুন একটি শুরুর স্ক্রিন: ভেক্সন আর “লিখুন নিজের মতো, বাংলার টানে”।
+
+### v1.0.3 — Gboard লেআউট, সনাতনী ৩৬, ১৫টি থিম, অটো-আপডেট
+
+- **বাংলা (বাংলাদেশ) লেআউট** — চেনা Gboard বাংলা সারি, প্রতিটা ব্যঞ্জনে লং-প্রেসে স্বরধ্বনি।
+- **সনাতনী স্নিপেট, একসাথে ৩৬টি** — শুভেচ্ছা আর বাংলা অক্ষরে ১৯টি মন্ত্র, গায়ত্রী, মহামৃত্যুঞ্জয়, হরে কৃষ্ণসহ।
+- **১৫টি নতুন থিম** — Orbit, Nothing Dark/Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark/Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System, Dynamic Nothing।
+- **অটো-আপডেট চেক** — গিটহাবে নতুন ভার্সন এলে অ্যাপ জানাবে, অ্যাপের ভেতর থেকেই আপডেট হবে।
+
+### v1.0.2 — নতুন হোম, সংস্কৃত লেআউট, আরও দ্রুত
+
+- নতুন সাজানো হোম, নিচে ট্যাব, গাঢ় সবুজ স্বাগত পাতা আর ভেক্সন গাইড।
+- **সংস্কৃত (দেবনাগরী) লেআউট**, নিজের ফন্টসহ।
+- **সনাতনী স্নিপেট** (দেবনাগরী মন্ত্রসহ একটাই প্যাক, v1.0.3 থেকে) — খুঁজে পাওয়া যায়, ফিল্টার করা যায়। আলাদা সংস্কৃত স্নিপেট প্যাক নেই; সংস্কৃত হলো লেআউট।
+- অ্যাপ আরও দ্রুত খোলে, পাতা দ্রুত বদলায়।
+
+### v1.0.1 — গাইডসহ সেটআপ আর টিউটোরিয়াল
+
+- নতুন সেটিংস হোম, ৩ ধাপের গাইডসহ সেটআপ, থিম কার্ডে ছোট কিবোর্ডের প্রিভিউ।
+- অ্যাপের ভেতরে সহজ বাংলায় ব্যবহার শেখার টিউটোরিয়াল।
+
+### v1.0.0 — প্রথম রিলিজ
+
+- অভ্র ফোনেটিক, জাতীয় ও প্রভাত লেআউট, বাংলিশ আর ইংরেজি।
+- ফোনের ভেতরেই সাজেশন, অফলাইন বানান পরীক্ষা আর ইংরেজি-বাংলা অনুবাদ।
+- ভয়েস টাইপিং, ইমোজি, GIF, স্টিকার, কাওমোজি, ক্লিপবোর্ড, জেসচার আর নম্বর প্যাড।
+- ডিফল্ট কালো থিম আর নকশী কাঁথা থিম; বাংলায় খোলে, বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না।
+
+## ⭐ কেন নকশী কিবোর্ড?
+
+|  | নকশী কিবোর্ড | Gboard | Ridmik |
+|---|---|---|---|
+| অভ্র ফোনেটিক | ✓ | – | ✓ |
+| জাতীয় লেআউট | ✓ | ✗ | ✓ |
+| প্রভাত লেআউট | ✓ | ✗ | ✗ |
+| Gboard বাংলা (বাংলাদেশ) লেআউট | ✓ | ✓ | ✗ |
+| বাংলিশ | ✓ | – | – |
+| স্নিপেট প্যাক — তৈরি ৮৪টি (ইসলামিক ১৮, সনাতনী ৩৬, প্রতিদিনের ১৮, শীতের শুভেচ্ছা ১২), `@` শর্টকাটসহ | ✓ | ✗ | ✗ |
+| ২২১টি বিল্ট-ইন থিম, নকশী কাঁথা আর Orbit ১৫সহ | ✓ | – | – |
+| লম্বা, বড় কী | ✓ | – | – |
+| বিজ্ঞাপন নেই | ✓ | ✓ | – |
+| অ্যাকাউন্ট লাগে না | ✓ | ✓ | ✓ |
+| পুরোপুরি অফলাইনে চলে | ✓ | ✓ | ✓ |
+| ইমোজি, GIF, স্টিকার, কাওমোজি | ✓ | ✓ | – |
+| ভয়েস টাইপিং | ✓ | ✓ | – |
+| অফলাইন ইংরেজি↔বাংলা অনুবাদ | ✓ | – | – |
+
+✓ = আছে · ✗ = নেই · – = আংশিক, আলাদা, বা ভার্সনভেদে বদলায়। ২০২৬ সালের ডিসেম্বরে অ্যাপগুলোর পাবলিক ফিচার তালিকা অনুযায়ী।
+
+## ✨ ফিচার
+
+### বাংলা লিখুন আপনার মতো করে
+
+| লেআউট | যেভাবে লিখবেন | উদাহরণ |
+|---|---|---|
+| **অভ্র ফোনেটিক** | ইংরেজি অক্ষরে বাংলা লিখুন | `ami` → আমি, `valobashi` → ভালোবাসি |
+| **জাতীয়** | প্রতিটা কী-তে যা লেখা, সেটাই টাইপ হবে | ক তার নিজের কী-তে |
+| **প্রভাত** | চেনা প্রভাত লেআউট | একই বড় কী, প্রভাতের সাজানো |
+| **Gboard “বাংলা (বাংলাদেশ)”** | বর্ণানুক্রমিক সারি — প্রথমে স্বরবর্ণ, তারপর ক খ গ ঘ ঙ … | ব্যঞ্জন লং-প্রেস করলে স্বরধ্বনি |
+| **বাংলিশ** | লাতিন অক্ষরে বাংলা | `valo achi` বাংলিশই থাকবে |
+| **ইংরেজি QWERTY** | পুরো ইংরেজি কিবোর্ড | সাধারণ QWERTY |
+| **সংস্কৃত (দেবনাগরী)** | দেবনাগরী কী, নিজের ফন্টসহ | মন্ত্র সরাসরি লিখুন, যেমন ॐ नमः शिवाय |
+
+- 🔢 **চিহ্ন আর নম্বর প্যাড** — `?১২৩` চিহ্ন আর বাংলা সংখ্যার জন্য, ধরে রাখলে নম্বর প্যাড।
+- 📱 **সব ফোনে মানানসই** — ছোট ফোন থেকে বড় ফোন, সবখানে কী-র অনুপাত একই থাকে।
+- ⌨️ **লম্বা, বড় কী** — বড় আঙুলেও সহজে টাইপ করা যায়, প্রথমবার স্মার্টফোন ধরলেও।
+
+### সাজেশন, বানান আর পরের শব্দ
+
+- 💡 **শব্দের সাজেশন** — লিখতে লিখতে পরের শব্দের পরামর্শ, বাংলা, বাংলিশ আর ইংরেজিতে।
+- ✍️ **বানান পরীক্ষা** — অফলাইনে বানানে সাহায্য, যেমন পরিক্ষা → পরীক্ষা।
+- 😀 **ইমোজি সাজেশন** — শব্দের পাশে ইমোজি, *ভালোবাসি* লিখলে ❤️ আসে।
+- 🔒 **শেখা বন্ধ করা যায়** — সেটিংস থেকে “আমার টাইপিং থেকে শেখা” বন্ধ করা যায়, শেখা তথ্য মোছা যায়। পাসওয়ার্ডের ঘরে লেখা কিছুই শেখা হয় না।
+
+### স্নিপেট — আপনার কথা, এক ট্যাপে
+
+- ✍️ প্রতিদিনের লাইনগুলো সেভ করুন — `@shortcut` লিখে স্পেস দিলেই পুরো লাইন বসে যাবে (সাজেশন বারেও আসে)।
+- **তৈরি চারটি প্যাক, মোট ৮৪টি স্নিপেট** — একবার নিজে থেকে যোগ হয়, চাইলে আবার যোগ করা যায়:
+
+| প্যাক | সংখ্যা | উদাহরণ |
+|---|---|---|
+| 🌙 **ইসলামিক শুভেচ্ছা** | ১৮ | `@salam` আসসালামু আলাইকুম, `@salamf` (পূর্ণ রূপ), `@walaikum`, `@bismillah`, `@alhamd` আলহামদুলিল্লাহ, `@eid` ঈদ মোবারক |
+| 🪔 **সনাতনী** | ৩৬ | `@nomoskar` নমস্কার, `@joykrishna`, `@harekrishna`, `@joydurga`, `@shiv`, `@gayatri` — ১৪টি শুভেচ্ছা + বাংলায় ১৯টি মন্ত্র + দেবনাগরীতে ৩টি মন্ত্র, একটাই প্যাকে |
+| 💬 **প্রতিদিনের মেসেজ** | ১৮ | `@kemon` কেমন আছেন?, `@dhonno`, `@bbusy`, `@jonmo` শুভ জন্মদিন, `@ty`, `@otw` |
+
+- 🔍 নিজের স্নিপেট যোগ করুন, বদলান, মুছুন, খুঁজুন — ১০টি ক্যাটাগরি, স্টার্টার টেমপ্লেট আর `{date}`, `{time}`, `{bangla_date}`-এর মতো ভ্যারিয়েবলসহ। বিস্তারিত [সব ফিচার](#-সব-ফিচার)-এ।
+
+### ইমোজি, GIF, স্টিকার আর ক্লিপবোর্ড
+
+- 😀 **ইমোজি** — রঙিন ইমোজি, সবখানে একই রকম দেখায়, দ্রুত খুঁজে পাওয়া যায়।
+- 🎞️ **GIF** — কিবোর্ড থেকেই GIF খুঁজে পাঠান। Settings → Media-তে নিজের GIPHY কী বসালে GIPHY খোঁজা যায়।
+- 😊 **নিজের স্টিকার আর কাওমোজি** — নিজের ছবি স্টিকার হিসেবে যোগ করুন (বিল্ট-ইন স্টিকার প্যাক নেই), আর একই প্যানেলে ৫৪টি কাওমোজি, যেমন `(^_^)`।
+- 📋 **ক্লিপবোর্ড** — কপি করা লেখার ইতিহাস, পিন করে রাখুন, এক ট্যাপে বসান।
+- 🎙️ **ভয়েস টাইপিং** — বলে বলে লিখুন।
+- 🌐 **ইংরেজি↔বাংলা অনুবাদ** — কিবোর্ডের ভেতর থেকেই অনুবাদ, প্রথমবার অফলাইন বাংলা প্যাক ডাউনলোড করে নিলে পরে অফলাইনে চলে।
+
+### অঙ্গভঙ্গি (জেসচার)
+
+- ↔️ **স্পেস বার ধরে স্লাইড** — আঙুল না তুলে কার্সর ঘোরান।
+- 🔄 **ভাষা বোতাম ধরে স্লাইড** — লেআউট বেছে নিন; ডাবল-ট্যাপে আগেরটায় ফিরুন।
+- ✂️ **এন্টার ধরে স্লাইড** — বাংলা অক্ষর কারসহ সিলেক্ট করুন।
+- 🎓 **জেসচার শিখুন** — হোম পেজের কার্ডে প্রতিটা জেসচারের ছোট পাঠ, অ্যানিমেশন আর অনুশীলনের জায়গা।
+
+### ব্যবহারে আরাম
+
+- 🎨 **২২১টি বিল্ট-ইন থিম** — ডিফল্ট কালো, আসল নকশী কাঁথার ছোঁয়ায় **নকশী কাঁথা**, লাইট, ডার্ক, AMOLED, Material You, হাই কনট্রাস্ট, Orbit ১৫, আর দিনে নিজে থেকে বসে যাওয়া ৫টি উৎসবের থিম — ৯টি পরিবারের পুরো গ্যালারি, ফিল্টার চিপসহ।
+- 🔍 **সেটিংস খুঁজুন** — হোম পেজের খোঁজার বারে সেটিংসের নাম লিখলেই সেটা খুঁজে পাওয়া যায়, বাংলা, ইংরেজি বা বাংলিশে।
+- 👻 **ভেক্সন গাইড** — প্রথমবার চালালে এক বন্ধুসুলভ ভূত সব দেখিয়ে দেয়।
+- 💾 **ব্যাকআপ আর রিস্টোর** — সেটিংস, স্নিপেট আর থিম ব্যাকআপ ফাইলে সেভ করুন, নতুন ফোনে ফিরিয়ে আনুন।
+- 🔒 **অফলাইন আর নিরাপদ** — কিবোর্ড পুরোপুরি অফলাইনে চলে। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না, আপনার লেখা ফোনের বাইরে যায় না।
+
+## 📋 সব ফিচার
+
+নকশী কিবোর্ডে যা যা আছে, সব এক জায়গায়। উপরের [ফিচার](#-ফিচার) অংশটা মূল আকর্ষণ; এটা পুরো তালিকা।
+
+### ⌨️ লেআউট আর কী
+
+| লেআউট | বিবরণ |
+|---|---|
+| **ইংরেজি QWERTY** | লং-প্রেসে অ্যাকসেন্ট আর সংখ্যা; চাইলে নম্বর রো। বাংলিশ আলাদা লেআউট নয় — এই লেআউটেই বাংলিশ মোড (বাংলিশ সাজেশন + মডেল) |
+| **অভ্র Avro ফোনেটিক** | ইংরেজি অক্ষরে বাংলা লিখুন (`ami` → আমি), প্রার্থী থেকে বেছে নিন |
+| **জাতীয় Jatiya** | চেনা নির্দিষ্ট বাংলা লেআউট |
+| **প্রভাত Probhat** | চেনা নির্দিষ্ট বাংলা লেআউট; ডিফল্টে বন্ধ, সেটিংস থেকে চালু করুন |
+| **Gboard বাংলা (বাংলাদেশ)** | বর্ণানুক্রমিক ৫ সারির বাংলা লেআউট, v1.0.3-এ যোগ হয়েছে; ডিফল্টে বন্ধ, সেটিংস থেকে চালু করুন |
+| **সংস্কৃত Sanskrit (দেবনাগরী)** | Shift-এ স্বরবর্ণ, লং-প্রেসে যুক্তাক্ষর, দেবনাগরী সংখ্যা |
+
+- **চিহ্ন:** প্রতি লিপিতে দুই পাতা চিহ্ন — বাংলা পাশে বাংলা সংখ্যা আর ৳; সংস্কৃত পাশে দেবনাগরীসহ ₹, ॥ আর ॐ।
+- **নম্বর প্যাড:** ক্যালকুলেটরের মতো প্যাড; সংখ্যা ধরে রাখলে তার বাংলা রূপ। নম্বরের ঘরে নিজে থেকে খোলে, এছাড়া টুলবারের `123`, `?123` ধরে রেখে, বা জেসচারেও খোলা যায়। ফোন নম্বরের ঘরে ফোন প্যাড নিজে থেকে খোলে।
+- **লেআউট বদল:** ভাষা বোতামে ট্যাপ = পরের লেআউট, সোয়াইপ = পরের/আগের, ডাবল-ট্যাপ = আগেরটা, ধরে স্লাইড = লেআউট বাছাই।
+- **কোণার হিন্ট অক্ষর:** জাতীয় বাটনের কোণে ছোট হিন্ট অক্ষর দেখা যায় (ট → ঠ, ড → ঢ); লং-প্রেসে সেই অক্ষরটাই টাইপ হয়।
+- **লং-প্রেসের সময়** ১৫০ থেকে ৮০০ মিলিসেকেন্ড পর্যন্ত বদলানো যায়।
+- **বাংলা অটো-স্বর ঠিক করা** চাইলে চালু করা যায় (ডিফল্টে বন্ধ)।
+- **লম্বা, বড় কী:** খাড়া অবস্থায় কী-র উচ্চতা ডিফল্টে ১২০%, প্রতি ওরিয়েন্টেশনে ৭০%–১৪০% পর্যন্ত বদলানো যায়। প্রস্থ স্ক্রিন অনুযায়ী নিজে মানিয়ে নেয় — ছোট-বড় সব ফোনে।
+- **কিবোর্ডের আকার:** চাইলে নম্বর রো, ভাসমান কিবোর্ড, এক হাতে ব্যবহার (বামে বা ডানে), আর চওড়া স্ক্রিনে ভাগ করা (স্প্লিট) কিবোর্ড।
+
+### ✍️ স্নিপেট — তৈরি ৮৪টি, আর আপনার নিজের
+
+তৈরি তিনটি প্যাক একবার নিজে থেকে যোগ হয়, চাইলে যেকোনো সময় আবার যোগ করা যায়। `@shortcut` লিখে স্পেস দিলেই পুরো লাইন বসে; মিল সাজেশন বারেও আসে।
+
+| প্যাক | সংখ্যা | উদাহরণ |
+|---|---|---|
+| 🌙 **ইসলামিক শুভেচ্ছা** | ১৮ | `@salam` আসসালামু আলাইকুম, `@salamf` (পূর্ণ রূপ), `@walaikum`, `@bismillah`, `@alhamd` আলহামদুলিল্লাহ, `@eid` ঈদ মোবারক |
+| 🪔 **সনাতনী** | ৩৬ | ১৪টি শুভেচ্ছা + বাংলায় ১৯টি মন্ত্র + দেবনাগরীতে ৩টি মন্ত্র একটাই প্যাকে: `@nomoskar`, `@joykrishna`, `@harekrishna`, `@joydurga`, `@shiv`, `@gayatri` |
+| 💬 **প্রতিদিনের মেসেজ** | ১৮ | `@kemon` কেমন আছেন?, `@dhonno`, `@bbusy`, `@jonmo` শুভ জন্মদিন, `@ty`, `@otw` |
+
+- **নিজের স্নিপেট:** যোগ করুন, বদলান, মুছুন, খুঁজুন।
+- **১০টি ক্যাটাগরি** — Messages, Islamic, Sanatani, Quick replies, Signatures, Addresses, Phone numbers, Emails, Code, Other — নিজে থেকে সাজেস্ট হয়, ফিল্টার চিপসহ।
+- **৬টি স্টার্টার টেমপ্লেট** কপি করে নিজের মতো করুন (`@sig`, `@addr`, `@ph`, `@busy`, …)।
+- **ভ্যারিয়েবল** নিজে থেকে ভরে যায়: `{date}`, `{time}`, `{day}`, `{bangla_date}`, `{clipboard}`, `{cursor}` (বাংলা নামেও চলে)।
+
+### 🎨 থিম — ২২১টি বিল্ট-ইন
+
+মোট ২২১টি বিল্ট-ইন থিম: গ্যালারিতে ২১৬টি আর ৫টি উৎসবের থিম। ফিল্টার চিপ দিয়ে ঘুরে দেখুন, প্রতি কার্ডে ছোট কিবোর্ডের প্রিভিউ। চেনা নামগুলোর মধ্যে **কালো Black** (ডিফল্ট), **নকশী কাঁথা**, **লাইট**, **ডার্ক**, **AMOLED**, **Material You** (Android 12+ এ ওয়ালপেপারের রঙ) আর **হাই কনট্রাস্ট**।
+
+| পরিবার | থিম | বিবরণ |
+|---|---:|---|
+| Basics / Essentials | ৮ | প্রতিদিনের প্রয়োজনীয় |
+| Chameleon | ২১ | যে অ্যাপে লিখছেন, তার রঙ ধারণ করে |
+| Dark | ৩৩ | ডার্ক থিম |
+| Light | ২৫ | লাইট থিম |
+| Ambient | ২৫ | গ্লো, স্পটলাইট আর গ্র্যাডিয়েন্ট-গ্লাস রূপ |
+| Dynamic | ৩৭ | কী-তে গ্লো, লাফানো ডার্ক/লাইট, খেলার ছলে, দিনের সময় অনুযায়ী, ভেসে বেড়ানো গ্লো |
+| iPhone-style | ২৭ | ক্লাসিক, ক্রিস্টাল গ্লাস আর লিকুইড গ্লাস রূপ |
+| Glass | ২১ | ক্লাসিক ফ্রস্টেড গ্লাস |
+| Orbit | ১৫ | Orbit, Nothing Dark, Nothing Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark, Classic Material Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System, Dynamic Nothing |
+
+- **৫টি উৎসবের থিম** — পহেলা বৈশাখ, একুশে ফেব্রুয়ারি, বিজয় দিবস, রমজান আর ঈদ মোবারক। দিনে নিজে থেকে বসতে পারে (ডিফল্টে চালু; ঈদ আর রমজান হিজরি ক্যালেন্ডার অনুযায়ী), হাতেও বেছে নেওয়া যায়।
+- **নিজের থিম:** কোনো থিম কপি করে ১০টি রঙ, কোণার গোলভাব, কী-র ফাঁক আর অস্বচ্ছতা, ফ্রস্টেড ব্লার, গ্লাস কী, মোটা লেবেল আর ছায়া বদলান; নিজের ব্যাকগ্রাউন্ড ছবি বসান অন্ধকার করার নিয়ন্ত্রণসহ; থিম টেক্সট হিসেবে এক্সপোর্ট/ইমপোর্ট করুন।
+- **কী চাপার ১৫টি ইফেক্ট** — Ink, Backlight, Letter float, Halo, Light trail, Motes, Pop, Sheen, Sparkle, Droplet, Hearts, Glow line, Rubber, Squish আর Jelly — আর লাফানো রাবারের কী।
+
+### 🔤 কী-র ফন্ট — ৩৩টি অপশন
+
+বান্ডল করা ৩১টি কী-ফন্ট, ফোনের ডিফল্ট ফন্ট, আর নিজের ফন্ট ফাইল (`.ttf` / `.otf`, সর্বোচ্চ ৩২ MB)। ডিফল্ট **Hind Siliguri**।
+
+- **বাংলা ফন্ট:** Kalpurush, Baloo Da 2, Tiro Bangla, Mina, Kalaa, Noto Serif Bengali ইত্যাদি।
+- **স্টাইলিশ বাংলা ফন্ট:** Galada, Atma, Alkatra ইত্যাদি।
+- **ইংরেজি ফন্ট:** Poppins, Quicksand, Space Mono, আর Pacifico, Dancing Script, Lobster-এর মতো ১৬টি স্টাইলিশ ইংরেজি ফন্ট।
+- **মিক্স ফন্ট:** ইংরেজির জন্য এক ফন্ট, বাংলার জন্য আলাদা ফন্ট বেছে নিন।
+
+### 🧩 কিবোর্ড স্টাইল আর সেটআপ
+
+- **৩টি কিবোর্ড স্টাইল:** Classic (স্পেসে স্লাইড করে ভাষা বদল, প্যানেল কী-র জায়গায়), Simple, আর Modern (টুল উপরের বারে, প্যানেল কী-র উপরে)। কোনো স্টাইল নিজের মতো করলেই সেটা Custom হয়ে যায়।
+- **৭ ধাপের স্বাগত পাতা** — আগের কিবোর্ড, স্টাইল, লেআউট, আর আরামের পছন্দ (অটোকারেক্ট, নম্বর রো, শব্দ, ভাইব্রেশন)।
+- **দ্রুত আর সহজ সেটআপ প্রিসেট**, **৩ ধাপের গাইডসহ সেটআপ** আর **৫ ধাপের টিউটোরিয়াল**।
+- **ভেক্সন** — সাদা ভূত গাইড — বাংলায় বা ইংরেজিতে সব বুঝিয়ে দেয়।
+- **শুরুর স্ক্রিনে** ট্যাগলাইন **লিখুন নিজের মতো, বাংলার টানে** — ১.৮ সেকেন্ড, ট্যাপ বা Back-এ এড়িয়ে যাওয়া যায়, শুধু অ্যাপে (কিবোর্ডের উপরে কখনো নয়)।
+
+### 🧠 স্মার্ট টাইপিং
+
+- **সাজেশন:** লিখতে লিখতে ৩টি প্রার্থী — ইংরেজি, বাংলা, অভ্র আর বাংলিশে (সংস্কৃতে সাজেশন নেই) — আর **পরের শব্দের পূর্বাভাস**।
+- **ফোনের ভেতরে ৩টি LSTM মডেল** — ইংরেজি (~৪.৭ MB), বাংলা (~৫.৯ MB), বাংলিশ (~২.৮ MB) — প্রতিটা আলাদা করে বন্ধ করা যায়।
+- **অভিধান:** ইংরেজি ১,৬০,৬৬৮ শব্দ, বাংলা ১,৫৯,৪২৫ শব্দ, বাংলিশ ১৬,৬৬৩ শব্দ।
+- **অটোকারেক্ট** শুধু ইংরেজিতে, ডিফল্টে বন্ধ। বাংলা বানান ঠিক করা প্রার্থী হিসেবে আসে, নিজে থেকে কখনো বসে না।
+- **অফলাইন বানান আর ব্যাকরণ পরীক্ষা** ইংরেজি ও বাংলায় (a/an, পুনরাবৃত্ত শব্দ, ি/ী, শ/ষ/স, ন/ণ আর দাঁড়ির যতিচিহ্ন; বাংলিশে হাত দেওয়া হয় না) — একটা ঠিক করুন, সব ঠিক করুন, বা এড়িয়ে যান।
+- **AI প্রুফরিডিং** ইংরেজির জন্য, সমর্থিত ফোনে, সর্বোচ্চ ৮০০ অক্ষর।
+- **ইমোজি সাজেশন:** সর্বোচ্চ ৩টি — ইংরেজি ও বাংলা কীওয়ার্ড, বাংলা/বাংলিশ বাক্যাংশ আর অর্থ থেকে।
+- **শেখা:** শেখা শব্দ, বাক্যাংশ আর বিগ্রাম (ধীরে মিলিয়ে যায়), অভ্র বাছাইয়ের স্মৃতি, আর ব্যক্তিগত অভিধান। পাসওয়ার্ড বা প্রাইভেট ঘরে লেখা কিছুই কখনো শেখা হয় না।
+- **অটো-ক্যাপিটাল** ডিফল্টে চালু; **ডাবল-স্পেসে দাঁড়ি/ফুলস্টপ** ডিফল্টে চালু।
+
+### 🎙️ ভয়েস টাইপিং
+
+- ফোনের স্পিচ সার্ভিস দিয়ে ডিকটেশন — বাংলা, English, বা লেআউট অনুযায়ী অটো — মাঝপথে ভাষা বদলানোও যায়।
+- **বলে যতিচিহ্ন** — comma, দাঁড়ি, নতুন লাইন ইত্যাদি বললেই বসে।
+- ভয়েস প্যানেল, ভয়েস বার আর ভাসমান পিল। (বাংলা ভয়েসের মান আপনার ফোনের স্পিচ সার্ভিসের ওপর নির্ভর করে; নকশী অফলাইন বাংলা ভয়েসের দাবি করে না।)
+
+### 🌐 অনুবাদ
+
+- **কিবোর্ডের ভেতরেই ইংরেজি ⇄ বাংলা অনুবাদ** — একবার ~৩০ MB প্যাক ডাউনলোড করলেই (ট্যাপ করে ডাউনলোড, যেকোনো সময় মোছা যায়) পরে অফলাইনে চলে। দিক বদলে এক ট্যাপে ফলাফল বসান।
+
+### 📋 ক্লিপবোর্ড
+
+- **লেখা আর ছবির ইতিহাস** (ছবি সর্বোচ্চ ১০ MB, লেখা সর্বোচ্চ ৫০,০০০ অক্ষর) — শুধু নকশী চালু কিবোর্ড থাকলেই রেকর্ড হয়, পাসওয়ার্ড বা সংবেদনশীল ঘর থেকে কখনো নয়।
+- **রাখার সময়:** ১ ঘণ্টা, ১ দিন, ৭ দিন (ডিফল্ট), ৩০ দিন বা চিরকাল; পিন ছাড়া সর্বোচ্চ ১০০টি। পিন করা জিনিস নিজে থেকে কখনো মোছে না।
+- **ফোল্ডার**, আর Recent, Pinned, Snippets ট্যাব — খোঁজার সুবিধাসহ।
+- **স্মার্ট ক্যাটাগরি:** Images, Links, Emails, Codes & OTPs, Phone, Addresses, Code, Text। OTP পিন না করলে ৬০ সেকেন্ডে নিজে থেকে মেয়াদ শেষ হয়ে যায়।
+
+### 😀 ইমোজি, GIF, স্টিকার আর কাওমোজি
+
+- **১,৯১৪টি ইমোজি**, ৯টি ক্যাটাগরিতে — Recent আর Favourites, ৫টি স্কিন টোন, ইংরেজি ও বাংলায় খোঁজা যায়।
+- **GIF:** ট্রেন্ডিং, খোঁজা, দ্রুত টপিক আর সাম্প্রতিক ২৪টি, অ্যানিমেটেড প্রিভিউসহ। GIF খুঁজতে নিজের ফ্রি GIPHY কী লাগবে (Settings → Media); ফোনের বাইরে শুধু আপনার খোঁজার শব্দগুলো যায়।
+- **স্টিকার:** নিজের যোগ করা ছবি (প্রতিটা সর্বোচ্চ ২ MB) — বিল্ট-ইন স্টিকার প্যাক নেই।
+- **কাওমোজি:** ৫৪টি, ৬টি গ্রুপে।
+
+### 👆 জেসচার (অঙ্গভঙ্গি)
+
+| জেসচার | যা হয় |
+|---|---|
+| স্পেসে স্লাইড | কার্সর ঘোরে |
+| স্পেস ধরে রাখা | ট্র্যাকপ্যাড |
+| স্পেসে উপরে / নিচে সোয়াইপ | ক্লিপবোর্ড / ইমোজি |
+| ব্যাকস্পেসে স্লাইড | শব্দ সিলেক্ট করে মোছে |
+| ব্যাকস্পেস ধরে রাখা | বারবার মোছে |
+| ভাষা বোতাম: ট্যাপ / সোয়াইপ / ডাবল-ট্যাপ / ধরে স্লাইড | পরের লেআউট / পরের–আগের / আগেরটা / লেআউট বাছাই |
+| Shift-এ ডাবল-ট্যাপ | ক্যাপস লক |
+| উপরের বারে স্লাইড | আনডু / রিডু — ৪০ ধাপের ইতিহাস, সব অ্যাপে চলে |
+| প্যানেল নিচে সোয়াইপ | প্যানেল বন্ধ |
+| ভয়েস বার ছোট করা | ভয়েস বার ছোট হয় |
+| লং-প্রেস | লুকানো অক্ষরের পপআপ |
+| `x` / `c` / `v` লং-প্রেস | কাট / কপি / পেস্ট |
+| এন্টার ধরে ইমোজি; এন্টার ধরে স্লাইডে সিলেক্ট | দুটোই ডিফল্টে বন্ধ — সেটিংস থেকে চালু করুন |
+
+- **নিজের জেসচার:** জোনে (স্পেস, কমা, দাঁড়ি/ফুলস্টপ, Shift, ব্যাকস্পেস, উপরের বার) নিজের সোয়াইপ, হোল্ড বা ডাবল-ট্যাপ বসান নানা কাজে — নিজের লেখা বসানোও যায়, যেমন `@gmail.com`। সংবেদনশীলতা, দূরত্ব আর ধরে রাখার সময় বদলানো যায়।
+- **জেসচার শেখার পাতা:** ১৪টি অ্যানিমেটেড পাঠ, অনুশীলনের জায়গাসহ।
+
+### ✂️ সম্পাদনা আর টুল
+
+- **সম্পাদনা প্যানেল:** Select টগলসহ কার্সর প্যাড, লাইন ও শব্দ লাফ, আনডু, শব্দ মোছা আর রিডু, আর প্রিভিউসহ সব সিলেক্ট / কপি / কাট / পেস্ট।
+- **তারিখ আর সময় বসান** — বঙ্গাব্দ ক্যালেন্ডারের বাংলা তারিখসহ।
+- **সাজেশন বারে ক্যালকুলেটর:** `250*4` লিখলেই `1000`; বাংলা সংখ্যাও চলে (`১২+৩` → `১৫`)।
+- **ফ্যান্সি টেক্সট:** ১৫টি স্টাইল — Bold, Italic, Script, Gothic, Outline, Mono, Circled, Wide, Small caps, Strike, Underline ইত্যাদি (strike আর underline বাংলাতেও চলে)।
+- **টাইপিংয়ের হিসাব, শুধু সংখ্যায়:** আজকের, মোট আর শেষ ৭ দিনের শব্দ, বাংলা বনাম ইংরেজি, WPM, নির্ভুলতা, টাইপের মিনিট আর ইমোজির সংখ্যা। শব্দগুলো নিজে কখনো রাখা হয় না, পাসওয়ার্ডের ঘর থেকে কিছু গোনা হয় না।
+
+### ⚙️ সেটিংস আর অ্যাপ
+
+- **অ্যাপের ভাষা:** English বা বাংলা, সঙ্গে সঙ্গে বদলায় (ডিফল্ট বাংলা)।
+- **সেটিংস খোঁজা:** ১০৬টি এন্ট্রি, বাংলা, ইংরেজি আর বাংলিশ কীওয়ার্ডে খুঁজে পাওয়া যায়।
+- **কিবোর্ড চেষ্টা করুন** ভাসমান বোতাম থেকে — লেখা, নম্বর, ফোন, ইমেইল আর পাসওয়ার্ড পরীক্ষার ঘরসহ।
+- **ব্যাকআপ আর রিস্টোর** নিজের JSON ফাইলে: সেটিংস, অভিধান, স্নিপেট, নিজের থিম আর (চাইলে) শেখা শব্দ। ক্লিপবোর্ড, ছবি আর কী কখনো ব্যাকআপে থাকে না।
+- **আপডেট:** প্রতিদিন অটো-আপডেট চেক আর নোটিফিকেশন, অ্যাপের ভেতরে SHA-256 যাচাই আর একই সাইনিং-কী পরীক্ষাসহ আপডেট — আনইনস্টল লাগে না।
+- ডাউনলোড লিংকসহ অ্যাপ **শেয়ার** করুন।
+- **বাগ রিপোর্ট ফর্ম** — আগে দেখে নেওয়ার মতো GitHub issue বা ইমেইল তৈরি করে দেয়; আপনার লেখা বা ক্লিপবোর্ড কখনো থাকে না।
+
+### 🔒 গোপনীয়তা আর অনুমতি
+
+- টাইপিং আর সাজেশন **অফলাইনে** চলে; আপনার লেখা কোথাও পাঠানো হয় না।
+- **ফোনের ভেতরে এনক্রিপ্টেড ডেটাবেস** (Keystore-মোড়া কীসহ SQLCipher; ক্লিপবোর্ডের ছবিও এনক্রিপ্টেড)।
+- **বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই।**
+- নেটওয়ার্ক ব্যবহার হয় শুধু GIF খোঁজার শব্দে, অনুবাদ প্যাক ডাউনলোডে, ফোনের স্পিচ সার্ভিসে ভয়েসে, আপডেট চেক/ডাউনলোডে, আর নিজে ট্যাপ করা লিংকে।
+- **অনুমতি:** নোটিফিকেশন, প্যাকেজ ইনস্টল (আপডেটের জন্য), ভাইব্রেট, ইন্টারনেট, আর মাইক্রোফোন (ভয়েস টাইপিং, ব্যবহারের সময় চাওয়া হয়)।
+- **ভার্সন 1.0.4** (versionCode 5), Android 8.0+, প্যাকেজ `com.likhon.nokshikeyboard`, ৬১৭টি টেস্ট।
+
+
+## 📖 ব্যবহার করবেন যেভাবে
+
+1. APK ইনস্টল করে **নকশী কিবোর্ড** খুলুন, ৩ ধাপের সেটআপ শেষ করুন।
+2. গ্লোব বোতামে ট্যাপ করে লেআউট বদলান, ধরে স্লাইড করে বেছে নিন।
+3. লুকানো অক্ষরের জন্য যেকোনো কী **লং-প্রেস** করুন।
+4. স্নিপেট বসাতে `@` শর্টকাট লিখুন, যেমন `@namaskar`।
+5. থিম বদলাতে Themes ট্যাবে যান, ইমোজির জন্য ইমোজি কী চাপুন।
+6. আপডেট করতে অ্যাপের ভেতরে **About → Update**-এ যান।
+
+## 🏗️ আর্কিটেকচার (সংক্ষেপে)
+
+নকশী কিবোর্ড Kotlin-এ ছোট ছোট মডিউলে বানানো: `app-shell` (অ্যাপ, সেটিংস, থিম), `keyboard-core` (লেআউট, টাইপিং, জেসচার), `keyboard-ui` (কিবোর্ড দেখানো, প্যানেল), `bangla-engine` (বাংলা, অভ্র), `suggestion-engine` (সাজেশন, বানান), `theme-engine` (থিম), `emoji-engine` (ইমোজি), `media` (GIF), `clipboard-manager` (ক্লিপবোর্ড, স্নিপেট), `voice-input` (ভয়েস), `core-data` (ফোনের ভেতরে এনক্রিপ্টেড ডেটাবেস), `lm-trainer` (ভাষা মডেলের প্রশিক্ষণ)।
+
+## 🛠️ সোর্স থেকে বানাবেন যেভাবে
+
+Gradle 9.6.1, JDK 17 আর Android Studio লাগবে। `git clone https://github.com/saha-likhon/Nokshi-Keyboard.git` করে `./gradlew :app-shell:assembleDebug` চালান। টেস্ট চালাতে `./gradlew test` — v1.0.4-এ ৬১৭টি টেস্ট, সব পাস।
+
+## ❓ সাধারণ প্রশ্ন
+
+**এটা কি সত্যিই ফ্রি?**
+হ্যাঁ। বিজ্ঞাপন নেই, সাবস্ক্রিপশন নেই, কিছু আটকানো নেই।
+
+**বাংলা কিবোর্ড ডাউনলোড করব কীভাবে?**
+এই পেজের উপরে Download APK বোতামে ট্যাপ করুন, ফাইলটি খুলে ইনস্টল করুন, তারপর অ্যাপ খুলে ৩ ধাপের সেটআপ শেষ করুন।
+
+**অভ্র, জাতীয় না প্রভাত — কোনটা নেব?**
+অভ্র নিন, যদি ইংরেজি অক্ষরে ভাবেন (`ami` → আমি)। জাতীয় নিন, যদি চেনা বাংলা কিবোর্ডে অভ্যস্ত হন। প্রভাত নিন, যদি প্রভাতই আপনার চেনা হয়। তিনটাই চালু রেখে গ্লোব কী দিয়ে বদলে দেখুন — যেটা আঙুলে ভালো লাগে, সেটাই রাখুন।
+
+**Gboard বাংলা লেআউট আর জাতীয়র পার্থক্য কী?**
+বাংলা (বাংলাদেশ) লেআউটে অক্ষর বর্ণানুক্রমে সাজানো — প্রথমে স্বরবর্ণ, তারপর ক খ গ ঘ ঙ … জাতীয়তে চেনা নির্দিষ্ট সাজানো। দুটোতেই একই বাংলা লেখা যায়, শুধু কী-র জায়গা আলাদা।
+
+**অভ্র দিয়ে বাংলা লিখব কীভাবে?**
+অভ্র লেআউট বেছে নিন, তারপর ইংরেজি অক্ষরে বাংলা লিখুন — `ami` লিখলেই আমি হবে।
+
+**ইন্টারনেট লাগবে?**
+না। কিবোর্ড পুরোপুরি অফলাইনে চলে। শুধু GIF আর আপডেট চেক করতে ইন্টারনেট লাগে।
+
+**কোন অ্যান্ড্রয়েডে চলবে?**
+Android 8.0 (Oreo) বা তার উপরের যেকোনো ভার্সনে।
+
+**আপডেট করব কীভাবে?**
+অ্যাপের ভেতরে About → Update-এ যান, অথবা নতুন APK ডাউনলোড করে পুরোনো ভার্সনের ওপরে ইনস্টল করুন। v1.0.3 থেকে আপডেট নিজে থেকেই পুরোনো ভার্সনের ওপরে বসে।
+
+**আমার লেখা কি নিরাপদ? ফোনের বাইরে যায়?**
+না, কিছুই ফোনের বাইরে যায় না। অ্যাকাউন্ট নেই, ট্র্যাকিং নেই — সাজেশন, শেখা, ক্লিপবোর্ড আর অনুবাদ সব ফোনের ভেতরেই চলে। শেখা আর ক্লিপবোর্ড বন্ধ করা যায়, শেখা তথ্য মোছা যায়।
+
+**GIF-এর জন্য GIPHY কী লাগবে কেন?**
+অ্যাপে কোনো GIF কী আগে থেকে দেওয়া নেই, তাই GIF খুঁজতে নিজের ফ্রি কী লাগবে। GIPHY-তে ফ্রি ডেভেলপার অ্যাকাউন্ট খুলে অ্যাপ বানান, API কী কপি করে অ্যাপের Settings → Media-তে বসান — একবারই করতে হয়। ইমোজি, স্টিকার আর কাওমোজিতে কোনো কী লাগে না।
+
+**থিম বদলাব কীভাবে?**
+অ্যাপের Themes ট্যাবে গিয়ে যেকোনো থিম কার্ডে ট্যাপ করুন। ডিফল্ট কালো, নকশী কাঁথা, লাইটসহ মোট ২২১টি বিল্ট-ইন থিম আছে — Orbit ১৫ আর ৫টি উৎসবের থিমসহ।
+
+**কী কি সত্যিই বড়?**
+হ্যাঁ — কী ইচ্ছে করেই লম্বা আর চওড়া বানানো, আর v1.0.4 থেকে ফোনের স্ক্রিন অনুযায়ী মাপ বদলায়। ছোট ফোনেও অনুপাত ঠিক থাকে।
+
+**ইমোজি প্যানেল প্রথমবার ফাঁকা দেখালে কী করব?**
+এটা একটা বাগ ছিল, v1.0.4-এ ঠিক করা হয়েছে — এখন প্রথমবার খুললেই ইমোজি দেখা যায়। v1.0.4-এও ফাঁকা দেখালে অ্যাপ পুরো বন্ধ করে আবার খুলুন; তাও না হলে ফোনের মডেল আর অ্যান্ড্রয়েড ভার্সনসহ GitHub-এ issue খুলুন।
+
+**ভয়েস টাইপিং আছে?**
+হ্যাঁ। মাইক্রোফোন কী চেপে বলুন — ভয়েস বার ডানে-বামে সরানো যায়। ভয়েস টাইপিং ফোনের স্পিচ রিকগনিশন ব্যবহার করে, তাই মাইক্রোফোনের অনুমতি লাগবে।
+
+**স্নিপেট আর সেটিংস ব্যাকআপ করা যায়?**
+হ্যাঁ। অ্যাপ থেকে ব্যাকআপ ফাইলে সেভ করুন, নতুন ফোনে ফিরিয়ে আনুন — সেটিংস, স্নিপেট আর থিম সব আসবে।
+
+**বাগ জানাব কীভাবে?**
+GitHub-এ issue খুলুন — ফোনের মডেল, অ্যান্ড্রয়েড ভার্সন, নকশী কিবোর্ডের ভার্সন (অ্যাপের About-এ দেখুন) আর কী হয়েছে লিখুন। স্ক্রিনশট দিলে আরও ভালো। নিজের লেখা, পাসওয়ার্ড বা ক্লিপবোর্ড কখনো বাগ রিপোর্টে দেবেন না।
+
+**আমি কি সাহায্য করতে পারি?**
+হ্যাঁ — বাগ ফিক্স, নতুন লেআউট, নতুন থিম আর বাংলা অনুবাদ সবই স্বাগত। GitHub-এ issue খুলুন বা pull request পাঠান।
+
+**কে বানিয়েছে?**
+রাকেশ সাহা লিখন — বাংলাদেশের একজন ছাত্র ডেভেলপার।
+
+---
+
+<p align="center">
+  <b>নকশী কিবোর্ড</b> · বাংলাদেশে ❤️ দিয়ে বানানো
+  <br>
+  লিখুন নিজের মতো, বাংলার টানে
+</p>

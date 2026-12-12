@@ -1,0 +1,21 @@
+// VEXON test build: route all Maven traffic through the local caching proxy
+// (~/workspace/tools/maven_proxy.py on :18081), because Java's own proxy
+// CONNECT handling fails against this VM's egress proxy. The proxy fetches
+// from Google Maven / Maven Central / Gradle Plugin Portal with Python requests.
+beforeSettings { settings ->
+    settings.pluginManagement {
+        repositories {
+            maven { url = uri("http://localhost:18081/google"); allowInsecureProtocol = true }
+            maven { url = uri("http://localhost:18081/portal"); allowInsecureProtocol = true }
+            maven { url = uri("http://localhost:18081/central"); allowInsecureProtocol = true }
+        }
+    }
+}
+settingsEvaluated { settings ->
+    settings.dependencyResolutionManagement {
+        repositories {
+            maven { url = uri("http://localhost:18081/google"); allowInsecureProtocol = true }
+            maven { url = uri("http://localhost:18081/central"); allowInsecureProtocol = true }
+        }
+    }
+}
