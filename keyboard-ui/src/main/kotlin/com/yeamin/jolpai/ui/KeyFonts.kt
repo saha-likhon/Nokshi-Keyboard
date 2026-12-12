@@ -71,6 +71,8 @@ object KeyFonts {
         KeyFont.BANGERS -> Spec(R.font.bangers_regular, R.font.bangers_regular)
         KeyFont.ABRIL_FATFACE -> Spec(R.font.abril_fatface_regular, R.font.abril_fatface_regular)
         KeyFont.CREEPSTER -> Spec(R.font.creepster_regular, R.font.creepster_regular)
+        KeyFont.ANEK_BANGLA -> Spec(R.font.anek_bangla, R.font.anek_bangla, 500, 600)
+        KeyFont.NOTO_SANS_BENGALI -> Spec(R.font.noto_sans_bengali, R.font.noto_sans_bengali, 400, 600)
     }
 
     /** Regular and medium typefaces for [font], or null for the phone's default font. */

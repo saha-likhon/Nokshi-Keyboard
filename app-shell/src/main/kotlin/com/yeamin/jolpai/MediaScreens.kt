@@ -38,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -191,6 +192,44 @@ fun MediaScreen(vm: MainViewModel, settings: KeyboardSettings, stickers: List<St
                 vm::setEmojiSuggestions,
                 UiR.drawable.ms_mood,
             )
+        }
+
+        var emojiFontFailed by remember { mutableStateOf(false) }
+        val emojiFontPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) vm.pickEmojiFont(uri) { ok -> emojiFontFailed = !ok }
+        }
+        SettingsGroup(tr("Your own emoji font", "নিজের ইমোজি ফন্ট")) {
+            Column(Modifier.padding(GroupContentPadding), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    tr(
+                        "Add your own .ttf emoji font file and the emoji panel will use it. The file is yours — Nokshi does not bundle or download it. It stays on this phone. If it doesn't load, the default emoji font is used.",
+                        "নিজের .ttf ইমোজি ফন্ট ফাইল যোগ করুন, ইমোজি প্যানেলে সেটাই দেখাবে। ফাইলটি আপনার নিজের — নকশী এটি বান্ডল বা ডাউনলোড করে না। ফোনেই থাকে। না চললে ডিফল্ট ইমোজি ফন্টই দেখাবে।",
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (settings.emojiFontName != null) {
+                    Text(
+                        tr("In use: ${settings.emojiFontName}", "চালু আছে: ${settings.emojiFontName}"),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilledTonalButton(onClick = { emojiFontPicker.launch(arrayOf("*/*")) }) {
+                        Text(if (settings.emojiFontName == null) tr("Choose .ttf file", ".ttf ফাইল বাছুন") else tr("Change font", "ফন্ট বদলান"))
+                    }
+                    if (settings.emojiFontName != null) {
+                        OutlinedButton(onClick = { vm.removeEmojiFont() }) { Text(tr("Remove", "সরান")) }
+                    }
+                }
+                if (emojiFontFailed) {
+                    Text(
+                        tr("That file couldn't be used as an emoji font.", "এই ফাইলটি ইমোজি ফন্ট হিসেবে ব্যবহার করা যায়নি।"),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
         }
 
         val builtIn = com.yeamin.jolpai.ui.GifSources.builtInAvailable

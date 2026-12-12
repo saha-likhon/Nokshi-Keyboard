@@ -61,6 +61,10 @@ data class KeyboardTheme(
     val blurDp: Int = 0,
     /** Liquid-glass keys: a soft highlight across the top and a rim that is brighter at the top edge. */
     val glass: Boolean = false,
+    /** রঙিন ব্লক: each key gets its own block colour (see [ColorBlock]). */
+    val colorBlock: Boolean = false,
+    /** প্যালেস্টাইন পতাকা: flag bands + red triangle drawn behind translucent keys. */
+    val palestineFlag: Boolean = false,
 ) {
     val isCustom: Boolean get() = id.startsWith(CUSTOM_PREFIX)
 
@@ -1453,7 +1457,36 @@ object BuiltInThemes {
     )
     val winter: List<KeyboardTheme> = listOf(WINTER_SNOW, WINTER_FOG, WINTER_NIGHT, WINTER_PITHA)
 
-    fun byId(id: String): KeyboardTheme? = all.firstOrNull { it.id == id } ?: festivals.firstOrNull { it.id == id } ?: winter.firstOrNull { it.id == id }
+    // ---------------------------------------------------------------- Palestine flag (প্যালেস্টাইন পতাকা)
+    /**
+     * প্যালেস্টাইন পতাকা: the flag itself behind the keys — black, white and green horizontal
+     * bands with the red triangle from the hoist (left) side, drawn by the keyboard background.
+     * Keys are translucent white with black letters, so the flag shows through the gaps and
+     * faintly through the keys while every letter stays readable.
+     */
+    val PALESTINE_FLAG = KeyboardTheme(
+        id = "builtin:palestine-dark", name = "প্যালেস্টাইন পতাকা", dark = false,
+        background = c(0xFF000000), backgroundEnd = c(0xFF007A3D),
+        key = c(0xE6FFFFFF), keyPressed = c(0xFFFFFFFF), functionKey = c(0xD9EDEDED),
+        text = c(0xFF111111), hint = c(0xFF444444), accent = c(0xFFCE1126), onAccent = c(0xFFFFFFFF),
+        border = c(0x66000000), shadow = false, keyRadiusDp = 10f, keyOpacity = 0.88f,
+        palestineFlag = true,
+    )
+    val palestine: List<KeyboardTheme> = listOf(PALESTINE_FLAG)
+
+    /** রঙিন ব্লক: Mondrian/Bauhaus blocks on black, per-key colours from the user's screenshots. */
+    val COLOR_BLOCK = KeyboardTheme(
+        id = "builtin:color-block", name = "রঙিন ব্লক", dark = true,
+        background = c(0xFF000000), key = c(0xFF1C1D21), keyPressed = c(0xFF3A3B40),
+        functionKey = c(0xFF1C1D21), text = c(0xFFEAE7E2), hint = c(0xFFE2B538), accent = c(0xFFC23635),
+        onAccent = c(0xFFEAE7E2), shadow = false, keyRadiusDp = 14f, keyGapDp = 7f, colorBlock = true,
+    )
+
+    fun byId(id: String): KeyboardTheme? = all.firstOrNull { it.id == id } ?: festivals.firstOrNull { it.id == id }
+        ?: winter.firstOrNull { it.id == id } ?: palestine.firstOrNull { it.id == id }
+        // The preview's light Palestine variant became the single flag theme.
+        ?: PALESTINE_FLAG.takeIf { id == "builtin:palestine-light" }
+        ?: COLOR_BLOCK.takeIf { it.id == id }
 
     /**
      * What the "System" theme (the default on a fresh install) draws: Material You in the phone's

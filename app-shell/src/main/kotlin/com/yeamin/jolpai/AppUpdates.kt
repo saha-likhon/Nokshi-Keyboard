@@ -40,10 +40,22 @@ object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
         ChangelogRelease(
-            "2.1.1", null,
+            "2.2.0", null,
             listOf(
-                "কিবোর্ডের সাইজ ঠিক করা হয়েছে: কীগুলো এখন Gboard-এর মতো কমপ্যাক্ট, সারির উচ্চতা আর ফাঁক কম — বাংলা (বাংলাদেশ) ও জাতীয় দুটোতেই। উচ্চতার সেটিং আগের মতোই কাজ করবে",
-                "Keyboard size fixed: keys are now compact like Gboard, with shorter rows and tighter gaps — on both বাংলা (বাংলাদেশ) and জাতীয়. The height setting still works as before",
+                "প্যালেস্টাইন পতাকা থিম: কী-র পেছনে পতাকাটাই — কালো, সাদা, সবুজ ডোরা আর বাঁ দিক থেকে লাল ত্রিভুজ; কী হালকা সাদা, অক্ষর পরিষ্কার পড়া যায়",
+                "Palestine flag theme: the flag itself behind the keys — black, white and green bands with the red triangle from the left; pale keys, letters stay clear",
+                "নিজের ছবি ব্যাকগ্রাউন্ড: থিম পেজ থেকে গ্যালারির ছবি কিবোর্ডের পেছনে বসান, গাঢ় করা, কী-এর ঘনত্ব আর ঝাপসা কাচের কন্ট্রোলসহ",
+                "Your photo background: put a gallery photo behind the keys from the Themes page, with darken, key opacity and frosted blur controls",
+                "বাংলা ক্যালিগ্রাফি ফন্ট প্যাক: কী ফন্টে Anek Bangla ও Noto Sans Bengali যোগ হয়েছে (OFL ফন্ট)",
+                "Bengali calligraphy font pack: Anek Bangla and Noto Sans Bengali added to key fonts (OFL fonts)",
+                "নামাজের সময় নোটিফিকেশন (ডিফল্টে বন্ধ): সেটিংস থেকে চালু করলে ফজর, যোহর, আসর, মাগরিব ও এশার সময় নোটিফিকেশন আসবে; সময় ফোনেই হিসাব হয়, শহর বেছে নেওয়া যায়",
+                "Prayer-time notifications (off by default): turn on in Settings for Fajr, Dhuhr, Asr, Maghrib and Isha notifications; times are calculated on the phone, city selectable",
+                "রঙিন ব্লক থিম: কালো পটভূমিতে লাল, নীল, হলুদ আর ক্রিম ব্লকের কী — প্রতি কী-র নিজের রং, লাতিন অক্ষরে পিক্সেল ফন্ট",
+                "Color Block theme: red, blue, mustard and cream block keys on black — every key its own colour, pixel font for Latin letters",
+                "নিজের ইমোজি ফন্ট: সেটিংস থেকে নিজের .ttf ইমোজি ফন্ট ফাইল যোগ করুন, ইমোজি প্যানেলে সেটাই দেখাবে; সরালে ডিফল্ট ফিরে আসবে",
+                "Your own emoji font: add your own .ttf emoji font file in Settings and the emoji panel uses it; remove it to go back to the default",
+                "ইমোজি প্যানেল পরিষ্কার: শুধু Emoji, GIF, Stickers আর Kaomoji ট্যাব",
+                "Cleaner emoji panel: just Emoji, GIFs, Stickers and Kaomoji tabs",
             ),
         ),
         ChangelogRelease(

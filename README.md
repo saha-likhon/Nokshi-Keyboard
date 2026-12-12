@@ -5,7 +5,7 @@
 # Nokshi Keyboard — Free Bangla Keyboard for Android · নকশী কিবোর্ড
 
 <p align="center">
-  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.1.0/NokshiKeyboard-v2.1.0.apk"><img src="https://img.shields.io/badge/Download-APK%20v2.1.0-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download Nokshi Keyboard APK v2.1.0"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.2.0/NokshiKeyboard-v2.2.0.apk"><img src="https://img.shields.io/badge/Download-APK%20v2.2.0-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download Nokshi Keyboard APK v2.2.0"></a>
   <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases"><img src="https://img.shields.io/badge/All-Releases-174B36?style=for-the-badge&logo=github&logoColor=white" alt="All Nokshi Keyboard releases"></a>
   <img src="https://img.shields.io/badge/Ads-None-A83232?style=for-the-badge" alt="No ads">
   <img src="https://img.shields.io/badge/Android-8.0%2B-174B36?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0 and newer">
@@ -27,7 +27,7 @@
 
 <p align="center"><b>লিখুন নিজের মতো, বাংলার টানে</b> — Your keyboard. Your language. No ads, ever.</p>
 
-**Nokshi Keyboard** is a free Bangla keyboard for Android — the best Bangla keyboard for Android if you want Avro phonetic typing, Jatiya and Probhat layouts, Banglish, emoji, GIFs and themes in one clean app, with no ads and no account. Download the Bangla keyboard APK below and type Bangla the way you already think. It is a simple, fast Ridmik alternative made in Bangladesh, for Bangladesh. The **v2.1.0 winter update** adds winter keyboard themes, winter stickers, a snowfall animation, winter greeting snippets and Jatiya corner hint letters (ট → ঠ).
+**Nokshi Keyboard** is a free Bangla keyboard for Android — the best Bangla keyboard for Android if you want Avro phonetic typing, Jatiya and Probhat layouts, Banglish, emoji, GIFs and themes in one clean app, with no ads and no account. Download the Bangla keyboard APK below and type Bangla the way you already think. It is a simple, fast Ridmik alternative made in Bangladesh, for Bangladesh. The **v2.2.0 update** adds the Palestine flag theme, your own photo as keyboard background, Bengali calligraphy key fonts, optional prayer-time notifications (off by default), the Color Block theme and your own emoji font file option.
 
 **[🌐 Website](https://saha-likhon.github.io/Nokshi-Keyboard/)** · [What's new](#-whats-new) · [Features](#-features) · [All features](#-all-features) · [Screenshots](#-see-it-in-action) · [Download](#-download-nokshi-keyboard-apk-v210) · [Architecture](#-architecture) · [Build](#-build-from-source) · [FAQ](#-faq--bangla-keyboard-download-and-avro-keyboard-questions) · [বাংলা](#বাংলায়--নকশী-কিবোর্ড-ফ্রি-বাংলা-কিবোর্ড)
 
@@ -52,26 +52,26 @@
 - [License](#-license)
 - [বাংলায়](#বাংলায়--নকশী-কিবোর্ড-ফ্রি-বাংলা-কিবোর্ড)
 
-## ⬇️ Download Nokshi Keyboard APK (v2.1.0)
+## ⬇️ Download Nokshi Keyboard APK (v2.2.0)
 
 | | |
 |---|---|
-| **Latest version** | **v2.1.0** (versionCode 8) — winter update ❄️ |
-| **Download APK** | [**NokshiKeyboard-v2.1.0.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.1.0/NokshiKeyboard-v2.1.0.apk) — 38,496,827 bytes (~37 MB) |
-| **Release page** | [Nokshi Keyboard v2.1.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) |
+| **Latest version** | **v2.2.0** (versionCode 10) — Palestine flag, photo background, prayer notifications |
+| **Download APK** | [**NokshiKeyboard-v2.2.0.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.2.0/NokshiKeyboard-v2.2.0.apk) — 38,775,672 bytes (~37 MB) |
+| **Release page** | [Nokshi Keyboard v2.2.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.2.0) |
 | **All versions** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
 | **Package** | `com.likhon.nokshikeyboard` |
 | **Requires** | Android 8.0 (Oreo) or newer |
 | **Price** | Free, no ads, no subscription, no account |
 
-**Which file do I download?** One universal APK for every phone: `NokshiKeyboard-v2.1.0.apk`. There are no separate files for different phones — the same APK installs on old phones, new phones, big screens and small screens. See [Download & install](#-download--install) below for the install steps.
+**Which file do I download?** One universal APK for every phone: `NokshiKeyboard-v2.2.0.apk`. There are no separate files for different phones — the same APK installs on old phones, new phones, big screens and small screens. See [Download & install](#-download--install) below for the install steps.
 
 ### Verify the download
 
 - **SHA-256:** `752255bc7807edbe173d98e60b73ac021e2f90efd5c517410d54f30348c2b3b8`
-- See `SHA256SUMS.txt` on the [v2.1.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0). The in-app updater checks this file before installing an update, so it is published with every release.
+- See `SHA256SUMS.txt` on the [v2.2.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.2.0). The in-app updater checks this file before installing an update, so it is published with every release.
 
-> **No uninstall needed.** v2.1.0 is signed with the same key as earlier versions, so it updates in place — just install it over your current version. Your words, settings, snippets and themes stay.
+> **No uninstall needed.** v2.2.0 is signed with the same key as earlier versions, so it updates in place — just install it over your current version. Your words, settings, snippets and themes stay.
 
 ## 🧵 What is Nokshi Keyboard?
 
@@ -87,10 +87,19 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
 
 ## 🆕 What's new
 
+### v2.2.0 — Palestine flag, photo background, prayer notifications (12 Dec 2026)
+
+- **প্যালেস্টাইন পতাকা (Palestine flag) theme** — the flag itself behind the keys: black, white and green bands with the red triangle from the left, pale translucent keys so letters stay clear. **223 built-in themes** in total.
+- **Your photo background** — put a gallery photo behind the keys from Themes, with darken, key opacity and frosted blur controls. The photo stays on your phone.
+- **Bengali calligraphy key fonts** — Anek Bangla ক্যালিগ্রাফি and Noto Sans Bengali added. **35 font options** in all.
+- **Prayer-time notifications (off by default)** — turn them on in Settings for Fajr, Dhuhr, Asr, Maghrib and Isha; times are calculated offline on the phone, city selectable.
+- **রঙিন ব্লক (Color Block) theme** — red, blue, mustard and cream block keys on black, every key its own colour, pixel font for Latin.
+- **Your own emoji font** — add your own `.ttf` emoji font file in Settings and the emoji panel uses it; remove it to return to the default. No third-party emoji font is bundled.
+- **Cleaner emoji panel** — just Emoji, GIFs, Stickers and Kaomoji tabs.
+
 ### v2.1.0 — winter update ❄️ (12 Dec 2026)
 
-- **4 winter themes** — শীতের সকাল (winter morning), কুয়াশা (fog), শীতের রাত (winter night) and পিঠা-পুলি, in their own Winter section in the theme gallery. **221 built-in themes** in total.
-- **8 winter stickers** — Nokshi's own drawn winter sticker set in the emoji panel's ❄️ Winter tab; tap one and it sends as an image.
+- **4 winter themes** — শীতের সকাল (winter morning), কুয়াশা (fog), শীতের রাত (winter night) and পিঠা-পুলি, in their own Winter section in the theme gallery. **223 built-in themes** in total.
 - **Snowfall animation** — soft snow falling over the keys while you type. Turn it on in Themes → Winter; it is **off by default** and never blocks a tap.
 - **Winter greetings snippet pack (12)** — শীতের শুভেচ্ছা, পিঠা-পুলি and খেজুরের রস ready messages. **84 ready-made snippets in 4 packs** now.
 - **VEXON in winter dress** — the guide ghost wears a red cap and muffler on the opening and welcome screens.
@@ -158,7 +167,7 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
 | Gboard বাংলা (বাংলাদেশ) layout | ✓ | ✓ | ✗ |
 | Banglish typing | ✓ | – | – |
 | Snippet packs — 84 ready-made (Islamic 18, Sanatani 36, Everyday 18, Winter greetings 12), with `@` shortcuts | ✓ | ✗ | ✗ |
-| 221 built-in themes, incl. Nokshi Kantha and the Orbit 15 | ✓ | – | – |
+| 223 built-in themes, incl. Nokshi Kantha and the Orbit 15 | ✓ | – | – |
 | Tall, large keys | ✓ | – | – |
 | No ads | ✓ | ✓ | – |
 | No account needed | ✓ | ✓ | ✓ |
@@ -177,7 +186,7 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
   <b>Nokshi Keyboard</b> · নকশী কিবোর্ড — লিখুন নিজের মতো, বাংলার টানে
 </p>
 
-> **Screenshots:** phone screenshots of the keyboard, the themes gallery and the opening screen are being added. The banner above and the icon are the real brand art used in the app. If you want to see a layout or a theme before installing, check the [v2.1.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) and the feature list below — every layout and theme named there is in the app.
+> **Screenshots:** phone screenshots of the keyboard, the themes gallery and the opening screen are being added. The banner above and the icon are the real brand art used in the app. If you want to see a layout or a theme before installing, check the [v2.2.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.2.0) and the feature list below — every layout and theme named there is in the app.
 
 ## ✨ Features — Avro keyboard, Bangla layouts, emoji, GIFs and more
 
@@ -237,8 +246,10 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
 
 ### 🎨 Made to feel good
 
-- **Winter update ❄️** — 4 winter themes (শীতের সকাল, কুয়াশা, শীতের রাত, পিঠা-পুলি), 8 winter stickers in the emoji panel's ❄️ tab, a snowfall animation over the keys (Themes → Winter, off by default), a 12-message winter greetings snippet pack, and VEXON in a red cap and muffler.
-- **221 built-in themes** — Black by default, plus the **Nokshi Kantha** theme inspired by real embroidery, Light, Dark, AMOLED, Material You and high contrast, the Orbit 15 (Orbit, Nothing Dark and Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark and Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System and Dynamic Nothing), 5 festival themes that can apply themselves on the day, and a full gallery in 9 families — with a mini keyboard preview on every theme card and filter chips to browse.
+- **Winter update ❄️** — 4 winter themes (শীতের সকাল, কুয়াশা, শীতের রাত, পিঠা-পুলি), a snowfall animation over the keys (Themes → Winter, off by default), a 12-message winter greetings snippet pack, and VEXON in a red cap and muffler.
+- **Palestine flag + Color Block themes, photo background** — প্যালেস্টাইন পতাকা flag behind translucent keys, রঙিন ব্লক per-key colours, or your own gallery photo behind the keys with darken/opacity/blur controls.
+- **Prayer-time notifications (off by default)** — offline calculation, city selectable, turned on only from Settings.
+- **223 built-in themes** — Black by default, plus the **Nokshi Kantha** theme inspired by real embroidery, Light, Dark, AMOLED, Material You and high contrast, the Orbit 15 (Orbit, Nothing Dark and Light, AMOLED Nothing, AMOLED Dark Purple, Classic Material Dark and Light, Cotton Candy, Deep Sea, Emerald, Snowfall, Steel Grey, Sunflower, Dynamic System and Dynamic Nothing), 5 festival themes that can apply themselves on the day, and a full gallery in 9 families — with a mini keyboard preview on every theme card and filter chips to browse.
 - **Search settings** — a search bar at the top of the home page finds any setting by name, by a similar word, even with a typo, in English, বাংলা or Banglish, and opens that page when you tap it.
 - **VEXON guide** — a friendly ghost who shows you around on your first run and explains the tutorial.
 - **Opening screen** — every time you open the app, VEXON greets you with the tagline “লিখুন নিজের মতো, বাংলার টানে” on deep green. It leaves on its own after 1.8 seconds; a tap anywhere or Back leaves at once. It never appears over the keyboard itself.
@@ -292,7 +303,7 @@ Three ready-made packs are added once for you and can be re-added any time. Type
 
 ### 🎨 Themes — 221 built-in
 
-221 built-in themes: 216 in the gallery plus 5 festival themes. Browse with filter chips and a mini keyboard preview on every card. Named favourites include **Black** (the default), **Nokshi Kantha**, **Light**, **Dark**, **AMOLED**, **Material You** (wallpaper colours on Android 12+) and **high contrast**.
+223 built-in themes: 218 in the gallery plus 5 festival themes. Browse with filter chips and a mini keyboard preview on every card. Named favourites include **Black** (the default), **Nokshi Kantha**, **Light**, **Dark**, **AMOLED**, **Material You** (wallpaper colours on Android 12+) and **high contrast**.
 
 | Family | Themes | What it is |
 |---|---:|---|
@@ -441,7 +452,7 @@ Three ready-made packs are added once for you and can be re-added any time. Type
 ### Themes and appearance
 
 - Open the Themes tab, tap a theme card with its mini keyboard preview, and the keyboard changes at once.
-- Try Black, Nokshi Kantha, Light, or any of the 221 built-in themes. Dark and light app modes live in Settings.
+- Try Black, Nokshi Kantha, Light, or any of the 223 built-in themes. Dark and light app modes live in Settings.
 - Change the key font in Settings if you want a different look for the letters.
 
 ### Emoji, GIFs and clipboard
@@ -457,19 +468,19 @@ Three ready-made packs are added once for you and can be re-added any time. Type
 
 ## ⬇️ Download & install
 
-**Which file do I download?** One APK for most phones: `NokshiKeyboard-v2.1.0.apk` (~37 MB), from the [v2.1.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0). It works on Android 8.0 (Oreo) and newer — on old phones, new phones, big screens and small screens alike. There is no separate file per phone type.
+**Which file do I download?** One APK for most phones: `NokshiKeyboard-v2.2.0.apk` (~37 MB), from the [v2.2.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.2.0). It works on Android 8.0 (Oreo) and newer — on old phones, new phones, big screens and small screens alike. There is no separate file per phone type.
 
 ### How to install
 
 1. Tap **Download APK** at the top of this page.
-2. Open the downloaded `NokshiKeyboard-v2.1.0.apk` file.
+2. Open the downloaded `NokshiKeyboard-v2.2.0.apk` file.
 3. If Android asks, allow installing from your browser/files app.
 4. Open **Nokshi Keyboard**, follow the 3-step setup, and turn the keyboard on in Settings.
 5. Switch to it from any keyboard with the globe/switch key. ⌨️
 
 ### If the install is blocked
 
-- **“App not installed”** — first uninstall any older Nokshi Keyboard that was signed with a different key (versions before v1.0.3 used a different signing key), then install v2.1.0 fresh. From v1.0.3 onwards every version uses the same key, so future updates install over the old version.
+- **“App not installed”** — first uninstall any older Nokshi Keyboard that was signed with a different key (versions before v1.0.3 used a different signing key), then install v2.2.0 fresh. From v1.0.3 onwards every version uses the same key, so future updates install over the old version.
 - **“Install blocked / unknown sources”** — allow installing from your browser or files app when Android asks, then try again.
 - **“Parse error”** — the download may be incomplete. Check the file is 38,496,827 bytes and matches the SHA-256 above, then download it again.
 
@@ -540,13 +551,13 @@ The full test suite is **617 tests, 0 failures** in v1.0.4 (390 Android unit tes
 ## ❓ FAQ — Bangla keyboard download and Avro keyboard questions
 
 **Is Nokshi Keyboard really free?**
-Yes. Free, no ads, no subscription, no locked features. Download the APK from the [v2.1.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) — nothing to pay, ever.
+Yes. Free, no ads, no subscription, no locked features. Download the APK from the [v2.2.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.2.0) — nothing to pay, ever.
 
 **How do I download a Bangla keyboard APK for Android?**
 Tap the **Download APK** button at the top of this page, open the downloaded file, allow install from your browser if Android asks, then open Nokshi Keyboard and follow the 3-step setup. That is the whole Bangla keyboard download — no Play Store account needed.
 
 **Is this the best Bangla keyboard for Android?**
-Nokshi Keyboard is built for Bangla-first typing: Avro phonetic, Jatiya, Probhat and the Gboard বাংলা (বাংলাদেশ) layout, Banglish, 84 ready-made snippets (Islamic greetings 18, Sanatani 36, Everyday messages 18), 221 built-in themes, emoji and GIFs — free, offline, and with no ads. Try it and compare it with any other Bangla keyboard; see [Why Nokshi Keyboard?](#-why-nokshi-keyboard) for a side-by-side table.
+Nokshi Keyboard is built for Bangla-first typing: Avro phonetic, Jatiya, Probhat and the Gboard বাংলা (বাংলাদেশ) layout, Banglish, 84 ready-made snippets (Islamic greetings 18, Sanatani 36, Everyday messages 18), 223 built-in themes, emoji and GIFs — free, offline, and with no ads. Try it and compare it with any other Bangla keyboard; see [Why Nokshi Keyboard?](#-why-nokshi-keyboard) for a side-by-side table.
 
 **How do I type Bangla with Avro?**
 Choose the Avro layout, then type Bangla sounds with English letters — `ami` becomes আমি, `valobashi` becomes ভালোবাসি. The keyboard suggests the right Bangla word as you type.
@@ -573,7 +584,7 @@ Nothing you type leaves your phone. There is no account, no analytics and no clo
 The app ships with no built-in GIF key, so GIF search needs a free key of your own. Make a free GIPHY developer account, create an app, copy its API key, and paste it once in the app under Settings → Media → GIPHY API key. Emoji, stickers and kaomoji need no key at all.
 
 **How do I change the theme?**
-Open the Themes tab in the app and tap any theme card. Black is the default; try Nokshi Kantha, Light, or any of the other 221 built-in themes, including the Orbit 15 and the 5 festival themes.
+Open the Themes tab in the app and tap any theme card. Black is the default; try Nokshi Kantha, Light, or any of the other 223 built-in themes, including the Orbit 15 and the 5 festival themes.
 
 **Are the keys really large?**
 Yes — the keys are tall and wide on purpose, and since v1.0.4 their size scales with your screen, so they stay in proportion on small phones too. If a key still looks wrong on your phone, open an issue with your phone model and a screenshot.
@@ -609,7 +620,7 @@ Found a bug, or want a layout or a theme? Contributions are welcome.
 ## 📚 Documents
 
 - [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) — every version, with APK and release notes
-- [v2.1.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) — latest APK, SHA-256 and `SHA256SUMS.txt`
+- [v2.2.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.2.0) — latest APK, SHA-256 and `SHA256SUMS.txt`
 - [LICENSE](LICENSE) — Apache License 2.0
 - [NOTO-COLOR-EMOJI-OFL.txt](NOTO-COLOR-EMOJI-OFL.txt) — licence for the Noto Color Emoji font
 
@@ -667,9 +678,9 @@ Bangla keyboard, Bengali keyboard, Bangla keyboard for Android, Avro keyboard, A
 
 | | |
 |---|---|
-| **সর্বশেষ ভার্সন** | **v2.1.0** (versionCode 8) — শীতের আপডেট ❄️ |
-| **ডাউনলোড** | [**NokshiKeyboard-v2.1.0.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.1.0/NokshiKeyboard-v2.1.0.apk) — ~৩৭ MB |
-| **রিলিজ পেজ** | [Nokshi Keyboard v2.1.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.1.0) |
+| **সর্বশেষ ভার্সন** | **v2.2.0** (versionCode 10) — প্যালেস্টাইন পতাকা, ছবি ব্যাকগ্রাউন্ড, নামাজের নোটিফিকেশন |
+| **ডাউনলোড** | [**NokshiKeyboard-v2.2.0.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v2.2.0/NokshiKeyboard-v2.2.0.apk) — ~৩৭ MB |
+| **রিলিজ পেজ** | [Nokshi Keyboard v2.2.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v2.2.0) |
 | **সব ভার্সন** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
 | **প্যাকেজ** | `com.likhon.nokshikeyboard` |
 | **লাগবে** | Android 8.0 বা তার উপরে |
@@ -677,12 +688,12 @@ Bangla keyboard, Bengali keyboard, Bangla keyboard for Android, Avro keyboard, A
 
 একটাই APK, সব ফোনের জন্য — আলাদা ফোনের জন্য আলাদা ফাইল নেই। ডাউনলোড যাচাই করতে SHA-256: `752255bc7807edbe173d98e60b73ac021e2f90efd5c517410d54f30348c2b3b8`।
 
-> **আনইনস্টল লাগবে না।** v2.1.0 আগের ভার্সনের ওপরেই আপডেট হবে। আপনার শব্দ, সেটিংস, স্নিপেট আর থিম থেকে যাবে।
+> **আনইনস্টল লাগবে না।** v2.2.0 আগের ভার্সনের ওপরেই আপডেট হবে। আপনার শব্দ, সেটিংস, স্নিপেট আর থিম থেকে যাবে।
 
 ### ইনস্টল করবেন যেভাবে
 
 1. উপরে **Download APK**-এ ট্যাপ করুন।
-2. ডাউনলোড করা `NokshiKeyboard-v2.1.0.apk` ফাইলটি খুলুন।
+2. ডাউনলোড করা `NokshiKeyboard-v2.2.0.apk` ফাইলটি খুলুন।
 3. ফোন অনুমতি চাইলে ব্রাউজার/ফাইল অ্যাপ থেকে ইনস্টল করতে দিন।
 4. **নকশী কিবোর্ড** খুলে ৩ ধাপের সেটআপ শেষ করুন, তারপর Settings থেকে কিবোর্ডটি চালু করুন।
 5. যেকোনো কিবোর্ড থেকে গ্লোব/বদল বোতামে ট্যাপ করে এটাতে আসুন। ⌨️

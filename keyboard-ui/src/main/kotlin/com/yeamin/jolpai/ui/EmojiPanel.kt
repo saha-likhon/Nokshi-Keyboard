@@ -90,13 +90,17 @@ import kotlinx.coroutines.withContext
  * inserted), so older phones use their own system emoji font instead — see
  * [com.yeamin.jolpai.core.fonts.EmojiFontSupport].
  */
-private val EmojiFont by lazy {
+private val DefaultEmojiFont by lazy {
     if (com.yeamin.jolpai.core.fonts.EmojiFontSupport.useBundledEmojiFont(android.os.Build.VERSION.SDK_INT)) {
         FontFamily(Font(R.font.noto_color_emoji))
     } else {
         FontFamily.Default
     }
 }
+
+/** The user's own emoji font when they added one (Settings → Emoji, GIFs & stickers). */
+private var customEmojiFont: FontFamily? = null
+private val EmojiFont: FontFamily get() = customEmojiFont ?: DefaultEmojiFont
 
 /**
  * v1.0.4: warms the bundled colour-emoji font off the main thread. The 25 MB font file is
@@ -144,7 +148,7 @@ class EmojiPanelData(
     val recents: List<String>,
     val favorites: List<String>,
     val stickers: List<Sticker>,
-    val winterStickers: List<Sticker> = emptyList(),
+    val emojiFontVersion: Long = 0,
     val skinTone: Int,
     /** The GIF service in use ("KLIPY", "GIPHY"), or null when GIF search is off or unavailable. */
     val gifSource: String?,
@@ -158,7 +162,6 @@ private enum class Mode(val icon: String, val label: String) {
     GIFS("GIF", "GIFs"),
     STICKERS("🖼️", "Stickers"),
     KAOMOJI("(^_^)", "Kaomoji"),
-    WINTER("❄️", "শীত"),
 }
 
 /**
@@ -185,6 +188,8 @@ private class EmojiSection(val key: String, val icon: String, val title: String,
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun EmojiPanel(data: EmojiPanelData, query: String, colors: PanelColors, actions: EmojiPanelActions) {
+    val panelContext = androidx.compose.ui.platform.LocalContext.current
+    customEmojiFont = remember(data.emojiFontVersion) { CustomEmojiFont.fontFamily(panelContext) }
     var mode by remember(data.startTab) {
         mutableStateOf(
             when (data.startTab) {
@@ -239,7 +244,6 @@ fun EmojiPanel(data: EmojiPanelData, query: String, colors: PanelColors, actions
                 Mode.GIFS -> GifGrid(data.gifSource, query, colors, actions) { notice = it }
                 Mode.STICKERS -> StickerGrid(data.stickers, colors, actions) { notice = it }
                 Mode.KAOMOJI -> KaomojiList(colors, actions)
-                Mode.WINTER -> StickerGrid(data.winterStickers, colors, actions) { notice = it }
             }
             // Long-press: floating bar with skin tones and favourite.
             menuFor?.let { e ->

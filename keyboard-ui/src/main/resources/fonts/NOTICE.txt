@@ -2,7 +2,9 @@ Fonts for the keyboard's keys (Size & layout → Key font), in keyboard-ui/src/m
 All from Google Fonts (https://github.com/google/fonts, branch main, folder ofl/), unmodified.
 Each is licensed under the SIL Open Font License, Version 1.1 — see OFL.txt.
 
-anek_bangla.ttf (variable width+weight; the app UI, in app-shell/src/main/res/font)
+anek_bangla.ttf (variable width+weight; app UI and key font)
+noto_sans_bengali.ttf (variable width+weight; key font)
+  Noto Sans Bengali. Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali).
   Anek Bangla. Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek).
 tiro_bangla_regular.ttf also in app-shell/src/main/res/font (app display titles).
 hind_siliguri_regular.ttf, hind_siliguri_medium.ttf
