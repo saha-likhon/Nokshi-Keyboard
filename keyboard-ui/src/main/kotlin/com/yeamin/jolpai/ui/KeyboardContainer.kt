@@ -951,7 +951,9 @@ class KeyboardContainer(
      * for dynamic ones), or a picture with a dark overlay.
      */
     private fun keyboardBackground(): android.graphics.drawable.Drawable {
-        val base = if (palette.glows.isNotEmpty()) {
+        val base = if (palette.palestineFlag) {
+            PalestineFlagDrawable()
+        } else if (palette.glows.isNotEmpty()) {
             AmbientBackgroundDrawable(context, palette.background, palette.backgroundEnd, palette.glows, palette.driftPeriodMs)
         } else palette.backgroundEnd?.let {
             GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(palette.background, it))

@@ -617,7 +617,7 @@ class JolpaiImeService : InputMethodService(), LifecycleOwner, SavedStateRegistr
                     recents = recents,
                     favorites = favorites,
                     stickers = stickers,
-                    winterStickers = WinterStickers.ensure(this@JolpaiImeService),
+                    emojiFontVersion = settings.emojiFontVersion,
                     skinTone = state.emojiSkinTone,
                     gifSource = GifSources.name(settings),
                     startTab = state.emojiTab,

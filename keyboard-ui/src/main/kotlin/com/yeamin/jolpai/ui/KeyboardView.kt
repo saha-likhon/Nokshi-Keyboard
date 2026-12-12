@@ -85,7 +85,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     val keyCorner: Float get() = radius
     var popup: KeyPopupView? = null
 
-    private class Cell(val key: Key, val hit: RectF, val draw: RectF) {
+    private class Cell(val key: Key, val hit: RectF, val draw: RectF, val row: Int = 0, val col: Int = 0) {
         // Prepared once, so drawing doesn't build strings.
         val label: String = DisplayLabel.of(key.label)
         // Bangla labels use the Bangla letters font (they differ when the fonts are mixed).
@@ -160,12 +160,15 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         }
     private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
     // Colour roles for icons: 0 = label, 1 = on the accent colour, 2 = accent.
-    private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent))
+    private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent, com.yeamin.jolpai.theme.ColorBlock.BLACK))
     private var regular: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
     private var medium: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.create("sans-serif-medium", Typeface.NORMAL)
     private var banglaRegular: Typeface = regular
     private var banglaMedium: Typeface = medium
     private var devanagariRegular: Typeface = regular
+    private val pixelTypeface: Typeface by lazy {
+        androidx.core.content.res.ResourcesCompat.getFont(context, R.font.press_start_2p_regular) ?: Typeface.DEFAULT
+    }
     private var devanagariMedium: Typeface = medium
 
     /**
@@ -428,7 +431,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     }
 
     /**
-     * v1.0.4: keys scale with the phone's width. A fixed 40 dp row (48 dp at the default 120% height) is right on a 400 dp-wide
+     * v1.0.4: keys scale with the phone's width. A fixed 56 dp row (67 dp at the default 120% height) is right on a 400 dp-wide
      * phone, but on a 360 dp phone the same row is tall next to its narrow keys, and the
      * fixed 23 sp letters look oversized — that is why small phones looked wrong while
      * Likhon's looked fine. The scale is 1.0 at 400 dp, clamped to 0.85–1.08, so a narrow
@@ -446,7 +449,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
             // A number row adds a fifth row; keep the keyboard's total height about the same.
             val rowsFactor = if (layout.rows.size > 4) 4f / layout.rows.size * 1.12f else 1f
-            return (if (landscape) 36 else 40) * density * heightScale * rowsFactor.coerceAtMost(1f) * widthScale
+            return (if (landscape) 44 else 56) * density * heightScale * rowsFactor.coerceAtMost(1f) * widthScale
         }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -483,6 +486,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
                     key = key,
                     hit = RectF(hitLeft, if (r == 0) 0f else top, hitRight, if (r == layout.rows.lastIndex) height.toFloat().coerceAtLeast(top + rh) else top + rh),
                     draw = RectF(left + gapH, top + gapV, right - gapH, top + rh - gapV),
+                    row = r, col = i,
                 )
                 x += key.width * unit
             }
@@ -564,12 +568,19 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         // Enter is always the accent key (the one action you look for); caps lock lights up too.
         val enter = key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION
         val accentBg = enter || (key.style == KeyStyle.SHIFT && shift == ShiftState.LOCKED)
-        val base = when {
+        val blockColour = if (palette.colorBlock) when {
+            key.style == KeyStyle.SPACE -> com.yeamin.jolpai.theme.ColorBlock.BLACK
+            key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION -> com.yeamin.jolpai.theme.ColorBlock.RED
+            key.style == KeyStyle.SHIFT -> com.yeamin.jolpai.theme.ColorBlock.YELLOW
+            key.style == KeyStyle.DELETE -> com.yeamin.jolpai.theme.ColorBlock.CREAM
+            else -> com.yeamin.jolpai.theme.ColorBlock.colourFor(cell.label, cell.row, cell.col)
+        } else null
+        val base = blockColour ?: when {
             accentBg -> palette.accent
             key.style == KeyStyle.CHARACTER || key.style == KeyStyle.SPACE -> palette.key
             else -> palette.functionKey
         }
-        keyPaint.color = if (accentBg || !pressed) base else ColorUtils.blendARGB(base, palette.keyPressed, pressAmount)
+        keyPaint.color = if ((accentBg && blockColour == null) || !pressed) base else ColorUtils.blendARGB(base, palette.keyPressed, pressAmount)
         if (palette.keyOpacity < 1f && !accentBg) {
             keyPaint.alpha = (keyPaint.alpha * palette.keyOpacity).toInt()
         }
@@ -601,6 +612,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         val icon = key.icon?.let(::keyboardIcon)
         if (icon != null) {
             val role = when {
+                blockColour != null -> if (com.yeamin.jolpai.theme.ColorBlock.textFor(blockColour) == com.yeamin.jolpai.theme.ColorBlock.BLACK) 3 else 0
                 accentBg -> 1
                 shiftOn -> 2
                 else -> 0
@@ -609,12 +621,15 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             icons.draw(canvas, icon, role, r.centerX(), r.centerY(), size)
         } else {
             labelPaint.color = when {
+                blockColour != null && key.style == KeyStyle.SPACE -> palette.hint
+                blockColour != null -> com.yeamin.jolpai.theme.ColorBlock.textFor(blockColour)
                 accentBg -> palette.onAccent
                 key.style == KeyStyle.SPACE -> palette.hint
                 else -> palette.text
             }
             labelPaint.textSize = labelSize(key)
             labelPaint.typeface = when {
+                palette.colorBlock && !cell.bangla && !cell.devanagari -> pixelTypeface
                 key.style == KeyStyle.CHARACTER -> when {
                     cell.devanagari -> devanagariRegular
                     cell.bangla -> banglaRegular
@@ -633,8 +648,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             // জাতীয় corner hint (ঠ on ট): small, top-right, first long-press choice.
             val hint = key.hint
             if (showKeyHints && hint != null && key.style == KeyStyle.CHARACTER) {
-                hintPaint.color = palette.hint
-                hintPaint.textSize = palette.labelScale * widthScale * sp(10f)
+                hintPaint.color = blockColour?.let { com.yeamin.jolpai.theme.ColorBlock.textFor(it) } ?: palette.hint
+                hintPaint.textSize = palette.labelScale * widthScale * sp(11f)
                 hintPaint.typeface = banglaRegular
                 val hfm = hintPaint.fontMetrics
                 val hx = r.right - 4 * density
@@ -667,7 +682,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     private fun labelSize(key: Key): Float = palette.labelScale * widthScale * when {
         key.style == KeyStyle.SPACE -> sp(13f)
         key.label.length > 2 -> sp(15f)
-        key.style == KeyStyle.CHARACTER -> sp(21f)
+        key.style == KeyStyle.CHARACTER -> sp(23f)
         else -> sp(20f)
     }
 
