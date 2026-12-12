@@ -1,6 +1,20 @@
 package com.yeamin.jolpai
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -49,12 +63,8 @@ fun AllSettingsScreen(
     SettingsScaffold(
         title = tr("Settings", "সেটিংস"),
         onBack = null,
-        actions = {
-            IconButton(onClick = { onOpen(Destination.SEARCH) }) {
-                MsIcon(UiR.drawable.ms_search, tr("Search settings", "সেটিংস খুঁজুন"), tint = MaterialTheme.colorScheme.primary)
-            }
-        },
     ) {
+        SearchKey { onOpen(Destination.SEARCH) }
         SettingsGroup(tr("Keyboard", "কিবোর্ড")) {
             SettingsItem(
                 tr("Language & layout", "ভাষা ও লেআউট"),
@@ -233,4 +243,40 @@ private fun AppThemeModeDialog(
         },
         confirmButton = { QuietButton(tr("Close", "বন্ধ করুন"), onDismiss) },
     )
+}
+
+/**
+ * The search field that opens the settings search, laid out as a wide keycap under the title
+ * (it used to be a small icon in the top bar, easy to miss). Tapping it opens the search page.
+ */
+@Composable
+private fun SearchKey(onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val dash = MaterialTheme.nokshi.dash
+    val shape = RoundedCornerShape(NokshiKey.radius)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp, bottom = NokshiKey.lipSmall)
+            .drawBehind {
+                drawRoundRect(dash, Offset(0f, NokshiKey.lipSmall.toPx()), size, CornerRadius(NokshiKey.radius.toPx()))
+            }
+            .clip(shape)
+            .background(cs.surfaceContainer)
+            .border(1.dp, dash, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 52.dp)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            MsIcon(UiR.drawable.ms_search, null, tint = cs.primary)
+            Spacer(Modifier.width(12.dp))
+            Text(
+                tr("Search settings", "সেটিংস খুঁজুন"),
+                style = MaterialTheme.typography.bodyLarge,
+                color = cs.onSurfaceVariant,
+            )
+        }
+    }
 }

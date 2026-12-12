@@ -32,6 +32,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -77,7 +79,7 @@ fun StitchFrame(modifier: Modifier = Modifier, content: @Composable ColumnScope.
     Box(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(n.hero)
             .padding(8.dp),
     ) {
@@ -115,31 +117,40 @@ fun PrimaryActionButton(
     edge: Color? = null,
 ) {
     val n = MaterialTheme.nokshi
-    Button(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth().heightIn(min = NokshiSize.button),
-        enabled = enabled,
-        shape = CircleShape,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = n.thread,
-            contentColor = n.onThread,
-            disabledContainerColor = n.thread.copy(alpha = 0.35f),
-            disabledContentColor = n.onThread.copy(alpha = 0.7f),
-        ),
-        elevation = ButtonDefaults.buttonElevation(
-            defaultElevation = 0.dp,
-            pressedElevation = 0.dp,
-            focusedElevation = 0.dp,
-            hoveredElevation = 0.dp,
-            disabledElevation = 0.dp,
-        ),
-        border = edge?.let { BorderStroke(1.5.dp, it) },
-        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
-    ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
-        )
+    val shape = RoundedCornerShape(NokshiKey.radius)
+    val lip = lerp(n.thread, Color.Black, 0.32f).copy(alpha = if (enabled) 1f else 0.35f)
+    // The key's lip is drawn behind the button, 4 dp lower, so the key sits on it like a real keycap.
+    Box(modifier.fillMaxWidth().padding(bottom = NokshiKey.lip)) {
+        Button(
+            onClick = onClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = NokshiSize.button)
+                .drawBehind {
+                    drawRoundRect(
+                        color = lip,
+                        topLeft = Offset(0f, NokshiKey.lip.toPx()),
+                        size = Size(size.width, size.height),
+                        cornerRadius = CornerRadius(NokshiKey.radius.toPx()),
+                    )
+                },
+            enabled = enabled,
+            shape = shape,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = n.thread,
+                contentColor = n.onThread,
+                disabledContainerColor = n.thread.copy(alpha = 0.35f),
+                disabledContentColor = n.onThread.copy(alpha = 0.7f),
+            ),
+            elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
+            border = edge?.let { BorderStroke(1.5.dp, it) },
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
+        ) {
+            Text(
+                text,
+                style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
+            )
+        }
     }
 }
 
@@ -171,20 +182,31 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun NokshiChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val cs = MaterialTheme.colorScheme
+    val lip = if (selected) lerp(cs.primary, Color.Black, 0.3f) else MaterialTheme.nokshi.dash
     Surface(
         onClick = onClick,
-        modifier = modifier.heightIn(min = NokshiSize.chip),
-        shape = CircleShape,
-        color = if (selected) cs.primary else Color.Transparent,
+        modifier = modifier
+            .padding(bottom = NokshiKey.lipSmall)
+            .heightIn(min = NokshiSize.chip)
+            .drawBehind {
+                drawRoundRect(
+                    color = lip,
+                    topLeft = Offset(0f, NokshiKey.lipSmall.toPx()),
+                    size = Size(size.width, size.height),
+                    cornerRadius = CornerRadius(NokshiKey.radiusSmall.toPx()),
+                )
+            },
+        shape = RoundedCornerShape(NokshiKey.radiusSmall),
+        color = if (selected) cs.primary else cs.surfaceContainer,
         contentColor = if (selected) cs.onPrimary else cs.onSurface,
-        border = if (selected) null else BorderStroke(1.5.dp, MaterialTheme.nokshi.dash),
+        border = if (selected) null else BorderStroke(1.dp, MaterialTheme.nokshi.dash),
     ) {
         Box(Modifier.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
             Text(
                 text,
                 style = MaterialTheme.typography.labelLarge.copy(
                     fontSize = 15.sp,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 ),
                 maxLines = 1,
             )
@@ -196,7 +218,7 @@ fun NokshiChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
 @Composable
 fun ShortcutTag(text: String, modifier: Modifier = Modifier) {
     val n = MaterialTheme.nokshi
-    Surface(modifier = modifier, shape = RoundedCornerShape(10.dp), color = n.stitchSoft, contentColor = n.onStitchSoft) {
+    Surface(modifier = modifier, shape = RoundedCornerShape(6.dp), color = n.stitchSoft, contentColor = n.onStitchSoft) {
         Text(
             text,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
@@ -213,8 +235,8 @@ fun StatusDot(color: Color, modifier: Modifier = Modifier, size: Dp = 8.dp) {
 }
 
 /**
- * The bottom navigation: হোম · থিম · স্নিপেট · সেটিংস. The active tab sits in an indigo-tint pill
- * (not red: red is reserved for the one action on a screen). [tab] and [onTab] use the ids
+ * The bottom navigation: হোম · থিম · স্নিপেট · সেটিংস. The active tab is a filled plum keycap
+ * (not orange: orange is reserved for the one action on a screen). [tab] and [onTab] use the ids
  * "HOME", "THEMES", "SNIPPETS", "SETTINGS", as MainActivity already does.
  */
 @Composable
@@ -249,21 +271,21 @@ internal fun NokshiBottomNav(tab: String, onTab: (String) -> Unit) {
                         Box(
                             Modifier
                                 .size(NokshiSize.navPillWidth, NokshiSize.navPillHeight)
-                                .clip(CircleShape)
-                                .background(if (selected) cs.primaryContainer else Color.Transparent),
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (selected) cs.primary else Color.Transparent),
                             contentAlignment = Alignment.Center,
                         ) {
                             MsIcon(
                                 icon,
                                 null,
                                 Modifier.size(NokshiSize.icon),
-                                if (selected) cs.onPrimaryContainer else cs.onSurfaceVariant,
+                                if (selected) cs.onPrimary else cs.onSurfaceVariant,
                             )
                         }
                         Text(
                             label,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             color = if (selected) cs.primary else cs.onSurfaceVariant,
                         )
                     }

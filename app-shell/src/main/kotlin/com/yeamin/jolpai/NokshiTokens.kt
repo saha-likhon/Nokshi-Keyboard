@@ -33,11 +33,19 @@ object NokshiElevation {
     val sheet = 6.dp
 }
 
-/** Corner radii: 8 · 10 · 16 · 22 · 28, plus full pills (CircleShape) for buttons and chips. */
+/** Corner radii: 6 · 8 · 12 · 16 · 24. Keys are rounded rectangles, never pills. */
 val NokshiShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(22.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(24.dp),
 )
+
+/** The keycap: every pressable thing has a firm lip under it, like a key. */
+object NokshiKey {
+    val lip = 4.dp
+    val lipSmall = 3.dp
+    val radius = 14.dp
+    val radiusSmall = 10.dp
+}

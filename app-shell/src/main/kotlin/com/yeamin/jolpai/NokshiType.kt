@@ -13,8 +13,8 @@ import com.yeamin.jolpai.ui.R as UiR
 
 /*
  * Nokshi's type: Anek Bangla for everything you read and tap (Bangla and Latin from one design,
- * so mixed lines like "Avro, জাতীয়" sit on one baseline), Tiro Bangla only for the app name and
- * big titles at 24 sp and up (one weight, delicate — never use it small or bold).
+ * so mixed lines like "Avro, জাতীয়" sit on one baseline), Anek Bangla ExtraBold for the app name and
+ * big titles (same family, so display and body share one skeleton; Tiro Bangla is no longer used).
  *
  * Font files (see the handover notes): app-shell/src/main/res/font/
  *     anek_bangla.ttf            (the variable font AnekBangla[wdth,wght].ttf, renamed)
@@ -40,6 +40,7 @@ val AnekFamily = FontFamily(
     anek(FontWeight.Medium),
     anek(FontWeight.SemiBold),
     anek(FontWeight.Bold),
+    anek(FontWeight.ExtraBold),
 )
 
 val TiroFamily = FontFamily(Font(R.font.tiro_bangla_regular, FontWeight.Normal))
@@ -56,7 +57,7 @@ val HindFamily = FontFamily(
 val NokshiBody: FontFamily = if (NokshiUseHindFallback) HindFamily else AnekFamily
 
 /** Display family: app name and big titles, 24 sp and up, Normal weight only. */
-val NokshiDisplay: FontFamily = if (NokshiUseHindFallback) HindFamily else TiroFamily
+val NokshiDisplay: FontFamily = if (NokshiUseHindFallback) HindFamily else AnekFamily
 
 private val BanglaLineHeight = LineHeightStyle(
     alignment = LineHeightStyle.Alignment.Center,
@@ -74,16 +75,16 @@ private fun text(family: FontFamily, weight: FontWeight, size: Int, line: Int) =
 
 /**
  * The scale (size / line height, sp):
- *  display  40/56 · 32/48 · 28/40   Tiro Bangla — opening name, tab titles
+ *  display  40/56 · 32/48 · 28/40   Anek ExtraBold — opening name, tab titles
  *  headline 26/38 · 24/36 · 22/34   Anek SemiBold
  *  title    22/34 · 17/26 · 15/24   Anek SemiBold — screen titles, row titles
  *  body     16/26 · 15/24 · 13/20   Anek Regular — reading text, summaries, captions
  *  label    14/22 · 13/20 · 13/20   Anek Medium — buttons, chips, nav labels
  */
 val NokshiTypography = Typography(
-    displayLarge = text(NokshiDisplay, FontWeight.Normal, 40, 56),
-    displayMedium = text(NokshiDisplay, FontWeight.Normal, 32, 48),
-    displaySmall = text(NokshiDisplay, FontWeight.Normal, 28, 40),
+    displayLarge = text(NokshiDisplay, FontWeight.ExtraBold, 40, 56),
+    displayMedium = text(NokshiDisplay, FontWeight.ExtraBold, 32, 48),
+    displaySmall = text(NokshiDisplay, FontWeight.ExtraBold, 28, 40),
     headlineLarge = text(NokshiBody, FontWeight.SemiBold, 26, 38),
     headlineMedium = text(NokshiBody, FontWeight.SemiBold, 24, 36),
     headlineSmall = text(NokshiBody, FontWeight.SemiBold, 22, 34),
