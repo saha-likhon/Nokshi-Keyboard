@@ -512,6 +512,9 @@ class MainViewModel @Inject constructor(
     fun setFestivalThemes(v: Boolean) {
         viewModelScope.launch { repository.setFestivalThemes(v) }
     }
+    fun setWinterSnowfall(v: Boolean) {
+        viewModelScope.launch { repository.setWinterSnowfall(v) }
+    }
     fun setRememberLastLayout(v: Boolean) {
         viewModelScope.launch { repository.setRememberLastLayout(v) }
     }

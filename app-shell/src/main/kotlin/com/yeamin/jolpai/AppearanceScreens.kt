@@ -298,6 +298,26 @@ fun ThemesScreen(
                 }
             }
 
+            if (shows(WINTER)) {
+                item(key = "winter", span = full) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SectionHeader(tr("Winter", "শীত"), BuiltInThemes.winter.size, tr("Snow and fog colours", "তুষার আর কুয়াশার রং"))
+                        SettingsGroup {
+                            SettingsSwitch(
+                                tr("Snowfall on the keyboard", "কিবোর্ডে তুষারপাত"),
+                                tr("Soft snow falls over the keys while you type. Off by default.", "লেখার সময় কী-র ওপর নরম তুষার পড়বে। ডিফল্টে বন্ধ থাকে।"),
+                                checked = settings.winterSnowfall,
+                                onChange = vm::setWinterSnowfall,
+                                icon = UiR.drawable.ms_auto_awesome,
+                            )
+                        }
+                    }
+                }
+                items(BuiltInThemes.winter, key = { "winter/${it.id}" }) { t ->
+                    ThemeCard(t.name, t, settings.themeId == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
+                }
+            }
+
             if (shows(FESTIVALS)) {
                 item(key = "festivals", span = full) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -411,7 +431,7 @@ fun ThemesScreen(
 private fun ThemeFilters(filter: String?, yours: Int, onPick: (String?) -> Unit) {
     val chips = listOf<Pair<String?, String>>(null to tr("All", "সব")) +
         ThemeFamily.entries.map { it.name to it.galleryLabel } +
-        listOf(FESTIVALS to tr("Festivals", "উৎসব"), YOURS to (tr("Yours", "আপনার") + if (yours > 0) " · ${num(yours)}" else ""))
+        listOf(WINTER to tr("Winter", "শীত"), FESTIVALS to tr("Festivals", "উৎসব"), YOURS to (tr("Yours", "আপনার") + if (yours > 0) " · ${num(yours)}" else ""))
     Row(
         Modifier
             .fillMaxWidth()
@@ -559,6 +579,7 @@ private fun CardSketch(sketched: KeyboardTheme, modifier: Modifier) {
     }
 }
 
+private const val WINTER = "WINTER"
 private const val FESTIVALS = "FESTIVALS"
 private const val YOURS = "YOURS"
 
@@ -583,6 +604,7 @@ private val CHAMELEON_SAMPLES: List<Pair<Int?, String>>
 /** The kind of the theme being drawn ([id]), for the "In use" line: its family and type ("Dark · Soft dark"). */
 private fun themeTypeLabel(id: String): String = when {
     id.startsWith(KeyboardTheme.CUSTOM_PREFIX) -> tr("Yours", "আপনার")
+    BuiltInThemes.winter.any { it.id == id } -> tr("Winter", "শীত")
     BuiltInThemes.festivals.any { it.id == id } -> tr("Festivals", "উৎসব")
     else -> ThemeTypes.typeOf(id)?.let { "${it.family.galleryLabel} · ${it.galleryName}" } ?: tr("Basics · Essentials", "সাধারণ · প্রয়োজনীয়")
 }

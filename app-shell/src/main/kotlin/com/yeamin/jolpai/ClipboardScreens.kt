@@ -645,6 +645,7 @@ private val SnippetCategory.shownLabel: String
         SnippetCategory.MESSAGE -> tr("Messages", "মেসেজ")
         SnippetCategory.ISLAMIC -> tr("Islamic", "ইসলামিক")
         SnippetCategory.SANATANI -> tr("Sanatani", "সনাতনী")
+        SnippetCategory.WINTER -> tr("Winter", "শীত")
         SnippetCategory.REPLY -> tr("Quick replies", "দ্রুত উত্তর")
         SnippetCategory.SIGNATURE -> tr("Signatures", "সিগনেচার")
         SnippetCategory.ADDRESS -> tr("Addresses", "ঠিকানা")
@@ -659,6 +660,7 @@ private val SnippetPack.shownLabel: String
         SnippetPack.ISLAMIC -> tr("Islamic greetings", "ইসলামিক শুভেচ্ছা")
         SnippetPack.SANATANI -> tr("Sanatani", "সনাতনী")
         SnippetPack.EVERYDAY -> tr("Everyday messages", "প্রতিদিনের মেসেজ")
+        SnippetPack.WINTER -> tr("Winter greetings", "শীতের শুভেচ্ছা")
     }
 
 /** The snippet category whose icon stands for a pack. */
@@ -667,6 +669,7 @@ private val SnippetPack.iconCategory: SnippetCategory
         SnippetPack.ISLAMIC -> SnippetCategory.ISLAMIC
         SnippetPack.SANATANI -> SnippetCategory.SANATANI
         SnippetPack.EVERYDAY -> SnippetCategory.MESSAGE
+        SnippetPack.WINTER -> SnippetCategory.WINTER
     }
 
 /** The Material Symbol for an automatic clipboard category. */
@@ -686,6 +689,7 @@ fun snippetIcon(k: SnippetCategory): Int = when (k) {
     SnippetCategory.MESSAGE -> UiR.drawable.ms_chat
     SnippetCategory.ISLAMIC -> UiR.drawable.ms_dark_mode
     SnippetCategory.SANATANI -> UiR.drawable.ms_auto_awesome
+    SnippetCategory.WINTER -> UiR.drawable.ms_dark_mode
     SnippetCategory.REPLY -> UiR.drawable.ms_quickreply
     SnippetCategory.SIGNATURE -> UiR.drawable.ms_signature
     SnippetCategory.ADDRESS -> UiR.drawable.ms_home

@@ -1,48 +1,52 @@
 package com.yeamin.jolpai
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Slider
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.remember
-import com.yeamin.jolpai.core.settings.DEFAULT_LONG_PRESS_MS
-import com.yeamin.jolpai.core.settings.LONG_PRESS_RANGE
-import kotlin.math.roundToInt
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -53,21 +57,33 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.yeamin.jolpai.core.model.LayoutId
 import com.yeamin.jolpai.core.model.ToolbarItem
+import com.yeamin.jolpai.core.settings.DEFAULT_LONG_PRESS_MS
 import com.yeamin.jolpai.core.settings.KeyboardSettings
+import com.yeamin.jolpai.core.settings.LONG_PRESS_RANGE
 import com.yeamin.jolpai.data.ClipRetention
 import com.yeamin.jolpai.ui.R as UiR
+import kotlin.math.roundToInt
 
-/** A round badge with a short label, for layouts ("En", "অ", "জা"). */
+/*
+ * Settings pages, Kagoj edition. Logic, state and signatures are exactly as before; only the UI
+ * layer changed. Shared helpers (SettingsScaffold, SettingsGroup, SettingsItem, SettingsSwitch,
+ * SettingsChoice, SettingsNote, IconBadge, NokshiSwitch, MsIcon, tr, num) come from SettingsUi.kt
+ * and are called with the same arguments as before.
+ */
+
+/** A square plate with a short label, for layouts ("En", "অ", "জা"): hairline edge, green letters. */
 @Composable
 fun TextBadge(text: String) {
+    val cs = MaterialTheme.colorScheme
     Box(
         Modifier
             .size(40.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primaryContainer),
+            .clip(RoundedCornerShape(10.dp))
+            .background(cs.surfaceContainerHigh)
+            .border(1.dp, cs.outlineVariant, RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Medium)
+        Text(text, style = MaterialTheme.typography.titleMedium, color = cs.primary, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -80,31 +96,57 @@ private fun layoutHint(id: LayoutId): String = when (id) {
     LayoutId.SANSKRIT -> tr("Devanagari for Sanskrit · vowels on Shift", "সংস্কৃতের জন্য দেবনাগরী · শিফটে স্বরবর্ণ")
 }
 
-/** Which layouts are on, which one to start with, and how to switch. */
+/**
+ * Which layouts are on, which one to start with, and how to switch.
+ * Kagoj layout: a "your layouts" strip at the top (the plates, in the order you will cycle
+ * them), then one ruled list where each row is a plate, a name, a hint and a switch.
+ */
 @Composable
 fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
     SettingsScaffold(tr("Languages & layouts", "ভাষা ও লেআউট"), onBack) {
+        val active = LayoutId.entries.filter { it in settings.enabledLayouts }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            color = cs.surfaceContainer,
+            border = BorderStroke(1.dp, cs.outlineVariant),
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    tr("${active.size} on", "${num(active.size)}টি চালু"),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = cs.primary,
+                )
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    active.forEach { TextBadge(layoutBadge(it)) }
+                }
+            }
+        }
+
         SettingsGroup(tr("Layouts", "লেআউট")) {
-            LayoutId.entries.forEach { id ->
+            val all = LayoutId.entries
+            all.forEachIndexed { index, id ->
                 val on = id in settings.enabledLayouts
                 val isLast = on && settings.enabledLayouts.size == 1
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .toggleable(value = on, enabled = !isLast, role = Role.Switch) { vm.setLayoutEnabled(id, it) }
                         .heightIn(min = 64.dp)
                         .padding(horizontal = 4.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextBadge(layoutBadge(id))
-                    Spacer(Modifier.width(16.dp))
+                    Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(id.uiName, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
-                        Text(layoutHint(id), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(layoutHint(id), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
                     }
                     NokshiSwitch(checked = on, enabled = !isLast)
                 }
+                if (index < all.lastIndex) KgRule(Modifier.padding(start = 54.dp))
             }
         }
         SettingsNote(
@@ -144,7 +186,10 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
     }
 }
 
-/** The offline Bangla pack: whether it is on the phone, with download / delete. */
+/**
+ * The offline Bangla pack. Kagoj layout: the pack's name and state on top, then one full-width
+ * action underneath that changes with the state (download · progress bar · delete).
+ */
 @Composable
 private fun OfflineTranslationSetting() {
     val translator = remember { com.yeamin.jolpai.ui.OfflineTranslator() }
@@ -154,6 +199,8 @@ private fun OfflineTranslationSetting() {
     }
     val status by translator.status.collectAsState()
     val size = com.yeamin.jolpai.ui.OfflineTranslator.PACK_SIZE_MB
+    val cs = MaterialTheme.colorScheme
+    val failed = status == com.yeamin.jolpai.ui.TranslateStatus.FAILED
     val summary = when (status) {
         com.yeamin.jolpai.ui.TranslateStatus.CHECKING -> tr("Checking…", "দেখা হচ্ছে…")
         com.yeamin.jolpai.ui.TranslateStatus.NOT_DOWNLOADED -> tr("Download once (about $size MB), then it works offline", "একবার ডাউনলোড করুন (প্রায় ${num(size)} MB), তারপর ইন্টারনেট ছাড়াই চলবে")
@@ -161,30 +208,54 @@ private fun OfflineTranslationSetting() {
         com.yeamin.jolpai.ui.TranslateStatus.READY -> tr("Ready · works offline", "তৈরি · ইন্টারনেট ছাড়াই চলে")
         com.yeamin.jolpai.ui.TranslateStatus.FAILED -> tr("Download failed. Check the internet and try again.", "ডাউনলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।")
     }
-    SettingsItem(
-        tr("English ⇄ Bangla pack", "ইংরেজি ⇄ বাংলা প্যাক"),
-        summary,
-        UiR.drawable.ms_translate,
-        showChevron = false,
-        enabled = status != com.yeamin.jolpai.ui.TranslateStatus.CHECKING && status != com.yeamin.jolpai.ui.TranslateStatus.DOWNLOADING,
-        trailing = {
-            when (status) {
-                com.yeamin.jolpai.ui.TranslateStatus.READY -> TextButton(onClick = { translator.delete() }) { Text(tr("Delete", "মুছুন")) }
-                com.yeamin.jolpai.ui.TranslateStatus.DOWNLOADING -> androidx.compose.material3.CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.5.dp)
-                com.yeamin.jolpai.ui.TranslateStatus.CHECKING -> Unit
-                else -> androidx.compose.material3.FilledTonalButton(onClick = { translator.download() }) { Text(tr("Download", "ডাউনলোড")) }
+    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp, horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(UiR.drawable.ms_translate)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(tr("English ⇄ Bangla pack", "ইংরেজি ⇄ বাংলা প্যাক"), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
+                Text(
+                    summary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (failed) cs.error else cs.onSurfaceVariant,
+                )
             }
-        },
-        onClick = {
-            if (status == com.yeamin.jolpai.ui.TranslateStatus.NOT_DOWNLOADED || status == com.yeamin.jolpai.ui.TranslateStatus.FAILED) translator.download()
-        },
-    )
+        }
+        when (status) {
+            com.yeamin.jolpai.ui.TranslateStatus.CHECKING -> Unit
+            com.yeamin.jolpai.ui.TranslateStatus.DOWNLOADING -> LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                color = cs.primary,
+                trackColor = cs.outlineVariant,
+            )
+            com.yeamin.jolpai.ui.TranslateStatus.READY -> OutlinedButton(
+                onClick = { translator.delete() },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(1.dp, cs.outlineVariant),
+            ) { Text(tr("Delete", "মুছুন")) }
+            else -> Button(
+                onClick = { translator.download() },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(8.dp),
+            ) { Text(tr("Download", "ডাউনলোড")) }
+        }
+    }
 }
 
-/** Capitals, full stops and gestures. */
+/**
+ * Capitals, full stops and gestures. Kagoj layout: VEXON opens the page with the one tip that
+ * belongs here (hold a key for hidden letters), then the same four groups.
+ */
 @Composable
 fun TypingScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () -> Unit) {
     SettingsScaffold(tr("Typing & gestures", "টাইপিং ও জেসচার"), onBack) {
+        KgVexonSays(
+            tr(
+                "Hold a key a little longer to find hidden letters like ঋ and ৎ.",
+                "ঋ বা ৎ-এর মতো লুকানো অক্ষর পেতে কী-তে একটু বেশি সময় চেপে ধরুন।",
+            ),
+        )
         SettingsGroup(tr("Typing", "টাইপিং")) {
             SettingsSwitch(tr("Automatic capitals", "নিজে থেকে বড় হাতের অক্ষর"), tr("Capital letter at the start of each English sentence", "ইংরেজি বাক্যের শুরুতে বড় হাতের অক্ষর"), settings.autoCapitalize, vm::setAutoCapitalize, UiR.drawable.ms_text_fields)
             SettingsSwitch(tr("Double-space full stop", "দুই স্পেসে দাঁড়ি"), tr("Two spaces type “. ” in English and “। ” in Bangla", "দুবার স্পেস দিলে বাংলায় “। ”, ইংরেজিতে “. ”"), settings.doubleSpacePeriod, vm::setDoubleSpacePeriod, UiR.drawable.ms_space_bar)
@@ -281,34 +352,34 @@ fun TypingScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () -> Un
  * How long to hold a key before its hidden characters appear (the corner hint, or the
  * long-press menu). A short time helps জাতীয়, where many letters live behind a hold.
  * The slider saves when the finger lifts, so dragging doesn't write the setting on every step.
+ *
+ * Kagoj layout: a big readout on the right of the title, a full-width slider, and three preset
+ * cells (Quick · Normal · Relaxed) instead of the old segmented control.
  */
 @Composable
 private fun LongPressSetting(current: Int, onChange: (Int) -> Unit) {
     var dragging by remember { mutableStateOf<Float?>(null) }
     val shown = dragging?.let { snap(it) } ?: current
-    // Slider, labels and presets line up with the title, past the icon badge (40 dp + 16 dp gap).
-    val indent = Modifier.padding(start = 56.dp)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(UiR.drawable.ms_touch_long)
-            Spacer(Modifier.width(16.dp))
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 14.dp)) {
+        Row(verticalAlignment = Alignment.Bottom) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(tr("Hold time", "চেপে ধরার সময়"), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
                 Text(
                     tr("How long to hold a key for its corner letter, like ঋ or ৎ", "কোণের অক্ষর (যেমন ঋ বা ৎ) পেতে কতক্ষণ চেপে ধরবেন"),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = cs.onSurfaceVariant,
                 )
             }
-            Spacer(Modifier.width(12.dp))
-            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+            Spacer(Modifier.width(16.dp))
+            Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    tr("$shown ms", "${num(shown)} মি.সে."),
-                    Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    tr("$shown", num(shown)),
+                    style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"),
+                    color = cs.primary,
                     maxLines = 1,
                 )
+                Text(tr("ms", "মি.সে."), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -318,25 +389,36 @@ private fun LongPressSetting(current: Int, onChange: (Int) -> Unit) {
             onValueChange = { dragging = it },
             onValueChangeFinished = { dragging?.let { onChange(snap(it)) }; dragging = null },
             valueRange = LONG_PRESS_RANGE.first.toFloat()..LONG_PRESS_RANGE.last.toFloat(),
-            modifier = indent,
+            colors = SliderDefaults.colors(
+                thumbColor = cs.primary,
+                activeTrackColor = cs.primary,
+                inactiveTrackColor = cs.outlineVariant,
+            ),
         )
-        Row(indent.fillMaxWidth()) {
-            Text(tr("Faster", "দ্রুত"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(Modifier.fillMaxWidth()) {
+            Text(tr("Faster", "দ্রুত"), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
             Spacer(Modifier.weight(1f))
-            Text(tr("Slower", "ধীরে"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("Slower", "ধীরে"), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
         }
         Spacer(Modifier.height(14.dp))
         val presets = listOf(tr("Quick", "দ্রুত") to DEFAULT_LONG_PRESS_MS, tr("Normal", "স্বাভাবিক") to 350, tr("Relaxed", "আরামে") to 500)
-        SingleChoiceSegmentedButtonRow(indent.fillMaxWidth()) {
-            presets.forEachIndexed { i, (label, ms) ->
-                SegmentedButton(
-                    selected = shown == ms,
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            presets.forEach { (label, ms) ->
+                val selected = shown == ms
+                Surface(
                     onClick = { onChange(ms) },
-                    shape = SegmentedButtonDefaults.itemShape(i, presets.size),
-                    icon = {},
+                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (selected) cs.primary else Color.Transparent,
+                    contentColor = if (selected) cs.onPrimary else cs.onSurface,
+                    border = if (selected) null else BorderStroke(1.dp, cs.outlineVariant),
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                    Column(
+                        Modifier.padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(label, style = MaterialTheme.typography.labelLarge.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium), maxLines = 1)
                         Text(tr("$ms ms", "${num(ms)} মি.সে."), style = MaterialTheme.typography.labelSmall, maxLines = 1)
                     }
                 }
@@ -347,12 +429,21 @@ private fun LongPressSetting(current: Int, onChange: (Int) -> Unit) {
 
 private fun snap(v: Float): Int = ((v / 25f).roundToInt() * 25).coerceIn(LONG_PRESS_RANGE)
 
-/** Word suggestions, autocorrect and the personal dictionary. */
+/**
+ * Word suggestions, autocorrect and the personal dictionary.
+ * Kagoj layout: the master switch stands alone at the top; when it is off, a note says why the
+ * rest is greyed out.
+ */
 @Composable
 fun SuggestionsScreen(vm: MainViewModel, settings: KeyboardSettings, personalWordCount: Int, onOpenDictionary: () -> Unit, onBack: () -> Unit) {
     SettingsScaffold(tr("Suggestions & spelling", "সাজেশন ও বানান"), onBack) {
-        SettingsGroup(tr("Basics", "মূল")) {
+        SettingsGroup {
             SettingsSwitch(tr("Show suggestions", "সাজেশন দেখান"), tr("Word choices above the keys", "কী-গুলোর ওপরে শব্দের সাজেশন"), settings.showSuggestions, vm::setShowSuggestions, UiR.drawable.ms_lightbulb)
+        }
+        if (!settings.showSuggestions) {
+            SettingsNote(tr("Turn on “Show suggestions” to use the options below.", "নিচের অপশনগুলো ব্যবহার করতে “সাজেশন দেখান” চালু করুন।"))
+        }
+        SettingsGroup(tr("Basics", "মূল")) {
             SettingsSwitch(tr("Autocorrect", "অটোকারেক্ট"), tr("Fixes English typos when you press space. Backspace undoes it.", "স্পেস চাপলে ইংরেজি ভুল বানান ঠিক করে। ব্যাকস্পেস চাপলে আগের মতো হয়।"), settings.autoCorrect, vm::setAutoCorrect, UiR.drawable.ms_spellcheck, enabled = settings.showSuggestions)
             SettingsSwitch(tr("Next-word suggestions", "পরের শব্দের সাজেশন"), tr("Suggests the word you'll likely type next", "পরে যে শব্দ লিখতে পারেন, তার সাজেশন"), settings.nextWordPrediction, vm::setNextWordPrediction, UiR.drawable.ms_auto_awesome, enabled = settings.showSuggestions)
         }
@@ -408,13 +499,51 @@ fun SuggestionsScreen(vm: MainViewModel, settings: KeyboardSettings, personalWor
     }
 }
 
-/** Clipboard history settings, with the history and snippets one tap away. */
+/** One of the two big doors at the top of the clipboard page. */
+@Composable
+private fun ClipboardDoor(title: String, summary: String, icon: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        modifier = modifier,
+        shape = RoundedCornerShape(12.dp),
+        color = cs.surfaceContainer,
+        border = BorderStroke(1.dp, cs.outlineVariant),
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(
+                Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).background(cs.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) { MsIcon(icon, null, tint = cs.onPrimaryContainer) }
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(summary, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            Text(tr("Open ›", "খুলুন ›"), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = cs.primary)
+        }
+    }
+}
+
+/**
+ * Clipboard history settings, with the history and snippets one tap away.
+ * Kagoj layout: two side-by-side doors (Clipboard · Snippets) replace the old two-row list.
+ */
 @Composable
 fun ClipboardSettingsScreen(vm: MainViewModel, settings: KeyboardSettings, onOpenClipboard: () -> Unit, onOpenSnippets: () -> Unit, onBack: () -> Unit) {
     SettingsScaffold(tr("Clipboard & snippets", "ক্লিপবোর্ড ও স্নিপেট"), onBack) {
-        SettingsGroup {
-            SettingsItem(tr("Clipboard history", "ক্লিপবোর্ডের ইতিহাস"), tr("Search and pin what you copied", "কপি করা লেখা খুঁজুন ও পিন করুন"), UiR.drawable.ms_content_paste, onClick = onOpenClipboard)
-            SettingsItem(tr("Snippets", "স্নিপেট"), tr("Saved text you insert with a shortcut", "শর্টকাট দিয়ে বসানোর জন্য সেভ করা লেখা"), UiR.drawable.ms_short_text, onClick = onOpenSnippets)
+        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ClipboardDoor(
+                tr("Clipboard", "ক্লিপবোর্ড"),
+                tr("Search and pin what you copied", "কপি করা লেখা খুঁজুন ও পিন করুন"),
+                UiR.drawable.ms_content_paste,
+                onOpenClipboard,
+                Modifier.weight(1f),
+            )
+            ClipboardDoor(
+                tr("Snippets", "স্নিপেট"),
+                tr("Saved text with a shortcut", "শর্টকাটে বসানোর সেভ করা লেখা"),
+                UiR.drawable.ms_short_text,
+                onOpenSnippets,
+                Modifier.weight(1f),
+            )
         }
         SettingsGroup(tr("History", "ইতিহাস")) {
             SettingsSwitch(tr("Save clipboard history", "ক্লিপবোর্ডের ইতিহাস রাখুন"), tr("Keep copied text on this phone", "কপি করা লেখা এই ফোনে রাখুন"), settings.clipboardHistory, vm::setClipboardHistory, UiR.drawable.ms_history)
@@ -458,7 +587,11 @@ private fun toolbarIcon(item: ToolbarItem): Int = when (item) {
     ToolbarItem.NUMBER_PAD -> UiR.drawable.ms_123
 }
 
-/** Which tools appear above the keys, and in what order. */
+/**
+ * Which tools appear above the keys, and in what order.
+ * Kagoj layout: a live strip of your bar on top (in order), then a ruled list where every row
+ * shows its position number, so the order is readable at a glance.
+ */
 @Composable
 fun ToolbarScreen(
     items: List<ToolbarItem>,
@@ -467,8 +600,45 @@ fun ToolbarScreen(
     placement: com.yeamin.jolpai.core.settings.PanelPlacement,
     onPlacement: (com.yeamin.jolpai.core.settings.PanelPlacement) -> Unit,
 ) {
+    val cs = MaterialTheme.colorScheme
     SettingsScaffold(tr("Top bar & panels", "ওপরের বার ও প্যানেল"), onBack) {
         SettingsNote(tr("Easy setup on Home sets all of this in one tap.", "হোম পাতার “সহজ সেটআপ” থেকে এক ট্যাপে সব ঠিক করা যায়।"))
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            color = cs.surfaceContainer,
+            border = BorderStroke(1.dp, cs.outlineVariant),
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    tr("Your top bar", "আপনার ওপরের বার"),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = cs.primary,
+                )
+                if (items.isEmpty()) {
+                    Text(
+                        tr("No tools on. Tick the ones you want below.", "কোনো টুল চালু নেই। নিচ থেকে পছন্দের টুল বেছে নিন।"),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = cs.onSurfaceVariant,
+                    )
+                } else {
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items.forEach { item ->
+                            Box(
+                                Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(cs.surfaceContainerHigh)
+                                    .border(1.dp, cs.outlineVariant, RoundedCornerShape(10.dp)),
+                                contentAlignment = Alignment.Center,
+                            ) { MsIcon(toolbarIcon(item), toolbarName(item), tint = cs.primary) }
+                        }
+                    }
+                }
+            }
+        }
+
         SettingsGroup {
             SettingsChoice(
                 tr("Emoji and clipboard open", "ইমোজি ও ক্লিপবোর্ড খুলবে"),
@@ -482,21 +652,29 @@ fun ToolbarScreen(
         SettingsNote(tr("Tools above the keys. While suggestions show, tap the grid button to see them.", "কী-গুলোর ওপরের টুল। সাজেশন দেখালে গ্রিড বোতাম চেপে টুলগুলো দেখুন।"))
         SettingsGroup {
             val ordered = items + ToolbarItem.entries.filter { it !in items }
-            ordered.forEach { item ->
+            ordered.forEachIndexed { row, item ->
                 val on = item in items
                 val index = items.indexOf(item)
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 64.dp)
-                        .padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                        .padding(start = 4.dp, end = 0.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) {
+                        Text(
+                            if (on) num(index + 1) else "–",
+                            style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+                            color = if (on) cs.primary else cs.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(Modifier.width(8.dp))
                     IconBadge(toolbarIcon(item))
-                    Spacer(Modifier.width(16.dp))
+                    Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f).alpha(if (on) 1f else 0.6f)) {
                         Text(toolbarName(item), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
-                        Text(item.uiTitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(item.uiTitle, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     }
                     IconButton(onClick = { onChange(items.toMutableList().apply { add(index - 1, removeAt(index)) }) }, enabled = on && index > 0) {
                         MsIcon(UiR.drawable.ms_arrow_upward, tr("Move ${toolbarName(item)} up", "${toolbarName(item)} ওপরে সরান"))
@@ -504,26 +682,53 @@ fun ToolbarScreen(
                     IconButton(onClick = { onChange(items.toMutableList().apply { add(index + 1, removeAt(index)) }) }, enabled = on && index < items.lastIndex) {
                         MsIcon(UiR.drawable.ms_arrow_downward, tr("Move ${toolbarName(item)} down", "${toolbarName(item)} নিচে সরান"))
                     }
-                    Checkbox(checked = on, onCheckedChange = { checked -> onChange(if (checked) items + item else items - item) })
+                    Checkbox(
+                        checked = on,
+                        onCheckedChange = { checked -> onChange(if (checked) items + item else items - item) },
+                        colors = CheckboxDefaults.colors(checkedColor = cs.primary, uncheckedColor = cs.outline),
+                    )
                 }
+                if (row < ordered.lastIndex) KgRule(Modifier.padding(start = 36.dp))
             }
         }
     }
 }
 
-/** What Nokshi learns, and a way to forget it. */
+/** One line of the privacy promise: a green tick and a sentence. */
+@Composable
+private fun Promise(text: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.Top) {
+        Text("✓", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(12.dp))
+        Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+    }
+}
+
+/**
+ * What Nokshi learns, and a way to forget it.
+ * Kagoj layout: VEXON states the promise, three ticked lines spell it out, and only then the
+ * two controls.
+ */
 @Composable
 fun PrivacyScreen(vm: MainViewModel, settings: KeyboardSettings, learnedWordCount: Int, onBack: () -> Unit) {
     var confirm by rememberSaveable { mutableStateOf(false) }
+    val cs = MaterialTheme.colorScheme
     SettingsScaffold(tr("Privacy", "গোপনীয়তা"), onBack) {
-        SettingsNote(
-            tr(
-                "Nokshi works offline and never sends what you type anywhere. It learns your words on this phone only, " +
-                    "and nothing in password or private (incognito) fields.",
-                "নকশী কিবোর্ড অফলাইনে চলে, আপনার লেখা কোথাও পাঠায় না। আপনার শব্দ শুধু এই ফোনেই শেখে; " +
-                    "পাসওয়ার্ড বা প্রাইভেট (ইনকগনিটো) ঘরে কিছুই শেখে না।",
-            ),
-        )
+        KgVexonSays(tr("What you write stays with you.", "আপনার লেখা আপনারই থাকে।"))
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            color = cs.surfaceContainer,
+            border = BorderStroke(1.dp, cs.outlineVariant),
+        ) {
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                Promise(tr("Works offline. What you type is never sent anywhere.", "অফলাইনে চলে। আপনার লেখা কোথাও পাঠায় না।"))
+                KgRule()
+                Promise(tr("Learns your words on this phone only.", "আপনার শব্দ শুধু এই ফোনেই শেখে।"))
+                KgRule()
+                Promise(tr("Learns nothing in password or private (incognito) fields.", "পাসওয়ার্ড বা প্রাইভেট (ইনকগনিটো) ঘরে কিছুই শেখে না।"))
+            }
+        }
         SettingsGroup {
             SettingsSwitch(tr("Learn from my typing", "আমার টাইপিং থেকে শেখা"), tr("Remembers your words for better suggestions", "ভালো সাজেশনের জন্য আপনার শব্দ মনে রাখে"), settings.personalizedLearning, vm::setPersonalizedLearning, UiR.drawable.ms_auto_awesome)
             SettingsItem(
@@ -538,7 +743,9 @@ fun PrivacyScreen(vm: MainViewModel, settings: KeyboardSettings, learnedWordCoun
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            icon = { MsIcon(UiR.drawable.ms_delete, null) },
+            shape = RoundedCornerShape(12.dp),
+            containerColor = cs.surfaceContainerHigh,
+            icon = { MsIcon(UiR.drawable.ms_delete, null, tint = cs.error) },
             title = { Text(tr("Clear learned data?", "শেখা তথ্য মুছে ফেলবেন?")) },
             text = {
                 Text(
@@ -552,44 +759,72 @@ fun PrivacyScreen(vm: MainViewModel, settings: KeyboardSettings, learnedWordCoun
                 TextButton(onClick = {
                     vm.clearLearnedData()
                     confirm = false
-                }) { Text(tr("Clear", "মুছে ফেলুন")) }
+                }) { Text(tr("Clear", "মুছে ফেলুন"), color = cs.error, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { confirm = false }) { Text(tr("Cancel", "বাতিল")) } },
         )
     }
 }
 
-/** Real fields of each input type, so every keyboard mode can be tried. */
+/**
+ * Real fields of each input type, so every keyboard mode can be tried.
+ * Kagoj layout: each field is a numbered entry (number, label, then the box) instead of a stack
+ * of floating-label boxes.
+ */
 @Composable
 fun TestFieldsScreen(onBack: () -> Unit) {
     SettingsScaffold(tr("Try the keyboard", "কীবোর্ড চালিয়ে দেখুন"), onBack) {
         SettingsNote(tr("Each box gets its own keyboard: Enter changes, and number boxes get a number pad.", "প্রতিটি ঘরে আলাদা কীবোর্ড আসে: এন্টার বদলায়, আর নম্বরের ঘরে নম্বর প্যাড আসে।"))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 8.dp)) {
-            TestField(tr("Message", "মেসেজ"), KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send))
-            TestField(tr("Search", "খুঁজুন"), KeyboardOptions(imeAction = ImeAction.Search))
-            TestField(tr("Email", "ইমেইল"), KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next))
-            TestField(tr("Website", "ওয়েবসাইট"), KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go))
-            TestField(tr("Password", "পাসওয়ার্ড"), KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done), password = true)
-            TestField(tr("Number", "নম্বর"), KeyboardOptions(keyboardType = KeyboardType.Number))
-            TestField(tr("Phone", "ফোন"), KeyboardOptions(keyboardType = KeyboardType.Phone))
-            TestField(tr("Note (several lines)", "নোট (কয়েক লাইন)"), KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), singleLine = false)
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(top = 8.dp)) {
+            TestField(1, tr("Message", "মেসেজ"), KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send))
+            TestField(2, tr("Search", "খুঁজুন"), KeyboardOptions(imeAction = ImeAction.Search))
+            TestField(3, tr("Email", "ইমেইল"), KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next))
+            TestField(4, tr("Website", "ওয়েবসাইট"), KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go))
+            TestField(5, tr("Password", "পাসওয়ার্ড"), KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done), password = true)
+            TestField(6, tr("Number", "নম্বর"), KeyboardOptions(keyboardType = KeyboardType.Number))
+            TestField(7, tr("Phone", "ফোন"), KeyboardOptions(keyboardType = KeyboardType.Phone))
+            TestField(8, tr("Note (several lines)", "নোট (কয়েক লাইন)"), KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), singleLine = false)
         }
     }
 }
 
 @Composable
-private fun TestField(label: String, options: KeyboardOptions, password: Boolean = false, singleLine: Boolean = true) {
+private fun TestField(number: Int, label: String, options: KeyboardOptions, password: Boolean = false, singleLine: Boolean = true) {
     var value by rememberSaveable { mutableStateOf("") }
-    OutlinedTextField(
-        value = value,
-        onValueChange = { value = it },
-        label = { Text(label) },
-        keyboardOptions = options,
-        singleLine = singleLine,
-        shape = RoundedCornerShape(16.dp),
-        visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(if (singleLine) Modifier else Modifier.heightIn(min = 120.dp)),
-    )
+    val cs = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(24.dp).clip(RoundedCornerShape(6.dp)).background(cs.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    num(number),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                    color = cs.onPrimaryContainer,
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Text(label, style = MaterialTheme.typography.titleSmall)
+        }
+        OutlinedTextField(
+            value = value,
+            onValueChange = { value = it },
+            placeholder = { Text(tr("Tap and type", "চেপে লিখুন"), color = cs.onSurfaceVariant) },
+            keyboardOptions = options,
+            singleLine = singleLine,
+            shape = RoundedCornerShape(8.dp),
+            visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = cs.primary,
+                unfocusedBorderColor = cs.outlineVariant,
+                focusedContainerColor = cs.surfaceContainer,
+                unfocusedContainerColor = cs.surfaceContainer,
+                cursorColor = cs.primary,
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (singleLine) Modifier.heightIn(min = 56.dp) else Modifier.heightIn(min = 120.dp)),
+        )
+    }
 }

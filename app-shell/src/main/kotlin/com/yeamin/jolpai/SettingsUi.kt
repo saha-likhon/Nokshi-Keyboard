@@ -1,7 +1,9 @@
 package com.yeamin.jolpai
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +29,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -48,7 +51,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -62,20 +68,17 @@ import androidx.compose.ui.unit.dp
 import com.yeamin.jolpai.ui.R as UiR
 
 /*
- * Nokshi's settings design layer, in the Nokshi system (NokshiColors / NokshiType / NokshiTokens /
- * NokshiComponents). Every settings screen in the app is built from these few pieces, so
- * replacing this one file restyles all of them without touching their logic:
+ * Nokshi's settings design layer, "keycap" system. Every settings screen is built from these few
+ * pieces, so replacing this one file restyles all of them without touching their logic:
  *
- *  - SettingsScaffold  a quiet top bar (Tiro Bangla title on tab roots, Anek on sub-pages, a round
- *                      48 dp back button) that grows a running-stitch line once you scroll.
- *  - SettingsGroup     an indigo section label, then a flat list: no card, no fill, rows
- *                      separated by a dashed stitch hairline.
- *  - rows              64 dp, a line icon in indigo, a title, a state subtitle, a chevron or a
- *                      control. Switches are leaf green when on (পাতা = "on").
- *  - SettingsChoice    outlined stitch chips, filled indigo when selected.
+ *  - SettingsScaffold  big ink title (Anek ExtraBold) on tab roots, a keycap-shaped back button on
+ *                      sub-pages, a hairline that appears once you scroll.
+ *  - SettingsGroup     a small plum label, then ONE raised panel (keycap lip underneath) holding the
+ *                      rows, separated by inset hairlines. Rows are no longer loose on the page.
+ *  - rows              plum icon tile with its own lip, title, state subtitle, chevron or control.
+ *  - SettingsChoice    keycap chips, filled plum when selected.
  *
- * Page margin is 16 dp (the scaffold); rows add 4 dp of their own, so row text starts at 20 dp.
- * Anything you place by hand inside a group should use [GroupContentPadding].
+ * Page margin 16 dp; panel rows add 12 dp, so row content starts at 28 dp from the screen edge.
  */
 
 /** A Material Symbol from keyboard-ui's drawables. */
@@ -126,61 +129,102 @@ private fun NokshiTopBar(title: String, onBack: (() -> Unit)?, actions: @Composa
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 64.dp)
-                    .padding(start = if (onBack != null) 4.dp else NokshiSpace.page, end = 8.dp),
+                    .heightIn(min = 72.dp)
+                    .padding(start = NokshiSpace.page, end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (onBack != null) {
-                    IconButton(onClick = onBack, modifier = Modifier.size(NokshiSize.touch)) {
-                        MsIcon(UiR.drawable.ms_arrow_back, tr("Back", "পেছনে"), tint = cs.primary)
-                    }
-                    Spacer(Modifier.width(4.dp))
+                    BackKey(onBack)
+                    Spacer(Modifier.width(12.dp))
                 }
                 Text(
                     title,
                     modifier = Modifier.weight(1f),
                     style = if (onBack == null) MaterialTheme.typography.displaySmall else MaterialTheme.typography.titleLarge,
-                    color = cs.primary,
+                    color = cs.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 actions()
             }
-            if (showStitch) StitchDivider(Modifier.padding(horizontal = NokshiSpace.page)) else Spacer(Modifier.height(1.5.dp))
+            if (showStitch) HorizontalDivider(color = cs.outlineVariant) else Spacer(Modifier.height(1.dp))
+        }
+    }
+}
+
+/** The back button, drawn as a small keycap (48 dp touch target, 40 dp key). */
+@Composable
+private fun BackKey(onBack: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val dash = MaterialTheme.nokshi.dash
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        Modifier
+            .size(NokshiSize.touch)
+            .clickable(role = Role.Button, onClick = onBack),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .size(40.dp)
+                .drawBehind {
+                    drawRoundRect(dash, Offset(0f, 3.dp.toPx()), size, CornerRadius(12.dp.toPx()))
+                }
+                .clip(shape)
+                .background(cs.surfaceContainer)
+                .border(1.dp, dash, shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            MsIcon(UiR.drawable.ms_arrow_back, tr("Back", "পেছনে"), tint = cs.primary)
         }
     }
 }
 
 /**
- * A titled, flat list of rows. Each row is followed by a running-stitch hairline (drawn here, so
- * hand-made rows inside a group get one too). The [tone] only tints the icons: indigo for
- * PRIMARY and SECONDARY, turmeric-brown for TERTIARY.
+ * A titled panel of rows: the rows sit together on one raised surface with a keycap lip under it,
+ * separated by inset hairlines (none after the last row). The [tone] only tints the icon tiles.
  */
 @Composable
 fun SettingsGroup(title: String? = null, tone: GroupTone = GroupTone.SECONDARY, content: @Composable ColumnScope.() -> Unit) {
     CompositionLocalProvider(LocalGroupTone provides tone) {
         Column(Modifier.fillMaxWidth()) {
+            val columnScope = this
             if (title != null) SectionLabel(title) else Spacer(Modifier.height(NokshiSpace.s))
-            // `content` needs a ColumnScope; the enclosing Column supplies it as the implicit receiver.
-            StitchedLayout { content() }
+            val cs = MaterialTheme.colorScheme
+            val dash = MaterialTheme.nokshi.dash
+            val shape = RoundedCornerShape(16.dp)
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 3.dp)
+                    .drawBehind {
+                        drawRoundRect(dash, Offset(0f, 3.dp.toPx()), size, CornerRadius(16.dp.toPx()))
+                    }
+                    .clip(shape)
+                    .background(cs.surfaceContainer)
+                    .border(1.dp, dash, shape),
+            ) {
+                DividedLayout { content(columnScope) }
+            }
         }
     }
 }
 
-/** Stacks its children like a Column and draws a dashed hairline under each one. */
+/** Stacks its children like a Column and draws an inset hairline between them (not after the last). */
 @Composable
-private fun StitchedLayout(content: @Composable () -> Unit) {
-    val dash = MaterialTheme.nokshi.dash
+private fun DividedLayout(content: @Composable () -> Unit) {
+    val line = MaterialTheme.nokshi.dash
     val lines = remember { ArrayList<Float>() }
     Layout(
         content = content,
         modifier = Modifier
             .fillMaxWidth()
             .drawBehind {
-                val stroke = 1.5.dp.toPx()
-                val effect = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 5.dp.toPx()))
-                lines.forEach { y ->
-                    drawLine(dash, Offset(0f, y - stroke / 2f), Offset(size.width, y - stroke / 2f), stroke, StrokeCap.Round, effect)
+                val stroke = 1.dp.toPx()
+                val inset = 64.dp.toPx()
+                val end = 12.dp.toPx()
+                lines.dropLast(1).forEach { y ->
+                    drawLine(line, Offset(inset, y - stroke / 2f), Offset(size.width - end, y - stroke / 2f), stroke)
                 }
             },
     ) { measurables, constraints ->
@@ -202,31 +246,32 @@ enum class GroupTone { PRIMARY, SECONDARY, TERTIARY }
 
 val LocalGroupTone = compositionLocalOf { GroupTone.SECONDARY }
 
-@Composable
-private fun toneTint(tone: GroupTone): Color = with(MaterialTheme.colorScheme) {
-    if (tone == GroupTone.TERTIARY) tertiary else primary
-}
-
 /**
- * The line icon that leads each row, in a 40 dp slot (so titles line up at 56 dp from the row
- * start). No filled tile any more: Nokshi's icons are drawn as thread, not stamped as badges.
- * [container] stays available for the rare row that wants a tint behind the icon.
+ * The icon tile that leads each row: a 40 dp plum-tint key with a 2 dp lip, the icon in plum on it.
+ * TERTIARY groups use the marigold tint. Pass [container] / [tint] to override.
  */
 @Composable
 fun IconBadge(
     @DrawableRes icon: Int,
-    container: Color = Color.Transparent,
-    tint: Color = toneTint(LocalGroupTone.current),
+    container: Color = Color.Unspecified,
+    tint: Color = Color.Unspecified,
     size: Int = 40,
 ) {
+    val cs = MaterialTheme.colorScheme
+    val tertiary = LocalGroupTone.current == GroupTone.TERTIARY
+    val bg = if (container != Color.Unspecified) container else if (tertiary) cs.tertiaryContainer else cs.primaryContainer
+    val fg = if (tint != Color.Unspecified) tint else if (tertiary) cs.onTertiaryContainer else cs.onPrimaryContainer
     Box(
         Modifier
             .size(size.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(container),
+            .drawBehind {
+                drawRoundRect(lerp(bg, Color.Black, 0.2f), Offset(0f, 2.dp.toPx()), this.size, CornerRadius(10.dp.toPx()))
+            }
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg),
         contentAlignment = Alignment.Center,
     ) {
-        MsIcon(icon, null, Modifier.size(NokshiSize.icon), tint)
+        MsIcon(icon, null, Modifier.size(NokshiSize.icon), fg)
     }
 }
 
@@ -264,13 +309,13 @@ private fun RowBody(
         modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
-            .padding(horizontal = 4.dp, vertical = 10.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
             .alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
             IconBadge(icon)
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(12.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium))
@@ -348,13 +393,13 @@ fun <T> SettingsChoice(
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 10.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
             .alpha(if (enabled) 1f else 0.45f),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
                 IconBadge(icon)
-                Spacer(Modifier.width(16.dp))
+                Spacer(Modifier.width(12.dp))
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium))
@@ -364,8 +409,8 @@ fun <T> SettingsChoice(
             }
         }
         Spacer(Modifier.height(10.dp))
-        // Choices line up with the title, past the icon slot (40 dp + 16 dp gap).
-        val indent = if (icon != null) Modifier.padding(start = 56.dp) else Modifier
+        // Choices line up with the title, past the icon tile (40 dp + 12 dp gap).
+        val indent = if (icon != null) Modifier.padding(start = 52.dp) else Modifier
         FlowRow(
             indent,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -386,7 +431,7 @@ fun SettingsRadio(title: String, summary: String? = null, selected: Boolean, ena
             .fillMaxWidth()
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onSelect)
             .heightIn(min = 56.dp)
-            .padding(horizontal = 4.dp, vertical = 6.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
             .alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -413,4 +458,4 @@ fun SettingsNote(text: String, modifier: Modifier = Modifier) =
 val FabClearance = 96.dp
 
 /** Padding for text and controls placed directly inside a [SettingsGroup]. */
-val GroupContentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
+val GroupContentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)

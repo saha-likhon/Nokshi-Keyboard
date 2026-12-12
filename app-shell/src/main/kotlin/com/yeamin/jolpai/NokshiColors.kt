@@ -11,25 +11,26 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Nokshi's own palette, drawn from the cloth itself rather than from a tech palette:
+ * The "keycap" palette. The app is a keyboard, so it looks like one: keys with a firm lip, a
+ * paper ground, one lit key.
  *
- *  - Nil    #1E3557  indigo, the traditional Bengali dye — structure (titles, icons, selected states)
- *  - Khadi  #F2ECDF  undyed handwoven cotton — the ground
- *  - Alta   #C23B22  lac-dye red — the one action thread (the main button on a screen, nothing else)
- *  - Holud  #E3A72F  turmeric — the stitch accent (dashed frames, shortcut tags)
- *  - Pata   #4D7A57  leaf green — "on" / "ok"
- *  - Kajol  #0F1620  lamp-black night — the dark ground
+ *  - Nil    #4B2A6E  jamun plum (kept as "Nil" so call sites stay valid) — structure: titles, icons, selected states
+ *  - Khadi  #FAF7F2  warm paper — the ground
+ *  - Alta   #C2410C  burnt orange — the one action key per screen, nothing else
+ *  - Holud  #E8A317  marigold — shortcut tags and the stitch line
+ *  - Pata   #2F7A4F  leaf — "on" / "ok"
+ *  - Kajol  #14101A  aubergine-black — the dark ground
  *
- * Light is the default ([AppThemeMode.LIGHT]); Dark ("কাজল") is a choice in settings.
- * Everything flat: no gradients, no shadows. Depth comes from tone and dashed "running stitch" lines.
+ * Light is the default; Dark ("কাজল") is a choice in settings. Flat: no gradients, no blur.
+ * Depth is the key lip (see NokshiKey) and tone.
  */
 object NokshiBrand {
-    val Nil = Color(0xFF1E3557)
-    val Khadi = Color(0xFFF2ECDF)
-    val Alta = Color(0xFFC23B22)
-    val Holud = Color(0xFFE3A72F)
-    val Pata = Color(0xFF4D7A57)
-    val Kajol = Color(0xFF0F1620)
+    val Nil = Color(0xFF4B2A6E)
+    val Khadi = Color(0xFFFAF7F2)
+    val Alta = Color(0xFFC2410C)
+    val Holud = Color(0xFFE8A317)
+    val Pata = Color(0xFF2F7A4F)
+    val Kajol = Color(0xFF14101A)
 }
 
 /** Colours Material 3 has no role for: the thread, the stitch, "ok", the hero panel and the dashed line. */
@@ -52,34 +53,34 @@ class NokshiExtras(
 )
 
 private val LightExtras = NokshiExtras(
-    thread = Color(0xFFC23B22),
-    onThread = Color(0xFFFFF8EC),
-    stitch = Color(0xFFE3A72F),
-    stitchSoft = Color(0xFFF3DFA8),
-    onStitchSoft = Color(0xFF1B1F24),
-    ok = Color(0xFF4D7A57),
+    thread = Color(0xFFC2410C),
+    onThread = Color(0xFFFFFFFF),
+    stitch = Color(0xFFE8A317),
+    stitchSoft = Color(0xFFF6D9A8),
+    onStitchSoft = Color(0xFF3A2700),
+    ok = Color(0xFF2F7A4F),
     onOk = Color(0xFFFFFFFF),
-    dash = Color(0xFFCFC5AD),
-    hero = Color(0xFF1E3557),
-    onHero = Color(0xFFF2ECDF),
-    onHeroMuted = Color(0xFFAFC0DC),
-    heroKey = Color(0xFF2D4A78),
+    dash = Color(0xFFE2D9CC),
+    hero = Color(0xFF2A1740),
+    onHero = Color(0xFFF5EEFB),
+    onHeroMuted = Color(0xFFC9B8E0),
+    heroKey = Color(0xFF4B2A6E),
     isDark = false,
 )
 
 private val DarkExtras = NokshiExtras(
-    thread = Color(0xFFF0735C),
-    onThread = Color(0xFF2A0D07),
-    stitch = Color(0xFFF0BC4E),
-    stitchSoft = Color(0xFF4A3A12),
+    thread = Color(0xFFFF8A57),
+    onThread = Color(0xFF2B1000),
+    stitch = Color(0xFFF2B33D),
+    stitchSoft = Color(0xFF4A3512),
     onStitchSoft = Color(0xFFFBE6B0),
-    ok = Color(0xFF7FB28A),
-    onOk = Color(0xFF0F1620),
-    dash = Color(0xFF2A3646),
-    hero = Color(0xFF1E3557),
-    onHero = Color(0xFFF2ECDF),
-    onHeroMuted = Color(0xFFAFC0DC),
-    heroKey = Color(0xFF2D4A78),
+    ok = Color(0xFF7FD0A0),
+    onOk = Color(0xFF14101A),
+    dash = Color(0xFF2D2538),
+    hero = Color(0xFF241438),
+    onHero = Color(0xFFF5EEFB),
+    onHeroMuted = Color(0xFFC9B8E0),
+    heroKey = Color(0xFF4B2A6E),
     isDark = true,
 )
 
@@ -90,16 +91,16 @@ val MaterialTheme.nokshi: NokshiExtras
     @Composable @ReadOnlyComposable get() = LocalNokshi.current
 
 private val NokshiDark = darkColorScheme(
-    primary = Color(0xFFA9BDE0),
-    onPrimary = Color(0xFF0F1B30),
-    primaryContainer = Color(0xFF26406B),
-    onPrimaryContainer = Color(0xFFDCE3EF),
-    inversePrimary = Color(0xFF1E3557),
+    primary = Color(0xFFD2BDF0),
+    onPrimary = Color(0xFF2A1240),
+    primaryContainer = Color(0xFF33254A),
+    onPrimaryContainer = Color(0xFFEADFF5),
+    inversePrimary = Color(0xFF4B2A6E),
 
-    secondary = Color(0xFFB4BDCB),
-    onSecondary = Color(0xFF1C2430),
-    secondaryContainer = Color(0xFF232F40),
-    onSecondaryContainer = Color(0xFFD5DCE8),
+    secondary = Color(0xFFC4BBD0),
+    onSecondary = Color(0xFF251C30),
+    secondaryContainer = Color(0xFF2B2237),
+    onSecondaryContainer = Color(0xFFE3DCEC),
 
     tertiary = Color(0xFFF0BC4E),
     onTertiary = Color(0xFF3A2700),
@@ -111,44 +112,44 @@ private val NokshiDark = darkColorScheme(
     errorContainer = Color(0xFF93000A),
     onErrorContainer = Color(0xFFFFDAD6),
 
-    background = Color(0xFF0F1620),
-    onBackground = Color(0xFFEDE6D6),
-    surface = Color(0xFF0F1620),
-    onSurface = Color(0xFFEDE6D6),
-    surfaceVariant = Color(0xFF232F40),
-    onSurfaceVariant = Color(0xFFA9B4C4),
-    surfaceTint = Color(0xFFA9BDE0),
-    inverseSurface = Color(0xFFEDE6D6),
-    inverseOnSurface = Color(0xFF17212E),
+    background = Color(0xFF14101A),
+    onBackground = Color(0xFFF2ECF7),
+    surface = Color(0xFF14101A),
+    onSurface = Color(0xFFF2ECF7),
+    surfaceVariant = Color(0xFF2B2237),
+    onSurfaceVariant = Color(0xFFA89FB4),
+    surfaceTint = Color(0xFFD2BDF0),
+    inverseSurface = Color(0xFFF2ECF7),
+    inverseOnSurface = Color(0xFF1E1827),
 
-    surfaceDim = Color(0xFF0F1620),
-    surfaceBright = Color(0xFF2A3646),
-    surfaceContainerLowest = Color(0xFF0B111A),
-    surfaceContainerLow = Color(0xFF131C28),
-    surfaceContainer = Color(0xFF17212E),
-    surfaceContainerHigh = Color(0xFF1F2B3A),
-    surfaceContainerHighest = Color(0xFF28364A),
+    surfaceDim = Color(0xFF14101A),
+    surfaceBright = Color(0xFF2D2538),
+    surfaceContainerLowest = Color(0xFF0F0C14),
+    surfaceContainerLow = Color(0xFF191421),
+    surfaceContainer = Color(0xFF1E1827),
+    surfaceContainerHigh = Color(0xFF261E31),
+    surfaceContainerHighest = Color(0xFF30273D),
 
-    outline = Color(0xFF6F7C90),
-    outlineVariant = Color(0xFF2A3646),
+    outline = Color(0xFF7D748A),
+    outlineVariant = Color(0xFF2D2538),
     scrim = Color(0xFF000000),
 )
 
 private val NokshiLight = lightColorScheme(
-    primary = Color(0xFF1E3557),
-    onPrimary = Color(0xFFF2ECDF),
-    primaryContainer = Color(0xFFDCE3EF),
-    onPrimaryContainer = Color(0xFF12223B),
-    inversePrimary = Color(0xFFA9BDE0),
+    primary = Color(0xFF4B2A6E),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFEADFF5),
+    onPrimaryContainer = Color(0xFF2A1240),
+    inversePrimary = Color(0xFFD2BDF0),
 
-    secondary = Color(0xFF4B5B73),
+    secondary = Color(0xFF665A78),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE6DECB),
-    onSecondaryContainer = Color(0xFF1E3557),
+    secondaryContainer = Color(0xFFEDE5D8),
+    onSecondaryContainer = Color(0xFF4B2A6E),
 
     tertiary = Color(0xFF8A5F00),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFF6E3B0),
+    tertiaryContainer = Color(0xFFF6D9A8),
     onTertiaryContainer = Color(0xFF3A2700),
 
     error = Color(0xFFB3261E),
@@ -156,26 +157,26 @@ private val NokshiLight = lightColorScheme(
     errorContainer = Color(0xFFF9DEDC),
     onErrorContainer = Color(0xFF410E0B),
 
-    background = Color(0xFFF2ECDF),
-    onBackground = Color(0xFF1B1F24),
-    surface = Color(0xFFF2ECDF),
-    onSurface = Color(0xFF1B1F24),
-    surfaceVariant = Color(0xFFE6DECB),
-    onSurfaceVariant = Color(0xFF5B5A52),
-    surfaceTint = Color(0xFF1E3557),
-    inverseSurface = Color(0xFF1E3557),
-    inverseOnSurface = Color(0xFFF2ECDF),
+    background = Color(0xFFFAF7F2),
+    onBackground = Color(0xFF1D1722),
+    surface = Color(0xFFFAF7F2),
+    onSurface = Color(0xFF1D1722),
+    surfaceVariant = Color(0xFFEFE8DC),
+    onSurfaceVariant = Color(0xFF6B6275),
+    surfaceTint = Color(0xFF4B2A6E),
+    inverseSurface = Color(0xFF2A1740),
+    inverseOnSurface = Color(0xFFF5EEFB),
 
-    surfaceDim = Color(0xFFE6DECB),
-    surfaceBright = Color(0xFFFBF8F1),
+    surfaceDim = Color(0xFFEFE8DC),
+    surfaceBright = Color(0xFFFFFFFF),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF7F2E6),
-    surfaceContainer = Color(0xFFFBF8F1),
-    surfaceContainerHigh = Color(0xFFEFE8D8),
-    surfaceContainerHighest = Color(0xFFE6DECB),
+    surfaceContainerLow = Color(0xFFF5F0E7),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF1EBE0),
+    surfaceContainerHighest = Color(0xFFEAE2D5),
 
-    outline = Color(0xFF7C7766),
-    outlineVariant = Color(0xFFD6CDB8),
+    outline = Color(0xFF857B90),
+    outlineVariant = Color(0xFFE2D9CC),
     scrim = Color(0xFF000000),
 )
 

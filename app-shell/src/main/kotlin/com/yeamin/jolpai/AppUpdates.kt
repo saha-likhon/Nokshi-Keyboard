@@ -40,6 +40,24 @@ object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            "2.1.0", null,
+            listOf(
+                "নতুন কাগজ-ধাঁচের অ্যাপ ডিজাইন: উষ্ণ কাগজের পটভূমি, কালির লেখা, কীক্যাপ-স্টাইল বোতাম, আর ভেক্সন এখন স্পিচ বাবলে পথ দেখায় — হোম, সেটিংস, টিউটোরিয়ালসহ সব স্ক্রিনে, লাইট ও ডার্ক দুটোতেই",
+                "New paper-style app design: warm paper surfaces, ink text, keycap-style buttons, and VEXON guiding you in speech bubbles — across Home, Settings, Tutorial and more, in light and dark",
+                "ইমোজি প্যানেল পুরোনো Android-এও ঠিকমতো দেখা যাবে: ফাঁকা বা কালো গ্রিডের বদলে ফোনের নিজের ইমোজি ফন্টে সব ইমোজি দেখাবে",
+                "Emoji panel fixed on older Android too: every emoji now shows with your phone's own emoji font instead of a blank or black grid",
+                "শীত এসেছে: ৪টি শীতের থিম (শীতের সকাল, কুয়াশা, শীতের রাত, পিঠা-পুলি), ইমোজি প্যানেলে নিজস্ব শীতের স্টিকার ট্যাব, কিবোর্ডে তুষারপাতের অপশন (থিম পেজে, ডিফল্টে বন্ধ), শীতের শুভেচ্ছার স্নিপেট প্যাক, আর ভেক্সনের মাফলার-টুপি",
+                "Winter is here: 4 winter themes (winter morning, fog, winter night, pitha-puli), an own winter sticker tab in the emoji panel, optional snowfall over the keys (Themes page, off by default), a winter greetings snippet pack, and VEXON in a muffler and cap",
+            ),
+        ),
+        ChangelogRelease(
+            "2.0.1", "12 Dec 2026",
+            listOf(
+                "ইমোজি প্যানেল ঠিক করা হয়েছে পুরোনো Android-এর জন্য: Android 12 বা তার নিচের ফোনে ইমোজির গ্রিড ফাঁকা/কালো দেখাতো, এখন ফোনের নিজের ইমোজি ফন্টে সব ইমোজি দেখা যাবে",
+                "Emoji panel fixed on older Android: on Android 12 and below the emoji grid showed blank/black; it now uses your phone's own emoji font so every emoji shows",
+            ),
+        ),
+        ChangelogRelease(
             "2.0.0", "12 Dec 2026",
             listOf(
                 "সম্পূর্ণ নতুন অ্যাপ ডিজাইন: নীল-খাদি-আলতা রঙ, নতুন ফন্ট (Anek Bangla + Tiro Bangla), হোম, থিম, স্নিপেট, সেটিংস — সব স্ক্রিন নতুন করে সাজানো, লাইট ও ডার্ক দুটোতেই",

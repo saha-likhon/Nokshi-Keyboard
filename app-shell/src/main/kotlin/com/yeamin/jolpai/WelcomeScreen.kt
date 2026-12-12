@@ -276,6 +276,7 @@ private fun ColumnScope.HelloPage() {
             "আমি ভেক্সন! চলো, কিবোর্ডটা সেট করে নিই।",
         ),
         onHero = true,
+        winter = true,
     )
     Spacer(Modifier.height(8.dp))
     Promise(UiR.drawable.ms_lock, tr("What you type stays on your phone", "আপনার লেখা আপনার ফোনেই থাকে"))
@@ -288,14 +289,10 @@ private fun ColumnScope.HelloPage() {
  * when [onHero], on the indigo page). Used on the welcome page, the tutorial and Home's tip of the day.
  */
 @Composable
-internal fun VexonGuide(text: String, modifier: Modifier = Modifier, onHero: Boolean = false) {
+internal fun VexonGuide(text: String, modifier: Modifier = Modifier, onHero: Boolean = false, winter: Boolean = false) {
     val n = MaterialTheme.nokshi
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Image(
-            painterResource(R.drawable.vexon_ghost),
-            contentDescription = tr("VEXON, your guide", "ভেক্সন, আপনার গাইড"),
-            modifier = Modifier.size(72.dp),
-        )
+        KgVexon(size = 64.dp, winter = winter)
         Spacer(Modifier.width(12.dp))
         Surface(
             shape = RoundedCornerShape(topStart = 6.dp, topEnd = 20.dp, bottomEnd = 20.dp, bottomStart = 20.dp),

@@ -297,7 +297,7 @@ private fun RowScope.MiniKey(label: String, color: Color, radius: androidx.compo
             Text(
                 label,
                 style = MaterialTheme.typography.labelMedium,
-                color = if (color.luminance() > 0.5f) Color(0xFF1B1F24) else Color(0xFFF2F2F2),
+                color = if (color.luminance() > 0.5f) Color(0xFF1D1722) else Color(0xFFF2F2F2),
             )
         }
     }
