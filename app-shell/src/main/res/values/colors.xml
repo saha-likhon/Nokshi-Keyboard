@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#1E3557</color>
+    <color name="ic_launcher_background">#4B2A6E</color>
     <!-- Settings app: deep-green background and green accent (match NokshiColors.kt). -->
     <color name="nokshi_background">#0D1A13</color>
     <color name="nokshi_green">#57B98A</color>
