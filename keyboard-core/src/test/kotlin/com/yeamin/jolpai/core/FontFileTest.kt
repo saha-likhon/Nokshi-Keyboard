@@ -174,6 +174,8 @@ class FontFileTest {
         KeyFont.ALKATRA to "alkatra.ttf",
         KeyFont.TIRO_BANGLA_ITALIC to "tiro_bangla_italic.ttf",
         KeyFont.BALOO_DA_HEAVY to "baloo_da_2.ttf",
+        KeyFont.ANEK_BANGLA to "anek_bangla.ttf",
+        KeyFont.NOTO_SANS_BENGALI to "noto_sans_bengali.ttf",
         KeyFont.POPPINS to "poppins_regular.ttf",
         KeyFont.QUICKSAND to "quicksand.ttf",
         KeyFont.SPACE_MONO to "space_mono_regular.ttf",
