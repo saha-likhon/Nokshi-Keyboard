@@ -1,17 +1,17 @@
 package com.yeamin.jolpai
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +46,15 @@ fun AllSettingsScreen(
             onDismiss = { showMode = false },
         )
     }
-    SettingsScaffold(tr("Settings", "সেটিংস"), onBack = null) {
+    SettingsScaffold(
+        title = tr("Settings", "সেটিংস"),
+        onBack = null,
+        actions = {
+            IconButton(onClick = { onOpen(Destination.SEARCH) }) {
+                MsIcon(UiR.drawable.ms_search, tr("Search settings", "সেটিংস খুঁজুন"), tint = MaterialTheme.colorScheme.primary)
+            }
+        },
+    ) {
         SettingsGroup(tr("Keyboard", "কিবোর্ড")) {
             SettingsItem(
                 tr("Language & layout", "ভাষা ও লেআউট"),
@@ -192,20 +200,24 @@ private fun AppThemeModeDialog(
     onPick: (AppThemeMode) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val cs = MaterialTheme.colorScheme
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(tr("App mode", "অ্যাপের মোড")) },
+        containerColor = cs.surfaceContainerHigh,
+        shape = MaterialTheme.shapes.extraLarge,
+        title = { Text(tr("App mode", "অ্যাপের মোড"), style = MaterialTheme.typography.titleLarge, color = cs.primary) },
         text = {
             Column(Modifier.selectableGroup()) {
                 AppThemeMode.entries.forEach { mode ->
                     Row(
                         Modifier
                             .fillMaxWidth()
+                            .heightIn(min = NokshiSize.touch)
                             .selectable(selected = mode == current, role = Role.RadioButton) { onPick(mode) }
-                            .padding(vertical = 10.dp),
+                            .padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        RadioButton(selected = mode == current, onClick = { onPick(mode) })
+                        RadioButton(selected = mode == current, onClick = null)
                         Text(
                             when (mode) {
                                 AppThemeMode.LIGHT -> tr("Light", "হালকা")
@@ -213,14 +225,12 @@ private fun AppThemeModeDialog(
                                 AppThemeMode.SYSTEM -> tr("Same as the phone", "ফোনের মতো")
                             },
                             style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.padding(start = 12.dp),
+                            modifier = Modifier.padding(start = 16.dp),
                         )
                     }
                 }
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(tr("Close", "বন্ধ করুন")) }
-        },
+        confirmButton = { QuietButton(tr("Close", "বন্ধ করুন"), onDismiss) },
     )
 }

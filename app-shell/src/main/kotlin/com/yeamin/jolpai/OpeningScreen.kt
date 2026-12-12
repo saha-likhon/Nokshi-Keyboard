@@ -8,35 +8,30 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.yeamin.jolpai.ui.R as UiR
 import com.likhon.nokshikeyboard.R
 import kotlinx.coroutines.delay
 
@@ -46,19 +41,14 @@ internal const val OPENING_TAGLINE = "লিখুন নিজের মতো,
 /** How long the opening stays up on its own before it gets out of the way. */
 private const val INTRO_AUTO_MS = 1800L
 
-/** Hind Siliguri, the keyboard's own font, for the opening. */
-private val HindSiliguri = FontFamily(
-    Font(UiR.font.hind_siliguri_regular, FontWeight.Normal),
-    Font(UiR.font.hind_siliguri_medium, FontWeight.Medium),
-)
-
 /**
- * The opening interface (v1.0.4): the face of the app when it is opened — VEXON the ghost
- * guide, the name, and the tagline on deep green. It is only an overlay in MainActivity,
- * never in the keyboard service, so it shows on opening the app itself and never on a
- * keyboard popup. Quick and skippable by design: it leaves on its own after [INTRO_AUTO_MS],
- * a tap anywhere leaves at once, and Back leaves too — the welcome/home underneath is
- * already composed, so nothing ever blocks the user from the keyboard or settings.
+ * The opening interface (v1.0.4), redesigned: the whole screen is Nil indigo (the same in Light and
+ * কাজল), VEXON large in the middle, the name in Tiro Bangla, a turmeric running stitch, the tagline,
+ * and one red "শুরু করুন". Red on indigo is low-contrast, so the button gets a thin khadi edge.
+ *
+ * Behaviour is unchanged: it is only an overlay in MainActivity (never in the keyboard service),
+ * leaves on its own after [INTRO_AUTO_MS], a tap anywhere leaves at once, Back leaves too — the
+ * welcome/home underneath is already composed, so nothing ever blocks the user.
  */
 @Composable
 fun IntroOverlay(visible: Boolean, onDismiss: () -> Unit) {
@@ -73,11 +63,14 @@ fun IntroOverlay(visible: Boolean, onDismiss: () -> Unit) {
             delay(INTRO_AUTO_MS)
             onDismiss()
         }
+        val n = MaterialTheme.nokshi
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Color(0xFF174B36))
-                .clickable { onDismiss() },
+                .background(n.hero)
+                // The whole screen is the tap target, with no ripple over the art.
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onDismiss() }
+                .systemBarsPadding(),
             contentAlignment = Alignment.Center,
         ) {
             Column(
@@ -87,61 +80,42 @@ fun IntroOverlay(visible: Boolean, onDismiss: () -> Unit) {
                     .padding(horizontal = 32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // VEXON, the ghost guide.
+                // VEXON, the ghost guide — large.
                 Image(
                     painterResource(R.drawable.vexon_ghost),
                     contentDescription = null,
-                    modifier = Modifier.size(120.dp),
+                    modifier = Modifier.size(168.dp),
                 )
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "নকশী কিবোর্ড",
-                    fontFamily = HindSiliguri,
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 34.sp,
-                    color = Color(0xFFF4E8D0),
+                    tr("Nokshi Keyboard", "নকশী কিবোর্ড"),
+                    style = MaterialTheme.typography.displayLarge,
+                    color = n.onHero,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(12.dp))
-                // A kantha-stitch divider: short red dashes, as on the welcome page.
-                Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
-                    repeat(12) {
-                        Box(
-                            Modifier
-                                .size(width = 14.dp, height = 3.dp)
-                                .clip(RoundedCornerShape(50))
-                                .background(Color(0xFFA83232)),
-                        )
-                    }
-                }
+                // The running stitch, in turmeric.
+                StitchDivider(Modifier.width(160.dp), color = n.stitch)
                 Spacer(Modifier.height(16.dp))
                 Text(
                     OPENING_TAGLINE,
-                    fontFamily = HindSiliguri,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 22.sp,
-                    color = Color(0xFFF4E8D0),
+                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 32.sp),
+                    color = n.onHero,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(32.dp))
-                Button(
+                Spacer(Modifier.height(40.dp))
+                PrimaryActionButton(
+                    text = tr("Get started", "শুরু করুন"),
                     onClick = onDismiss,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFA83232),
-                        contentColor = Color(0xFFF4E8D0),
-                    ),
-                    modifier = Modifier.fillMaxWidth().height(56.dp),
-                ) {
-                    Text("শুরু করুন", fontFamily = HindSiliguri, fontWeight = FontWeight.Medium, fontSize = 18.sp)
-                }
+                    edge = n.onHero.copy(alpha = 0.55f),
+                )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "ট্যাপ করলেই এগিয়ে যাবেন",
-                    fontFamily = HindSiliguri,
-                    fontSize = 13.sp,
-                    color = Color(0xFFF4E8D0).copy(alpha = 0.7f),
+                    tr("Tap anywhere to continue", "ট্যাপ করলেই এগিয়ে যাবেন"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = n.onHeroMuted,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )

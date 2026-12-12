@@ -17,6 +17,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,7 +41,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -60,6 +61,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -80,12 +82,12 @@ private enum class WelcomeStep { HELLO, PREVIOUS, STYLE, BANGLA, COMFORT, TURN_O
 
 /**
  * First-run welcome: a few friendly questions (which keyboard you used before, Classic or
- * Modern style, how you type Bangla, a few comfort choices), then turning Jolpai on and a
+ * Modern style, how you type Bangla, a few comfort choices), then turning Nokshi on and a
  * first try with tips.
  *
  * Someone coming from Ridmik who only taps Next gets the Classic style, which behaves like
  * Ridmik: English ⇄ one Bangla layout, no autocorrect, a short toolbar, emoji in place of the
- * keys. Modern is Jolpai as its defaults set it up. Every line follows the app's language; the
+ * keys. Modern is Nokshi as its defaults set it up. Every line follows the app's language; the
  * first page has the English | বাংলা switch, so someone who reads Bangla can pick it before anything else.
  */
 @Composable
@@ -116,12 +118,13 @@ fun WelcomeFlow(
     BackHandler { if (stepIndex > 0) goTo(stepIndex - 1) else onFinish() }
 
     // A Surface, not a background: it also sets the text colour (light on the dark page).
-    // The HELLO page is deep green with cream text — the premium first impression — and the
+    // The HELLO page is Nil indigo with khadi text — the first impression, same as the opening — and the
     // rest of the flow stays on the normal surface.
     val hello = step == WelcomeStep.HELLO
+    val n = MaterialTheme.nokshi
     Surface(
-        color = if (hello) Color(0xFF174B36) else MaterialTheme.colorScheme.surface,
-        contentColor = if (hello) Color(0xFFF4E8D0) else MaterialTheme.colorScheme.onSurface,
+        color = if (hello) n.hero else MaterialTheme.colorScheme.surface,
+        contentColor = if (hello) n.onHero else MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.fillMaxSize(),
     ) {
     Column(
@@ -130,15 +133,30 @@ fun WelcomeFlow(
             .systemBarsPadding()
             .imePadding(),
     ) {
-        // Progress and Skip. Skip keeps Jolpai's defaults; everything stays changeable in settings.
+        // Progress and Skip. Skip keeps Nokshi's defaults; everything stays changeable in settings.
         Row(
             Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (step != WelcomeStep.HELLO) ProgressDots(stepIndex - 1, WelcomeStep.entries.size - 1)
-            Spacer(Modifier.weight(1f))
+            if (step != WelcomeStep.HELLO) {
+                val total = WelcomeStep.entries.size - 1
+                ProgressThread(stepIndex - 1, total, Modifier.weight(1f))
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    tr("Step $stepIndex/$total", "ধাপ ${num(stepIndex)}/${num(total)}"),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
             if (step != WelcomeStep.TRY) {
-                TextButton(onClick = onFinish) { Text(tr("Skip", "বাদ দিন")) }
+                TextButton(
+                    onClick = onFinish,
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = if (hello) n.onHero else MaterialTheme.colorScheme.primary,
+                    ),
+                ) { Text(tr("Skip", "বাদ দিন")) }
             }
         }
 
@@ -165,7 +183,7 @@ fun WelcomeFlow(
             Column(
                 Modifier
                     .fillMaxSize()
-                    .background(if (s == WelcomeStep.HELLO) Color(0xFF174B36) else MaterialTheme.colorScheme.surface)
+                    .background(if (s == WelcomeStep.HELLO) n.hero else MaterialTheme.colorScheme.surface)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -189,21 +207,17 @@ fun WelcomeFlow(
         // The main button, always in the same place under the thumb.
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp)) {
             val ready = setup.enabled && setup.selected
-            Button(
+            PrimaryActionButton(
+                text = when (step) {
+                    WelcomeStep.HELLO -> tr("Start", "শুরু করি")
+                    WelcomeStep.TURN_ON -> if (ready) tr("Next", "পরের ধাপ") else tr("I'll do this later", "পরে করব")
+                    WelcomeStep.TRY -> tr("Done", "হয়ে গেছে")
+                    else -> tr("Next", "পরের ধাপ")
+                },
                 onClick = next,
                 enabled = step != WelcomeStep.PREVIOUS || previous != null,
-                modifier = Modifier.fillMaxWidth().height(56.dp),
-            ) {
-                Text(
-                    when (step) {
-                        WelcomeStep.HELLO -> tr("Start", "শুরু করি")
-                        WelcomeStep.TURN_ON -> if (ready) tr("Next", "পরের ধাপ") else tr("I'll do this later", "পরে করব")
-                        WelcomeStep.TRY -> tr("Done", "হয়ে গেছে")
-                        else -> tr("Next", "পরের ধাপ")
-                    },
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            }
+                edge = if (hello) n.onHero.copy(alpha = 0.55f) else null,
+            )
         }
     }
     }
@@ -213,12 +227,18 @@ fun WelcomeFlow(
 
 @Composable
 private fun ColumnScope.HelloPage() {
+    val n = MaterialTheme.nokshi
     // The app's language comes first, so a Bangla reader can switch before reading anything else.
     LanguageSwitch(Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp))
     Spacer(Modifier.height(4.dp))
-    // The app icon: the Needle Cursor mark on its deep-green tile, as on the About page.
+    // The app icon: the needle-and-thread keycap on a deepened indigo tile with a turmeric edge.
     Box(
-        Modifier.size(112.dp).clip(RoundedCornerShape(32.dp)).background(Color(0xFF0B2E21)).align(Alignment.CenterHorizontally),
+        Modifier
+            .size(112.dp)
+            .clip(RoundedCornerShape(32.dp))
+            .background(lerp(n.hero, Color.Black, 0.3f))
+            .border(2.dp, n.stitch, RoundedCornerShape(32.dp))
+            .align(Alignment.CenterHorizontally),
         contentAlignment = Alignment.Center,
     ) {
         Image(
@@ -230,9 +250,8 @@ private fun ColumnScope.HelloPage() {
     Spacer(Modifier.height(4.dp))
     Text(
         tr("Nokshi Keyboard", "নকশী কিবোর্ড"),
-        style = MaterialTheme.typography.headlineLarge,
-        fontWeight = FontWeight.Bold,
-        color = Color(0xFFF4E8D0),
+        style = MaterialTheme.typography.displayMedium,
+        color = n.onHero,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -241,23 +260,14 @@ private fun ColumnScope.HelloPage() {
             "Our own keyboard — Bangla, simple, beautiful",
             "আমাদের নিজের কিবোর্ড — বাংলা, সহজ, সুন্দর",
         ),
-        style = MaterialTheme.typography.titleMedium,
-        color = Color(0xFFF4E8D0).copy(alpha = 0.85f),
+        style = MaterialTheme.typography.bodyLarge,
+        color = n.onHeroMuted,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
     Spacer(Modifier.height(4.dp))
-    // A kantha-stitch divider: short red dashes.
-    Row(Modifier.align(Alignment.CenterHorizontally), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        repeat(12) {
-            Box(
-                Modifier
-                    .size(width = 14.dp, height = 3.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(Color(0xFFA83232)),
-            )
-        }
-    }
+    // The turmeric running stitch.
+    StitchDivider(Modifier.width(120.dp).align(Alignment.CenterHorizontally), color = n.stitch)
     Spacer(Modifier.height(4.dp))
     // VEXON, the ghost guide, introduces himself and walks the user through the setup.
     VexonGuide(
@@ -265,6 +275,7 @@ private fun ColumnScope.HelloPage() {
             "Hi, I'm VEXON! Let's set the keyboard up together.",
             "আমি ভেক্সন! চলো, কিবোর্ডটা সেট করে নিই।",
         ),
+        onHero = true,
     )
     Spacer(Modifier.height(8.dp))
     Promise(UiR.drawable.ms_lock, tr("What you type stays on your phone", "আপনার লেখা আপনার ফোনেই থাকে"))
@@ -273,22 +284,23 @@ private fun ColumnScope.HelloPage() {
 }
 
 /**
- * VEXON, the white ghost guide: his picture next to a warm-cream speech bubble. Used on the
- * welcome page and in the tutorial, where he explains each step in plain Bangla or English.
+ * VEXON, the white ghost guide: his picture next to a turmeric-tint speech bubble (a khadi bubble
+ * when [onHero], on the indigo page). Used on the welcome page, the tutorial and Home's tip of the day.
  */
 @Composable
-internal fun VexonGuide(text: String, modifier: Modifier = Modifier) {
+internal fun VexonGuide(text: String, modifier: Modifier = Modifier, onHero: Boolean = false) {
+    val n = MaterialTheme.nokshi
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Image(
             painterResource(R.drawable.vexon_ghost),
             contentDescription = tr("VEXON, your guide", "ভেক্সন, আপনার গাইড"),
-            modifier = Modifier.size(96.dp),
+            modifier = Modifier.size(72.dp),
         )
         Spacer(Modifier.width(12.dp))
         Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = Color(0xFFF4E8D0),
-            contentColor = Color(0xFF12261C),
+            shape = RoundedCornerShape(topStart = 6.dp, topEnd = 20.dp, bottomEnd = 20.dp, bottomStart = 20.dp),
+            color = if (onHero) n.onHero else n.stitchSoft,
+            contentColor = if (onHero) NokshiBrand.Kajol else n.onStitchSoft,
             modifier = Modifier.weight(1f),
         ) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -296,7 +308,7 @@ internal fun VexonGuide(text: String, modifier: Modifier = Modifier) {
                     "VEXON",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFFA83232),
+                    color = if (onHero) NokshiBrand.Nil else MaterialTheme.colorScheme.primary,
                 )
                 Text(text, style = MaterialTheme.typography.bodyLarge)
             }
@@ -415,23 +427,23 @@ private fun TurnOnPage(setup: SetupStatus, onOpenKeyboardSettings: () -> Unit, o
             tr("Android asks for this once, for every keyboard.", "যেকোনো কীবোর্ডের জন্য Android এটা একবারই চায়।")
         },
     )
-    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            SetupStep(
-                1, tr("Turn on Nokshi Keyboard", "নকশী কিবোর্ড চালু করুন"),
-                tr(
-                    "Switch on “${DevTools.keyboardName}” in the list. Android warns that keyboards can see what you type; Nokshi keeps it all on your phone and sends nothing.",
-                    "তালিকায় “${DevTools.keyboardName}” চালু করুন। Android সতর্ক করবে যে কীবোর্ড আপনার লেখা দেখতে পায়; নকশী কিবোর্ড সব আপনার ফোনেই রাখে, কোথাও কিছু পাঠায় না।",
-                ),
-                setup.enabled, tr("Open keyboard list", "কীবোর্ডের তালিকা খুলুন"), onOpenKeyboardSettings, enabled = true,
-            )
-            SetupStep(
-                2, tr("Choose Nokshi", "নকশী কিবোর্ড বেছে নিন"),
-                tr("Pick “${DevTools.keyboardName}” in the keyboard chooser.", "কীবোর্ড বাছাইয়ের তালিকায় “${DevTools.keyboardName}” বেছে নিন।"),
-                setup.selected, tr("Choose keyboard", "কীবোর্ড বেছে নিন"), onPickKeyboard, enabled = setup.enabled,
-                help = tr("List empty? Set it in keyboard settings", "তালিকা খালি? কীবোর্ড সেটিংসে ঠিক করুন") to onOpenKeyboardSettings,
-            )
-        }
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        SetupStep(
+            1, tr("Turn on Nokshi Keyboard", "নকশী কিবোর্ড চালু করুন"),
+            tr(
+                "Switch on “${DevTools.keyboardName}” in the list. Android warns that keyboards can see what you type; Nokshi keeps it all on your phone and sends nothing.",
+                "তালিকায় “${DevTools.keyboardName}” চালু করুন। Android সতর্ক করবে যে কীবোর্ড আপনার লেখা দেখতে পায়; নকশী কিবোর্ড সব আপনার ফোনেই রাখে, কোথাও কিছু পাঠায় না।",
+            ),
+            setup.enabled, tr("Open keyboard list", "কীবোর্ডের তালিকা খুলুন"), onOpenKeyboardSettings, enabled = true,
+            current = !setup.enabled, primary = false,
+        )
+        SetupStep(
+            2, tr("Choose Nokshi", "নকশী কিবোর্ড বেছে নিন"),
+            tr("Pick “${DevTools.keyboardName}” in the keyboard chooser.", "কীবোর্ড বাছাইয়ের তালিকায় “${DevTools.keyboardName}” বেছে নিন।"),
+            setup.selected, tr("Choose keyboard", "কীবোর্ড বেছে নিন"), onPickKeyboard, enabled = setup.enabled,
+            help = tr("List empty? Set it in keyboard settings", "তালিকা খালি? কীবোর্ড সেটিংসে ঠিক করুন") to onOpenKeyboardSettings,
+            current = setup.enabled && !setup.selected, last = true, primary = false,
+        )
     }
     SettingsNote(
         tr(
@@ -504,30 +516,33 @@ private fun TryPage(choices: WelcomeChoices, previous: PreviousKeyboard?) {
 
 // ---------------------------------------------------------------------------------- parts
 
-/** A page heading with a short line under it. */
+/** A page heading (Tiro Bangla, display size) with a short line under it. */
 @Composable
 private fun Heading(title: String, body: String) {
     Spacer(Modifier.height(8.dp))
-    Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+    Text(title, style = MaterialTheme.typography.displaySmall)
     Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Spacer(Modifier.height(4.dp))
 }
 
+/** One promise on the indigo opening page: a turmeric line icon and a khadi line of text. */
 @Composable
 private fun Promise(@DrawableRes icon: Int, text: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        IconBadge(icon, container = MaterialTheme.colorScheme.primaryContainer, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+    val n = MaterialTheme.nokshi
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp)) {
+        MsIcon(icon, null, Modifier.size(NokshiSize.icon), n.stitch)
         Spacer(Modifier.width(16.dp))
-        Text(text, style = MaterialTheme.typography.titleMedium)
+        Text(text, style = MaterialTheme.typography.bodyLarge, color = n.onHero)
     }
 }
 
+/** A tip: an indigo line icon and a plain sentence. */
 @Composable
 private fun Tip(@DrawableRes icon: Int, text: String) {
     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        IconBadge(icon, container = MaterialTheme.colorScheme.tertiaryContainer, tint = MaterialTheme.colorScheme.onTertiaryContainer, size = 36)
-        Spacer(Modifier.width(14.dp))
-        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+        MsIcon(icon, null, Modifier.size(NokshiSize.icon), MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(16.dp))
+        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
     }
 }
 
@@ -555,12 +570,12 @@ private fun Check(title: String, summary: String, checked: Boolean, onClick: () 
 private fun ChoiceCard(selected: Boolean, interaction: Modifier, content: @Composable RowScope.() -> Unit) {
     val border by animateDpAsState(if (selected) 2.dp else 1.dp, label = "border")
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(16.dp),
         color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
         // Set explicitly: a colour outside the scheme would otherwise get black text.
         contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(border, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).then(interaction),
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).then(interaction),
     ) {
         Row(Modifier.heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             content()
@@ -606,17 +621,27 @@ private fun StyleCard(style: KeyboardStyle, selected: Boolean, summary: String, 
     }
 }
 
-/** Where you are in the questions: the current dot is a longer pill. */
+/**
+ * Where you are in the questions: one stitch per page. Done stitches are indigo, the page you are on
+ * is turmeric, the rest are the faint thread colour.
+ */
 @Composable
-private fun ProgressDots(current: Int, count: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun ProgressThread(current: Int, count: Int, modifier: Modifier = Modifier) {
+    val n = MaterialTheme.nokshi
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
         repeat(count) { i ->
-            val width by animateDpAsState(if (i == current) 22.dp else 8.dp, label = "dot")
             Box(
                 Modifier
-                    .size(width = width, height = 8.dp)
+                    .weight(1f)
+                    .height(5.dp)
                     .clip(CircleShape)
-                    .background(if (i <= current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+                    .background(
+                        when {
+                            i < current -> MaterialTheme.colorScheme.primary
+                            i == current -> n.stitch
+                            else -> n.dash
+                        },
+                    ),
             )
         }
     }

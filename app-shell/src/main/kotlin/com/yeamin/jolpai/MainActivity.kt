@@ -32,7 +32,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.background
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
@@ -51,7 +50,6 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yeamin.jolpai.core.settings.AppThemeMode
@@ -60,29 +58,10 @@ import com.yeamin.jolpai.core.theme.ThemeRepository
 import com.yeamin.jolpai.theme.KeyboardTheme
 import com.yeamin.jolpai.theme.BuiltInThemes
 import androidx.compose.runtime.remember
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import com.yeamin.jolpai.ui.R as UiR
-import androidx.compose.ui.Alignment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -101,7 +80,6 @@ class MainActivity : ComponentActivity() {
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
-    @OptIn(ExperimentalLayoutApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         // The settings app is Light by default (Dark is a choice in settings), so the system
         // bars pick light icons in dark mode and dark icons in light mode.
@@ -227,6 +205,7 @@ class MainActivity : ComponentActivity() {
                 // until the flag has loaded (the launch screen is still up then).
                 AnimatedContent(
                     targetState = showWelcome,
+                    modifier = Modifier.background(MaterialTheme.colorScheme.background),
                     transitionSpec = { fadeIn(tween(360)) togetherWith fadeOut(tween(240)) },
                     label = "welcome",
                 ) { welcome ->
@@ -243,18 +222,15 @@ class MainActivity : ComponentActivity() {
                     )
                 } else if (welcome == false) {
 
-                // The floating keyboard button and its "try the keyboard" panel sit over every page.
+                // The "try the keyboard" panel: opened by Home's one red button (no floating button
+                // covers the pages any more).
                 var trying by rememberSaveable { mutableStateOf(false) }
-                // Outer Box over a Column: the pages fill the space above the bottom nav, and
-                // the button floats over the pages (it needs a BoxScope — AnimatedVisibility
-                // resolves to the ColumnScope extension inside a Column and won't compile there).
-                Box(Modifier.fillMaxSize()) {
                 Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f)) {
                 AnimatedContent(
                     targetState = screen,
-                    // Black behind the pages: a page that fades while covered reads as dimmed.
-                    modifier = Modifier.background(Color.Black).graphicsLayer {
+                    // A slightly deeper ground behind the pages: a page that fades while covered reads as dimmed.
+                    modifier = Modifier.background(MaterialTheme.colorScheme.surfaceDim).graphicsLayer {
                         val scale = 1f - 0.08f * peek
                         scaleX = scale
                         scaleY = scale
@@ -297,6 +273,7 @@ class MainActivity : ComponentActivity() {
                             themes = homeThemes,
                             activeThemeId = theme.id,
                             onSelectTheme = viewModel::selectTheme,
+                            onTry = { trying = true },
                         )
                         Destination.ALL_SETTINGS -> AllSettingsScreen(
                             settings = settings,
@@ -375,26 +352,8 @@ class MainActivity : ComponentActivity() {
                     onClose = { trying = false },
                 )
                 }
-                // VEXON MUSIC-style bottom nav (pill active tab), only on the four tab roots.
+                // The bottom nav (active tab in an indigo-tint pill), only on the four tab roots.
                 if (showNav) NokshiBottomNav(tab, onTab)
-                }
-                // The floating button lives here, as a direct child of the outer Box — NOT
-                // inside the Column above. Inside the Column, AnimatedVisibility resolves to
-                // the ColumnScope extension and will not compile (it needs a BoxScope).
-                // Hidden while another page's text field has the keyboard up, and on the page
-                // of test fields (it is the same thing, bigger). It floats above the bottom
-                // nav when the nav is showing, so it never covers a tab.
-                AnimatedVisibility(
-                    visible = !trying && !WindowInsets.isImeVisible && screen != Destination.TEST_FIELDS,
-                    enter = scaleIn(initialScale = 0.6f) + fadeIn(),
-                    exit = scaleOut(targetScale = 0.6f) + fadeOut(),
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .navigationBarsPadding()
-                        .padding(end = 16.dp, bottom = if (showNav) 84.dp else 16.dp),
-                ) {
-                    TryKeyboardButton(expanded = screen == Destination.HOME, onClick = { trying = true })
-                }
                 }
                 }
             }
@@ -553,63 +512,4 @@ private fun tabRootName(tab: String): String = when (tab) {
     "SNIPPETS" -> Destination.SNIPPETS.name
     "SETTINGS" -> Destination.ALL_SETTINGS.name
     else -> Destination.HOME.name
-}
-
-/**
- * VEXON MUSIC-style bottom navigation: the active tab sits in a filled Nakshi Red pill with a
- * cream icon, the rest are plain icons with labels. Tab order is হোম, থিম, স্নিপেট, সেটিংস —
- * settings last. Shown only on the four tab roots; sub-screens hide it.
- */
-@Composable
-private fun NokshiBottomNav(tab: String, onTab: (String) -> Unit) {
-    val items = listOf(
-        Triple("HOME", tr("Home", "হোম"), UiR.drawable.ms_home),
-        Triple("THEMES", tr("Themes", "থিম"), UiR.drawable.ms_palette),
-        Triple("SNIPPETS", tr("Snippets", "স্নিপেট"), UiR.drawable.ms_content_paste),
-        Triple("SETTINGS", tr("Settings", "সেটিংস"), UiR.drawable.ms_settings),
-    )
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(vertical = 6.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
-            items.forEach { (id, label, icon) ->
-                val selected = tab == id
-                Column(
-                    Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .clickable { onTab(id) }
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Box(
-                        Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(if (selected) Color(0xFFA83232) else Color.Transparent)
-                            .padding(horizontal = 18.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MsIcon(
-                            icon,
-                            label,
-                            Modifier.size(24.dp),
-                            if (selected) Color(0xFFF4E8D0) else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Text(
-                        label,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-    }
 }

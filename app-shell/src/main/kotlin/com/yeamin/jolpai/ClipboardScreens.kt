@@ -2,6 +2,10 @@ package com.yeamin.jolpai
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.verticalScroll
@@ -251,7 +255,14 @@ private val TEMPLATES = listOf(
     SnippetTemplate("Code", "কোড", SnippetCategory.CODE, "Code snippet", "কোড", "fun main() {\n    println(\"Hello\")\n}", ""),
 )
 
-/** Snippets: saved text with an optional shortcut that expands when followed by space. */
+/**
+ * Snippets (redesign): saved text with an optional shortcut that expands when followed by space.
+ *
+ * One quiet page: the ready-made packs as three collapsed rows (tap one to preview it and add it),
+ * then your own snippets as flat rows — title, a turmeric @shortcut tag, two lines of the text.
+ * Tapping a row edits it (delete lives inside the editor), so no icons crowd the list. The screen's
+ * one red button, "নতুন স্নিপেট", sits at the bottom under the thumb instead of floating over the list.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SnippetsScreen(
@@ -267,112 +278,126 @@ fun SnippetsScreen(
     // The pack just added and how many snippets it added; the note is worded when shown.
     var packAdded by remember { mutableStateOf<Pair<SnippetPack, Int>?>(null) }
     var blank by remember { mutableStateOf(false) }
+    var choosing by remember { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
+    val saved = remember(snippets) { snippets.map { it.text.trim() }.toSet() }
+
+    val present = SnippetCategory.entries.filter { k -> snippets.any { it.kind == k } }
+    val shown = snippets.filter { s ->
+        (filter == null || s.category == filter) && (
+            query.isBlank() || s.title.contains(query, true) || s.text.contains(query, true) ||
+                s.shortcut?.contains(query, true) == true
+            )
+    }
 
     SettingsScaffold(tr("Snippets", "স্নিপেট"), onBack, scrollable = false) {
-        SettingsNote(
-            tr(
-                "Save text you type often. Type its shortcut (like @addr) and space, or pick it in the keyboard's clipboard.",
-                "বারবার লেখা জিনিস সেভ করে রাখুন। শর্টকাট (যেমন @addr) লিখে স্পেস চাপুন, অথবা কীবোর্ডের ক্লিপবোর্ড থেকে বেছে নিন।",
-            ),
-        )
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton(onClick = { blank = true }) {
-                MsIcon(UiR.drawable.ms_add, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(tr("New", "নতুন"))
-            }
-            TEMPLATES.forEach { t ->
-                AssistChip(
-                    onClick = { creating = t },
-                    label = { Text(tr(t.label, t.labelBn)) },
-                    leadingIcon = { MsIcon(snippetIcon(t.category), null, Modifier.size(18.dp)) },
+        LazyColumn(
+            Modifier.weight(1f),
+            contentPadding = PaddingValues(bottom = 8.dp),
+        ) {
+            item {
+                SettingsNote(
+                    tr(
+                        "Save text you type often. Type its shortcut (like @addr) and space, or pick it in the keyboard's clipboard.",
+                        "বারবার লেখা জিনিস সেভ করে রাখুন। শর্টকাট (যেমন @addr) লিখে স্পেস চাপুন, অথবা কিবোর্ডের ক্লিপবোর্ড থেকে বেছে নিন।",
+                    ),
+                    Modifier.padding(horizontal = 4.dp),
                 )
             }
-        }
-        // Ready-made packs: everyday messages and Islamic greetings, in Bangla and English.
-        Text(tr("Ready-made packs", "রেডিমেড প্যাক"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SnippetPack.entries.forEach { p ->
-                AssistChip(
-                    onClick = { packShown = p },
-                    label = { Text("${p.shownLabel} · ${num(p.items.size)}") },
-                    leadingIcon = { MsIcon(snippetIcon(p.iconCategory), null, Modifier.size(18.dp)) },
-                )
+
+            // Ready-made packs: everyday messages, Islamic greetings and Sanatani, collapsed to a row each.
+            item { SectionLabel(tr("Ready-made packs", "রেডিমেড প্যাক")) }
+            items(SnippetPack.entries.toList(), key = { it.name }) { p ->
+                PackRow(p, saved) { packShown = p }
+                StitchDivider()
             }
-        }
-        packAdded?.let { (p, n) ->
-            SettingsNote(
-                if (n == 0) {
-                    tr("${p.shownLabel}: nothing new to add.", "${p.shownLabel}: নতুন কিছু যোগ করার নেই।")
-                } else {
-                    tr("Added $n from ${p.shownLabel}.", "${p.shownLabel} থেকে ${num(n)}টি যোগ হয়েছে।")
-                },
-            )
-        }
-        // Search is always there: with only a few snippets it still helps to find one fast.
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = { Text(tr("Search snippets", "স্নিপেট খুঁজুন")) },
-            leadingIcon = { MsIcon(UiR.drawable.ms_search, null) },
-            singleLine = true,
-            shape = RoundedCornerShape(28.dp),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        val present = SnippetCategory.entries.filter { k -> snippets.any { it.kind == k } }
-        if (present.isNotEmpty()) {
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text(tr("All", "সব")) })
-                present.forEach { k ->
-                    FilterChip(
-                        selected = filter == k.storageKey,
-                        onClick = { filter = if (filter == k.storageKey) null else k.storageKey },
-                        label = { Text(k.shownLabel) },
-                        leadingIcon = { MsIcon(snippetIcon(k), null, Modifier.size(18.dp)) },
+            packAdded?.let { (p, n) ->
+                item {
+                    SettingsNote(
+                        if (n == 0) {
+                            tr("${p.shownLabel}: nothing new to add.", "${p.shownLabel}: নতুন কিছু যোগ করার নেই।")
+                        } else {
+                            tr("Added $n from ${p.shownLabel}.", "${p.shownLabel} থেকে ${num(n)}টি যোগ হয়েছে।")
+                        },
+                        Modifier.padding(horizontal = 4.dp),
                     )
                 }
             }
-        }
-        val shown = snippets.filter { s ->
-            (filter == null || s.category == filter) && (
-                query.isBlank() || s.title.contains(query, true) || s.text.contains(query, true) ||
-                    s.shortcut?.contains(query, true) == true
+
+            // Your snippets: search, kinds, flat rows.
+            item { SectionLabel(tr("Your snippets", "আপনার স্নিপেট")) }
+            item {
+                // Search is always there: with only a few snippets it still helps to find one fast.
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = { Text(tr("Search snippets", "স্নিপেট খুঁজুন")) },
+                    leadingIcon = { MsIcon(UiR.drawable.ms_search, null) },
+                    singleLine = true,
+                    shape = CircleShape,
+                    modifier = Modifier.fillMaxWidth(),
                 )
-        }
-        if (snippets.isEmpty()) {
-            SettingsNote(tr("No snippets yet. Start from one of the buttons above.", "এখনো কোনো স্নিপেট নেই। ওপরের যেকোনো একটা দিয়ে শুরু করুন।"))
-        }
-        LazyColumn(
-            Modifier.weight(1f),
-            contentPadding = PaddingValues(bottom = FabClearance),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(shown, key = { it.id }) { s ->
-                Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.Top) {
-                        IconBadge(snippetIcon(s.kind))
-                        Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                            Text(s.title.ifBlank { tr("Untitled", "নামহীন") }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
-                            Text(
-                                listOfNotNull(s.kind.shownLabel, s.shortcut).joinToString(" · "),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                            Text(s.text, maxLines = 4, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+            }
+            if (present.isNotEmpty()) {
+                item {
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        NokshiChip(tr("All", "সব"), filter == null, { filter = null })
+                        present.forEach { k ->
+                            NokshiChip(k.shownLabel, filter == k.storageKey, { filter = if (filter == k.storageKey) null else k.storageKey })
                         }
-                        IconButton(onClick = { editing = s }) { MsIcon(UiR.drawable.ms_edit, tr("Edit ${s.title}", "${s.title} এডিট করুন")) }
-                        IconButton(onClick = { onDelete(s) }) { MsIcon(UiR.drawable.ms_delete, tr("Delete ${s.title}", "${s.title} মুছুন")) }
                     }
                 }
             }
-            item { Spacer(Modifier.height(24.dp)) }
+            if (snippets.isEmpty()) {
+                item {
+                    SettingsNote(
+                        tr("No snippets yet. Add one with the red button below.", "এখনো কোনো স্নিপেট নেই। নিচের লাল বোতাম দিয়ে একটা যোগ করুন।"),
+                        Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
+                    )
+                }
+            } else if (shown.isEmpty()) {
+                item {
+                    SettingsNote(
+                        tr("Nothing matches. Try another word.", "কিছু মেলেনি। অন্য শব্দ লিখে দেখুন।"),
+                        Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
+                    )
+                }
+            }
+            items(shown, key = { it.id }) { s ->
+                SnippetRow(s) { editing = s }
+                StitchDivider()
+            }
         }
+
+        // The screen's one red button, under the thumb and clear of the list.
+        PrimaryActionButton(
+            tr("New snippet", "নতুন স্নিপেট"),
+            { choosing = true },
+            Modifier.padding(top = 8.dp, bottom = 12.dp),
+        )
+    }
+
+    if (choosing) {
+        AlertDialog(
+            onDismissRequest = { choosing = false },
+            title = { Text(tr("New snippet", "নতুন স্নিপেট")) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ChooserRow(UiR.drawable.ms_add, tr("Blank", "খালি")) { choosing = false; blank = true }
+                    TEMPLATES.forEach { t ->
+                        ChooserRow(snippetIcon(t.category), tr(t.label, t.labelBn)) { choosing = false; creating = t }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { choosing = false }) { Text(tr("Cancel", "বাতিল")) } },
+        )
     }
 
     packShown?.let { pack ->
-        val saved = snippets.map { it.text.trim() }.toSet()
         val missing = pack.items.count { it.text.trim() !in saved }
         AlertDialog(
             onDismissRequest = { packShown = null },
@@ -388,15 +413,20 @@ fun SnippetsScreen(
                         },
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    LazyColumn(Modifier.heightIn(max = 380.dp).padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    LazyColumn(Modifier.heightIn(max = 380.dp).padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(pack.items, key = { it.text }) { p ->
                             val have = p.text.trim() in saved
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(p.text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                    Text(p.shortcut, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                    ShortcutTag(p.shortcut)
                                 }
-                                if (have) MsIcon(UiR.drawable.ms_check, tr("Already added", "আগেই যোগ করা"), Modifier.size(18.dp).padding(start = 4.dp))
+                                if (have) {
+                                    MsIcon(
+                                        UiR.drawable.ms_check, tr("Already added", "আগেই যোগ করা"),
+                                        Modifier.size(20.dp).padding(start = 4.dp), MaterialTheme.nokshi.ok,
+                                    )
+                                }
                             }
                         }
                     }
@@ -463,9 +493,20 @@ fun SnippetsScreen(
                         if (picked == null) tr("Category (suggested)", "ধরন (প্রস্তাবিত)") else tr("Category", "ধরন"),
                         style = MaterialTheme.typography.labelLarge,
                     )
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SnippetCategory.entries.forEach { k ->
-                            FilterChip(selected = category == k, onClick = { picked = k }, label = { Text(k.shownLabel) })
+                            NokshiChip(k.shownLabel, category == k, { picked = k })
+                        }
+                    }
+                    // Delete lives here, not on every row of the list.
+                    if (original != null) {
+                        TextButton(
+                            onClick = { onDelete(original); close() },
+                            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        ) {
+                            MsIcon(UiR.drawable.ms_delete, null, Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(tr("Delete this snippet", "এই স্নিপেট মুছুন"))
                         }
                     }
                 }
@@ -481,6 +522,97 @@ fun SnippetsScreen(
             },
             dismissButton = { TextButton(onClick = ::close) { Text(tr("Cancel", "বাতিল")) } },
         )
+    }
+}
+
+/** A pack, collapsed to one row: icon, name, how many it holds (or a leaf-green tick once all are added). */
+@Composable
+private fun PackRow(pack: SnippetPack, saved: Set<String>, onClick: () -> Unit) {
+    val missing = pack.items.count { it.text.trim() !in saved }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        MsIcon(snippetIcon(pack.iconCategory), null, Modifier.size(NokshiSize.icon), MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(pack.shownLabel, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium))
+            Text(
+                if (missing == 0) tr("All added", "সব যোগ করা আছে")
+                else tr("${pack.items.size} snippets", "${num(pack.items.size)}টি স্নিপেট"),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        if (missing == 0) {
+            MsIcon(UiR.drawable.ms_check, null, Modifier.size(NokshiSize.iconSmall), MaterialTheme.nokshi.ok)
+        } else {
+            MsIcon(UiR.drawable.ms_chevron_right, null, Modifier.size(NokshiSize.iconSmall), MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** One of your snippets: category icon, title with its turmeric @shortcut tag, two lines of text. Tap to edit. */
+@Composable
+private fun SnippetRow(s: SnippetEntity, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClickLabel = tr("Edit", "এডিট করুন"), role = Role.Button, onClick = onClick)
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 4.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        MsIcon(snippetIcon(s.kind), null, Modifier.padding(top = 2.dp).size(NokshiSize.icon), MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    s.title.ifBlank { tr("Untitled", "নামহীন") },
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                val shortcut = s.shortcut
+                if (!shortcut.isNullOrBlank()) {
+                    Spacer(Modifier.width(8.dp))
+                    ShortcutTag(shortcut)
+                }
+            }
+            Text(
+                s.text,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+/** One choice in the "new snippet" chooser: blank, or a template. */
+@Composable
+private fun ChooserRow(@androidx.annotation.DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = NokshiSize.touch)
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        MsIcon(icon, null, Modifier.size(NokshiSize.icon), MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(16.dp))
+        Text(label, style = MaterialTheme.typography.bodyLarge)
     }
 }
 

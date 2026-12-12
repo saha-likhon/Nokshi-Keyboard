@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,9 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,17 +33,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.likhon.nokshikeyboard.R
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -141,7 +140,7 @@ private val NOTICES = listOf(
     Notice("Bangla next-word model (trained for this keyboard on HPLT, YouTube and online comments, Common Voice, OpenSubtitles, Tatoeba, Wikipedia) — CC BY-SA 4.0", "/lm/NOTICE.txt", "/lm/CC-BY-SA-4.0.txt"),
     Notice("Banglish next-word model (trained for this keyboard on BanglaTLit, YouTube comments, BANTEN and other Mendeley comment sets) — CC BY 4.0; BanglaTLit MIT", "/lm/NOTICE.txt", "/bn/LICENSE-MIT-BanglaTLit.txt"),
     Notice("English next-word model (Destin Moss, youcoded.ai; FineWeb and Tatoeba) — ODC-By 1.0 and CC BY 2.0 FR", "/lm/NOTICE.txt", "/lm/ODC-By-1.0.txt"),
-    Notice("Key fonts: Hind Siliguri, Tiro Bangla, Galada, Atma, Baloo Da 2, Mina, Poppins, Quicksand, Space Mono, Pacifico, Dancing Script, Lobster, Kaushan Script, Indie Flower, Righteous, Orbitron, Press Start 2P (Google Fonts) — SIL Open Font License 1.1", "/fonts/NOTICE.txt", "/fonts/OFL.txt"),
+    Notice("App and key fonts: Anek Bangla, Hind Siliguri, Tiro Bangla, Galada, Atma, Baloo Da 2, Mina, Poppins, Quicksand, Space Mono, Pacifico, Dancing Script, Lobster, Kaushan Script, Indie Flower, Righteous, Orbitron, Press Start 2P (Google Fonts) — SIL Open Font License 1.1", "/fonts/NOTICE.txt", "/fonts/OFL.txt"),
 )
 
 // Read through one of the app's own classes: NOTICES::class.java is a system List class whose
@@ -155,26 +154,25 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
     val context = LocalContext.current
     val info = remember { deviceInfo(context) }
     val version = info.appVersion
-    // The update row/card: manual check, and the card when the automatic check found one.
+    // The update section: manual check, and the card when the automatic check found one.
     val updateState by AppUpdater.state.collectAsStateWithLifecycle()
     var showChanges by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf<String?>(null) }
 
-    SettingsScaffold(tr("About Nokshi", "নকশী কিবোর্ড সম্পর্কে"), onBack) {
+    SettingsScaffold(tr("About", "অ্যাপ সম্পর্কে"), onBack) {
         AboutHeader(version)
         UpdateSection(updateState, version)
 
         SettingsNote(
             tr(
-                "Nokshi Keyboard — our own keyboard. Bangla, English and Banglish — all easy to type, " +
-                    "anyone can use it. Completely free, no ads. Works without the internet, and what " +
-                    "you type is never sent anywhere — it all stays on your phone. " +
-                    "Developer: Rakesh Saha Likhon. Contact: sahalikhon.official@gmail.com. Version: $version",
-                "নকশি কিবোর্ড — আমাদের নিজের কিবোর্ড। বাংলা, ইংরেজি আর Banglish — সব লেখা যাবে সহজে, " +
-                    "যে কেউ বুঝে ব্যবহার করতে পারবে। সম্পূর্ণ ফ্রি, কোনো বিজ্ঞাপন নেই। ইন্টারনেট ছাড়াই চলে, " +
-                    "আর তোমার লেখা কোথাও পাঠানো হয় না — সব থাকে তোমার ফোনেই। " +
-                    "ডেভেলপার: রাকেশ সাহা লিখন। যোগাযোগ: sahalikhon.official@gmail.com। ভার্সন: ${version.digits()}",
+                "Nokshi Keyboard — our own keyboard. Bangla, English and Banglish, all easy to type. " +
+                    "Completely free, no ads. Works without the internet, and what you type is never " +
+                    "sent anywhere — it all stays on your phone.",
+                "নকশী কিবোর্ড — আমাদের নিজের কিবোর্ড। বাংলা, ইংরেজি আর Banglish — সব লেখা যাবে সহজে। " +
+                    "সম্পূর্ণ ফ্রি, কোনো বিজ্ঞাপন নেই। ইন্টারনেট ছাড়াই চলে, আর আপনার লেখা কোথাও " +
+                    "পাঠানো হয় না — সব থাকে আপনার ফোনেই।",
             ),
+            Modifier.padding(top = 8.dp),
         )
 
         SettingsGroup(tr("Feedback", "মতামত"), tone = GroupTone.PRIMARY) {
@@ -198,12 +196,11 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
         }
 
         SettingsGroup(tr("Developer", "ডেভেলপার")) {
-            SettingsItem(
+            SettingsInfo(
                 NokshiLinks.DEVELOPER_NAME,
-                tr("Made in Bangladesh 🇧🇩", "বাংলাদেশে তৈরি 🇧🇩"),
+                tr("Made in Bangladesh", "বাংলাদেশে তৈরি"),
                 UiR.drawable.ms_code,
-                showChevron = false,
-            ) {}
+            )
             SettingsItem(
                 tr("Email", "ইমেইল"),
                 NokshiLinks.DEVELOPER_EMAIL,
@@ -267,13 +264,12 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(20.dp))
                         .clickable { open = if (open == n.title) null else n.title }
                         .animateContentSize()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 4.dp, vertical = 12.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        MsIcon(UiR.drawable.ms_description, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        MsIcon(UiR.drawable.ms_description, null, tint = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.width(16.dp))
                         Text(n.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                         MsIcon(
@@ -283,8 +279,22 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
                         )
                     }
                     if (open == n.title) {
-                        Text(resourceText(n.notice), fontSize = 12.sp, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(top = 10.dp))
-                        Text(resourceText(n.licence), fontSize = 11.sp, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(top = 8.dp))
+                        Text(
+                            resourceText(n.notice),
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp,
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 10.dp),
+                        )
+                        Text(
+                            resourceText(n.licence),
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp,
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
                     }
                 }
             }
@@ -295,50 +305,77 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
                 "Kotlin ও Jetpack (Compose, Room, DataStore, Hilt) দিয়ে তৈরি — Apache-2.0।",
             ),
         )
+
+        // The footer: one stitch line, then the maker's name.
+        Spacer(Modifier.height(NokshiSpace.xl))
+        StitchDivider()
+        Text(
+            tr("Rakesh Saha Likhon · Made in Bangladesh", "রাকেশ সাহা লিখন · বাংলাদেশে বানানো"),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
+        )
     }
 
     if (showChanges) WhatsNewDialog(installed = version, onClose = { showChanges = false })
 }
 
-/** The app icon, name in English and Bangla, version and developer, on the home card's gradient. */
+/**
+ * The app mark, name, version and tagline, centred on the plain ground: no card, no gradient.
+ * The mark is the launcher icon as drawn in the icon notes: indigo, a khadi tile with a turmeric
+ * edge, and the needle and thread on top (the existing ic_launcher_foreground, unchanged).
+ */
 @Composable
 private fun AboutHeader(version: String) {
-    val gradient = Brush.linearGradient(
-        listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.tertiaryContainer),
-    )
-    Surface(
-        shape = RoundedCornerShape(28.dp),
-        color = Color.Transparent,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    val cs = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(
-            Modifier.background(gradient).padding(20.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        AppMark()
+        Spacer(Modifier.height(NokshiSpace.l))
+        Text("নকশী কিবোর্ড", style = MaterialTheme.typography.displayMedium, color = cs.primary, textAlign = TextAlign.Center)
+        Text("Nokshi Keyboard", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
+        Spacer(Modifier.height(NokshiSpace.m))
+        ShortcutTag(tr("Version $version", "ভার্সন ${version.digits()}"))
+        Spacer(Modifier.height(NokshiSpace.m))
+        Text(
+            "লিখুন নিজের মতো, বাংলার টানে",
+            style = MaterialTheme.typography.bodyLarge,
+            color = cs.onSurface,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** Indigo tile → khadi tile with a turmeric edge → needle and thread. */
+@Composable
+private fun AppMark() {
+    val n = MaterialTheme.nokshi
+    Box(
+        Modifier
+            .size(104.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(NokshiBrand.Nil)
+            .padding(10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(20.dp))
+                .background(NokshiBrand.Nil)
+                .drawBehind {
+                    drawRoundRect(
+                        color = n.stitch,
+                        cornerRadius = CornerRadius(20.dp.toPx()),
+                        style = Stroke(width = 2.dp.toPx()),
+                    )
+                },
+            contentAlignment = Alignment.Center,
         ) {
-            // The app icon: the Needle Cursor mark on its deep-green tile.
-            Box(
-                Modifier.size(76.dp).clip(RoundedCornerShape(22.dp)).background(Color(0xFF174B36)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painterResource(R.drawable.ic_launcher_foreground),
-                    contentDescription = null,
-                    modifier = Modifier.size(64.dp),
-                )
-            }
-            Spacer(Modifier.width(18.dp))
-            Column {
-                Text("Nokshi Keyboard", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                Text("নকশী কিবোর্ড", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.height(6.dp))
-                Text(tr("Version $version", "ভার্সন ${version.digits()}"), style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    tr("by ${NokshiLinks.DEVELOPER_NAME}", "তৈরি করেছেন ${NokshiLinks.DEVELOPER_NAME}"),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(76.dp))
         }
     }
 }
@@ -346,12 +383,14 @@ private fun AboutHeader(version: String) {
 /** Every version's changes, newest first; the installed version is marked. */
 @Composable
 private fun WhatsNewDialog(installed: String, onClose: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
     AlertDialog(
         onDismissRequest = onClose,
-        icon = { MsIcon(UiR.drawable.ms_new_releases, null, tint = MaterialTheme.colorScheme.primary) },
-        title = { Text(tr("What's new", "নতুন কী আছে")) },
+        containerColor = cs.surfaceContainerHigh,
+        shape = MaterialTheme.shapes.extraLarge,
+        title = { Text(tr("What's new", "নতুন কী আছে"), style = MaterialTheme.typography.titleLarge, color = cs.primary) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Changelog.RELEASES.forEach { r ->
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         // The changes themselves stay English, so the version and date keep Latin digits.
@@ -365,7 +404,7 @@ private fun WhatsNewDialog(installed: String, onClose: () -> Unit) {
                         } else {
                             ""
                         }
-                        Text(heading + mark, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(heading + mark, style = MaterialTheme.typography.titleSmall, color = cs.primary)
                         r.changes.forEach { c ->
                             Row {
                                 Text("•  ", style = MaterialTheme.typography.bodyMedium)
@@ -376,13 +415,13 @@ private fun WhatsNewDialog(installed: String, onClose: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onClose) { Text(tr("Close", "বন্ধ করুন")) } },
+        confirmButton = { QuietButton(tr("Close", "বন্ধ করুন"), onClose) },
     )
 }
 
 @Composable
 private fun Bullet(icon: Int, text: String) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.Top) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 12.dp), verticalAlignment = Alignment.Top) {
         MsIcon(icon, null, tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(16.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))

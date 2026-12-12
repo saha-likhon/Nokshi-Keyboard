@@ -64,10 +64,10 @@ fun TextBadge(text: String) {
         Modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.secondaryContainer),
+            .background(MaterialTheme.colorScheme.primaryContainer),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer, fontWeight = FontWeight.Medium)
+        Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -94,7 +94,7 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
                         .clip(RoundedCornerShape(20.dp))
                         .toggleable(value = on, enabled = !isLast, role = Role.Switch) { vm.setLayoutEnabled(id, it) }
                         .heightIn(min = 64.dp)
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextBadge(layoutBadge(id))
@@ -103,7 +103,7 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
                         Text(id.uiName, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
                         Text(layoutHint(id), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    androidx.compose.material3.Switch(checked = on, onCheckedChange = null, enabled = !isLast)
+                    NokshiSwitch(checked = on, enabled = !isLast)
                 }
             }
         }
@@ -288,7 +288,7 @@ private fun LongPressSetting(current: Int, onChange: (Int) -> Unit) {
     val shown = dragging?.let { snap(it) } ?: current
     // Slider, labels and presets line up with the title, past the icon badge (40 dp + 16 dp gap).
     val indent = Modifier.padding(start = 56.dp)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconBadge(UiR.drawable.ms_touch_long)
             Spacer(Modifier.width(16.dp))
@@ -489,7 +489,7 @@ fun ToolbarScreen(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 64.dp)
-                        .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                        .padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconBadge(toolbarIcon(item))
@@ -511,7 +511,7 @@ fun ToolbarScreen(
     }
 }
 
-/** What Jolpai learns, and a way to forget it. */
+/** What Nokshi learns, and a way to forget it. */
 @Composable
 fun PrivacyScreen(vm: MainViewModel, settings: KeyboardSettings, learnedWordCount: Int, onBack: () -> Unit) {
     var confirm by rememberSaveable { mutableStateOf(false) }

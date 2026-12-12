@@ -74,6 +74,9 @@ import com.yeamin.jolpai.theme.ThemeTypes
 import androidx.compose.material3.FilterChip
 import com.yeamin.jolpai.theme.ThemeCodec
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
 import com.yeamin.jolpai.ui.KeyboardContainer
 import com.yeamin.jolpai.ui.KeyboardPalette
@@ -163,7 +166,7 @@ fun ThemesScreen(
     // Which kind of theme to show: a ThemeFamily name, FESTIVALS, YOURS, or null for all.
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
     fun shows(key: String) = filter == null || filter == key
-    // Chameleon preview colour: null shows Jolpai's own (the app you're in); a swatch shows how
+    // Chameleon preview colour: null shows Nokshi's own (the app you're in); a swatch shows how
     // the Chameleon themes look in an app of that colour.
     var sample by rememberSaveable { mutableStateOf<Int?>(null) }
     fun shown(t: KeyboardTheme): KeyboardTheme {
@@ -181,7 +184,7 @@ fun ThemesScreen(
             scope.launch { grid.scrollToItem(0) }
         }
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 104.dp),
+            columns = GridCells.Fixed(2),
             state = grid,
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(top = 4.dp, bottom = FabClearance),
@@ -191,17 +194,22 @@ fun ThemesScreen(
             item(key = "preview", span = full) {
                 Column {
                     KeyboardPreview(shown(active), settings)
-                    Text(
-                        tr("In use: ${active.name}", "এখন চালু: ${active.name}"),
-                        Modifier.padding(horizontal = 4.dp),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        listOfNotNull(themeTypeLabel(active.id), if (active.dynamic) wallpaperSummary() else liveSummary(active)).joinToString(" · "),
-                        Modifier.padding(horizontal = 4.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    // The "now in use" strip: a leaf-green dot, the name, what kind of theme it is.
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        StatusDot(MaterialTheme.nokshi.ok, size = 10.dp)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                tr("In use: ${active.name}", "এখন চালু: ${active.name}"),
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                            Text(
+                                listOfNotNull(themeTypeLabel(active.id), if (active.dynamic) wallpaperSummary() else liveSummary(active)).joinToString(" · "),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                 }
             }
 
@@ -408,39 +416,21 @@ private fun ThemeFilters(filter: String?, yours: Int, onPick: (String?) -> Unit)
         Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(bottom = 2.dp),
+            .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        chips.forEach { (key, label) ->
-            FilterChip(
-                selected = filter == key,
-                onClick = { onPick(key) },
-                label = { Text(label) },
-                leadingIcon = if (filter == key) {
-                    { MsIcon(UiR.drawable.ms_check, null, Modifier.size(18.dp)) }
-                } else {
-                    null
-                },
-            )
-        }
+        chips.forEach { (key, label) -> NokshiChip(label, filter == key, { onPick(key) }) }
     }
 }
 
 /** A group's heading in the gallery: its name, how many themes, and one short line about them. */
 @Composable
 private fun SectionHeader(title: String, count: Int, note: String?) {
-    Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 20.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(verticalAlignment = Alignment.Bottom) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(8.dp))
-            Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Text(
-                    num(count),
-                    Modifier.padding(horizontal = 8.dp, vertical = 1.dp),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Text(num(count), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (note != null) {
             Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -449,8 +439,9 @@ private fun SectionHeader(title: String, count: Int, note: String?) {
 }
 
 /**
- * One theme in the gallery grid: a keyboard sketch in its colours with its name under it. The
- * theme in use gets an outline and a check. [onCustomise] adds a pencil that makes your own copy.
+ * One theme in the gallery grid: a keyboard sketch in its colours with its name under it. The theme
+ * in use is sewn round with a red running stitch and gets a red tick. [onCustomise] adds a pencil
+ * that makes your own copy.
  */
 @Composable
 private fun ThemeCard(
@@ -460,53 +451,66 @@ private fun ThemeCard(
     onCustomise: (() -> Unit)?,
     onSelect: () -> Unit,
 ) {
-    val outline by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
-        label = "cardOutline",
-    )
+    val n = MaterialTheme.nokshi
+    val cs = MaterialTheme.colorScheme
     Surface(
         selected = selected,
         onClick = onSelect,
-        shape = RoundedCornerShape(18.dp),
-        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(2.dp, outline),
-        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = cs.surfaceContainer,
+        border = if (selected) null else BorderStroke(1.dp, cs.outlineVariant),
+        modifier = Modifier
+            .fillMaxWidth()
+            .drawWithContent {
+                drawContent()
+                if (selected) {
+                    val inset = 1.dp.toPx()
+                    drawRoundRect(
+                        color = n.thread,
+                        topLeft = Offset(inset, inset),
+                        size = Size(size.width - 2 * inset, size.height - 2 * inset),
+                        cornerRadius = CornerRadius(16.dp.toPx()),
+                        style = Stroke(
+                            width = 2.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 5.dp.toPx())),
+                        ),
+                    )
+                }
+            },
     ) {
-        Column(Modifier.padding(start = 7.dp, end = 7.dp, top = 7.dp)) {
+        Column(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) {
             Box {
                 CardSketch(theme, Modifier.fillMaxWidth().aspectRatio(1.5f))
                 if (selected) {
                     Box(
                         Modifier
                             .align(Alignment.TopEnd)
-                            .padding(4.dp)
+                            .padding(6.dp)
                             .size(22.dp)
-                            .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)
-                            .padding(1.dp)
                             .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary),
+                            .background(n.thread),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MsIcon(UiR.drawable.ms_check, tr("In use", "চালু আছে"), Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onPrimary)
+                        MsIcon(UiR.drawable.ms_check, tr("In use", "চালু আছে"), Modifier.size(14.dp), tint = n.onThread)
                     }
                 }
             }
-            Row(Modifier.heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     name,
                     Modifier.weight(1f).padding(start = 2.dp, top = 4.dp, bottom = 4.dp),
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (onCustomise != null) {
-                    IconButton(onClick = onCustomise, modifier = Modifier.size(36.dp)) {
+                    IconButton(onClick = onCustomise, modifier = Modifier.size(40.dp)) {
                         MsIcon(
                             UiR.drawable.ms_edit,
                             tr("Customise $name", "$name নিজের মতো সাজান"),
                             Modifier.size(18.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = cs.onSurfaceVariant,
                         )
                     }
                 }
@@ -559,7 +563,7 @@ private const val FESTIVALS = "FESTIVALS"
 private const val YOURS = "YOURS"
 
 /**
- * Colours to preview Chameleon themes in (null: Jolpai's own, the app you're in). A getter, so
+ * Colours to preview Chameleon themes in (null: Nokshi's own, the app you're in). A getter, so
  * the names follow the app's language.
  */
 private val CHAMELEON_SAMPLES: List<Pair<Int?, String>>

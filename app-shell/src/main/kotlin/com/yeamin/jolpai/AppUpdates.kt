@@ -40,6 +40,15 @@ object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
         ChangelogRelease(
+            "2.0.0", "12 Dec 2026",
+            listOf(
+                "সম্পূর্ণ নতুন অ্যাপ ডিজাইন: নীল-খাদি-আলতা রঙ, নতুন ফন্ট (Anek Bangla + Tiro Bangla), হোম, থিম, স্নিপেট, সেটিংস — সব স্ক্রিন নতুন করে সাজানো, লাইট ও ডার্ক দুটোতেই",
+                "A completely new app design: indigo, khadi and alta colours, new fonts (Anek Bangla + Tiro Bangla), and every screen rebuilt — Home, Themes, Snippets, Settings, About — in light and dark",
+                "বাংলা (বাংলাদেশ) লেআউট এখন হুবহু Gboard-এর মতো: ৩য় সারিতে ডিলিট কী নেই, শিফট ৪র্থ সারিতে, ডিলিট শুধু ৫ম সারির শেষে; নিচের সারিতে কমা, ইমোজি, স্পেস, কারসর-মুভ কী, । আর এন্টার",
+                "The বাংলা (বাংলাদেশ) layout now matches Gboard exactly: no delete on row 3, shift on row 4, delete only at the end of row 5, and a Gboard bottom row with comma, emoji, space, cursor-move, । and enter",
+            ),
+        ),
+        ChangelogRelease(
             "1.0.4", "11 Dec 2026",
             listOf(
                 "কী থেকে ছোট কোণার অক্ষর সরানো হয়েছে — কিবোর্ড এখন আরও পরিষ্কার; লং-প্রেস করলে লুকানো অক্ষর আগের মতোই পাওয়া যাবে",

@@ -1,18 +1,19 @@
 package com.yeamin.jolpai
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,27 +27,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.yeamin.jolpai.ui.R as UiR
 
-/** The pill at the top of Home that opens settings search. */
+/** The pill at the top of Home that opens settings search: khadi-tinted, outlined with a stitch-coloured line. */
 @Composable
 fun SearchPill(onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-        shape = RoundedCornerShape(26.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = CircleShape,
+        color = cs.surfaceContainerHigh,
+        border = BorderStroke(1.5.dp, MaterialTheme.nokshi.dash),
     ) {
         Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-            MsIcon(UiR.drawable.ms_search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            MsIcon(UiR.drawable.ms_search, null, tint = cs.primary)
             Spacer(Modifier.width(12.dp))
             Text(
                 tr("Search settings", "সেটিংস খুঁজুন"),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = cs.onSurfaceVariant,
             )
         }
     }
@@ -63,21 +67,36 @@ fun SettingsSearchScreen(onOpen: (Destination) -> Unit, onBack: () -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) { focus.requestFocus() }
     val results = remember(query) { SettingsIndex.search(query) }
+    val cs = MaterialTheme.colorScheme
 
     SettingsScaffold(tr("Search settings", "সেটিংস খুঁজুন"), onBack) {
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            modifier = Modifier.fillMaxWidth().heightIn(min = NokshiSize.button).focusRequester(focus),
             singleLine = true,
-            shape = RoundedCornerShape(26.dp),
-            placeholder = { Text(tr("e.g. vibrate, dark, spelling, ভাষা", "যেমন: ভাইব্রেশন, থিম, বানান, vibrate")) },
-            leadingIcon = { MsIcon(UiR.drawable.ms_search, null) },
+            shape = CircleShape,
+            textStyle = MaterialTheme.typography.bodyLarge,
+            placeholder = {
+                Text(
+                    tr("e.g. vibrate, dark, spelling, ভাষা", "যেমন: ভাইব্রেশন, থিম, বানান, vibrate"),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = cs.onSurfaceVariant,
+                )
+            },
+            leadingIcon = { MsIcon(UiR.drawable.ms_search, null, tint = cs.primary) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { query = "" }) { MsIcon(UiR.drawable.ms_close, tr("Clear", "মুছুন")) }
                 }
             },
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = cs.primary,
+                unfocusedBorderColor = MaterialTheme.nokshi.dash,
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                cursorColor = cs.primary,
+            ),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
         )
@@ -87,9 +106,11 @@ fun SettingsSearchScreen(onOpen: (Destination) -> Unit, onBack: () -> Unit) {
                     "Type what you are looking for. A similar word, a typo or Bangla in English letters works too.",
                     "যা খুঁজছেন তা লিখুন। কাছাকাছি শব্দ, বানান ভুল বা ইংরেজি হরফে বাংলাও চলবে।",
                 ),
+                Modifier.padding(top = 8.dp),
             )
             results.isEmpty() -> SettingsNote(
                 tr("Nothing found for “${query.trim()}”. Try another word.", "“${query.trim()}” পাওয়া যায়নি। অন্য শব্দ লিখে দেখুন।"),
+                Modifier.padding(top = 8.dp),
             )
             else -> SettingsGroup {
                 results.forEach { e ->
