@@ -34,8 +34,8 @@ class GboardLayoutTest {
         val l = gboard()
         assertEquals(listOf("অ", "আ", "ই", "ঈ", "উ", "ঊ", "এ", "ঐ", "ও", "ঔ"), l.labels(0))
         assertEquals(listOf("ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ"), l.labels(1))
-        assertEquals(listOf("⇧", "ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "⌫"), l.labels(2))
-        assertEquals(listOf("প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ"), l.labels(3))
+        assertEquals(listOf("ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন"), l.labels(2))
+        assertEquals(listOf("⇧", "প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ"), l.labels(3))
         assertEquals(listOf("স", "হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ", "⌫"), l.labels(4))
     }
 
@@ -43,8 +43,8 @@ class GboardLayoutTest {
         val l = gboard(shifted = true)
         assertEquals(listOf("া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ"), l.labels(0))
         assertEquals(listOf("খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ", "ং"), l.labels(1))
-        assertEquals(listOf("⇧", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং", "⌫"), l.labels(2))
-        assertEquals(listOf("ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"), l.labels(3))
+        assertEquals(listOf("ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং"), l.labels(2))
+        assertEquals(listOf("⇧", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"), l.labels(3))
         assertEquals(listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ", "ঃ", "⌫"), l.labels(4))
     }
 
@@ -52,8 +52,8 @@ class GboardLayoutTest {
         val l = gboard()
         assertEquals(listOf("া", "ি", "ী", "ু", "ূ", "ৃ", "ে", "ৈ", "ো", "ৌ"), l.hints(0))
         assertEquals(listOf("খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ", "ং"), l.hints(1))
-        assertEquals(listOf(null, "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং", null), l.hints(2))
-        assertEquals(listOf("ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"), l.hints(3))
+        assertEquals(listOf("ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "ং"), l.hints(2))
+        assertEquals(listOf(null, "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স"), l.hints(3))
         // Row 5 shifts like the others: each key shifts to the next letter in its
         // row (স→হ, …, ৎ→্‌য, ্‌য→ক্ষ, ক্ষ→ঁ, ঁ→ঃ), so every key shows a corner letter.
         assertEquals(listOf("হ", "ড়", "ঢ়", "য়", "ৎ", "্য", "ক্ষ", "ঁ", "ঃ", null), l.hints(4))
@@ -96,15 +96,27 @@ class GboardLayoutTest {
         assertTrue("০" in row[9].popup.map { it.label })
     }
 
-    @Test fun `the grid is 10 keys wide, shift on row 3, delete at the end of row 5`() {
+    @Test fun `the grid is 10 keys wide, shift on row 4, delete only at the end of row 5`() {
         val l = gboard()
-        assertEquals(13f, l.units)
+        assertEquals(11.5f, l.units, 0.001f)
         assertEquals(10f, l.rows[0].units)
-        assertEquals(13f, l.rows[2].units)
+        assertEquals(10f, l.rows[2].units)
+        assertEquals(11.5f, l.rows[3].units, 0.001f)
         assertEquals(10.5f, l.rows[4].units, 0.001f)
+        // Exactly one delete key in the whole layout, at row 5's far right (v2.0.0).
+        val deletes = l.rows.flatMap { it.keys }.filter { it.action == KeyAction.Delete }
+        assertEquals(1, deletes.size)
+        assertEquals(KeyAction.Delete, l.rows[4].keys.last().action)
         val space = l.rows[5].keys.first { it.style == KeyStyle.SPACE }
-        assertEquals(4f, space.width)
+        assertEquals(3f, space.width)
         assertEquals("বাংলা", space.label)
+    }
+
+    @Test fun `bottom row matches Gboard - comma, emoji, space, cursor, danda, enter`() {
+        val bottom = gboard().rows[5].keys
+        assertEquals(listOf("?১২৩", ",", "😊", "বাংলা", "⇄", "।", "↵"), bottom.map { it.label })
+        assertEquals(KeyAction.MoveCursor(1), bottom[4].action)
+        assertEquals(KeyAction.MoveCursor(-1), bottom[4].longPress)
     }
 
     @Test fun `symbols, number pad and labels are the Bangla ones, like the National layout`() {
