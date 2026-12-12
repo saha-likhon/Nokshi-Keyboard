@@ -116,7 +116,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
 
     // Key shape and spacing come from the theme: the gap is split between neighbours.
     private val gapH = palette.keyGapDp / 2 * density
-    private val gapV = (palette.keyGapDp / 2 + 2) * density
+    private val gapV = (palette.keyGapDp / 2 + 1) * density
     private val radius = palette.keyRadiusDp * density
 
     private val keyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -428,7 +428,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     }
 
     /**
-     * v1.0.4: keys scale with the phone's width. A fixed 56 dp row is right on a 400 dp-wide
+     * v1.0.4: keys scale with the phone's width. A fixed 40 dp row (48 dp at the default 120% height) is right on a 400 dp-wide
      * phone, but on a 360 dp phone the same row is tall next to its narrow keys, and the
      * fixed 23 sp letters look oversized — that is why small phones looked wrong while
      * Likhon's looked fine. The scale is 1.0 at 400 dp, clamped to 0.85–1.08, so a narrow
@@ -446,7 +446,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
             // A number row adds a fifth row; keep the keyboard's total height about the same.
             val rowsFactor = if (layout.rows.size > 4) 4f / layout.rows.size * 1.12f else 1f
-            return (if (landscape) 44 else 56) * density * heightScale * rowsFactor.coerceAtMost(1f) * widthScale
+            return (if (landscape) 36 else 40) * density * heightScale * rowsFactor.coerceAtMost(1f) * widthScale
         }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -634,7 +634,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             val hint = key.hint
             if (showKeyHints && hint != null && key.style == KeyStyle.CHARACTER) {
                 hintPaint.color = palette.hint
-                hintPaint.textSize = palette.labelScale * widthScale * sp(11f)
+                hintPaint.textSize = palette.labelScale * widthScale * sp(10f)
                 hintPaint.typeface = banglaRegular
                 val hfm = hintPaint.fontMetrics
                 val hx = r.right - 4 * density
@@ -667,7 +667,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     private fun labelSize(key: Key): Float = palette.labelScale * widthScale * when {
         key.style == KeyStyle.SPACE -> sp(13f)
         key.label.length > 2 -> sp(15f)
-        key.style == KeyStyle.CHARACTER -> sp(23f)
+        key.style == KeyStyle.CHARACTER -> sp(21f)
         else -> sp(20f)
     }
 
