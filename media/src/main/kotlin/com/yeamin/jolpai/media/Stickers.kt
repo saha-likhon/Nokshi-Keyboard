@@ -27,7 +27,7 @@ class StickerStore(private val context: Context) {
 
     suspend fun refresh() = withContext(Dispatchers.IO) {
         _stickers.value = dir.listFiles().orEmpty()
-            .filter { it.isFile }
+            .filter { it.isFile && !it.name.startsWith("winter-") }
             .sortedByDescending { it.lastModified() }
             .mapNotNull { f -> mimeFor(f)?.let { Sticker(f, it) } }
     }
