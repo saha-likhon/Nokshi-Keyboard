@@ -40,7 +40,14 @@ object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
         ChangelogRelease(
-            "2.1.0", null,
+            "2.1.1", null,
+            listOf(
+                "কিবোর্ডের সাইজ ঠিক করা হয়েছে: কীগুলো এখন Gboard-এর মতো কমপ্যাক্ট, সারির উচ্চতা আর ফাঁক কম — বাংলা (বাংলাদেশ) ও জাতীয় দুটোতেই। উচ্চতার সেটিং আগের মতোই কাজ করবে",
+                "Keyboard size fixed: keys are now compact like Gboard, with shorter rows and tighter gaps — on both বাংলা (বাংলাদেশ) and জাতীয়. The height setting still works as before",
+            ),
+        ),
+        ChangelogRelease(
+            "2.1.0", "12 Dec 2026",
             listOf(
                 "নতুন কাগজ-ধাঁচের অ্যাপ ডিজাইন: উষ্ণ কাগজের পটভূমি, কালির লেখা, কীক্যাপ-স্টাইল বোতাম, আর ভেক্সন এখন স্পিচ বাবলে পথ দেখায় — হোম, সেটিংস, টিউটোরিয়ালসহ সব স্ক্রিনে, লাইট ও ডার্ক দুটোতেই",
                 "New paper-style app design: warm paper surfaces, ink text, keycap-style buttons, and VEXON guiding you in speech bubbles — across Home, Settings, Tutorial and more, in light and dark",
