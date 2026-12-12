@@ -173,6 +173,16 @@ fun ThemesScreen(
         val s = sample
         return if (s != null && t.live is LiveStyle.AppColour) AppTint.apply(t, s) else t
     }
+    var photoFailed by remember { mutableStateOf(false) }
+    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) vm.pickThemeBackground(uri) { path ->
+            if (path != null) {
+                photoFailed = false
+                vm.saveTheme(active.copy(id = "", name = tr("My photo", "নিজের ছবি"), backgroundImage = path,
+                    imageDim = 0.35f, keyOpacity = 0.85f, live = null, dynamic = false))
+            } else photoFailed = true
+        }
+    }
     val grid = rememberLazyGridState()
     val scope = rememberCoroutineScope()
     val full: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
@@ -295,6 +305,72 @@ fun ThemesScreen(
             if (shows(ThemeFamily.DYNAMIC.name)) {
                 item(key = "dynamic-note", span = full) {
                     SettingsNote(tr("Nothing moves while the phone's animations are off.", "ফোনের অ্যানিমেশন বন্ধ থাকলে কিছুই নড়ে না।"))
+                }
+            }
+
+            item(key = "own-photo", span = full) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SectionHeader(tr("Your photo", "নিজের ছবি"), 1, tr("Your picture behind the keys", "কী-র পেছনে আপনার ছবি"))
+                    SettingsGroup {
+                        Column(Modifier.padding(GroupContentPadding), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilledTonalButton(onClick = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
+                                    MsIcon(UiR.drawable.ms_image, null, Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(if (active.backgroundImage == null) tr("Choose photo", "ছবি বাছুন") else tr("Change photo", "ছবি বদলান"))
+                                }
+                                if (active.backgroundImage != null) {
+                                    OutlinedButton(onClick = { vm.saveTheme(active.copy(backgroundImage = null)) }) {
+                                        Text(tr("Remove photo", "ছবি সরান"))
+                                    }
+                                }
+                            }
+                            if (active.backgroundImage != null) {
+                                LabeledSlider(tr("Darken photo", "ছবি গাঢ় করা"), active.imageDim, 0f..0.9f, "${num((active.imageDim * 100).toInt())} %") {
+                                    vm.saveTheme(active.copy(imageDim = it))
+                                }
+                                LabeledSlider(tr("Key opacity", "কী-এর ঘনত্ব"), active.keyOpacity, 0.2f..1f, "${num((active.keyOpacity * 100).toInt())} %") {
+                                    vm.saveTheme(active.copy(keyOpacity = it))
+                                }
+                                LabeledSlider(tr("Frosted blur", "ঝাপসা কাচ"), active.blurDp.toFloat(), 0f..50f, "${num(active.blurDp)} dp") {
+                                    vm.saveTheme(active.copy(blurDp = it.toInt()))
+                                }
+                            }
+                            Text(
+                                tr("Fitted to the keyboard from the centre. It stays on this phone.",
+                                    "কিবোর্ডের মাপে মাঝখান থেকে কাটা হয়। ছবিটি এই ফোনেই থাকে।") +
+                                    (if (photoFailed) "\n" + tr("That picture couldn't be used.", "এই ছবিটি ব্যবহার করা যায়নি।") else ""),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
+            item(key = "color-block", span = full) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SectionHeader(tr("Color Block", "রঙিন ব্লক"), 1, tr("Red, blue, mustard and cream blocks", "লাল, নীল, হলুদ আর ক্রিম ব্লক"))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(Modifier.weight(1f)) {
+                            ThemeCard(BuiltInThemes.COLOR_BLOCK.name, BuiltInThemes.COLOR_BLOCK,
+                                settings.themeId == BuiltInThemes.COLOR_BLOCK.id,
+                                onCustomise = { vm.duplicateTheme(BuiltInThemes.COLOR_BLOCK, onEdit) }) {
+                                vm.selectTheme(BuiltInThemes.COLOR_BLOCK.id)
+                            }
+                        }
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+
+            if (shows(PALESTINE)) {
+                item(key = "palestine", span = full) {
+                    SectionHeader(tr("Palestine flag", "প্যালেস্টাইন পতাকা"), BuiltInThemes.palestine.size,
+                        tr("Black, white and green bands with the red triangle", "কালো, সাদা, সবুজ ডোরা আর লাল ত্রিভুজ"))
+                }
+                items(BuiltInThemes.palestine, key = { "palestine/${it.id}" }) { t ->
+                    ThemeCard(t.name, t, settings.themeId == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
                 }
             }
 
@@ -431,7 +507,7 @@ fun ThemesScreen(
 private fun ThemeFilters(filter: String?, yours: Int, onPick: (String?) -> Unit) {
     val chips = listOf<Pair<String?, String>>(null to tr("All", "সব")) +
         ThemeFamily.entries.map { it.name to it.galleryLabel } +
-        listOf(WINTER to tr("Winter", "শীত"), FESTIVALS to tr("Festivals", "উৎসব"), YOURS to (tr("Yours", "আপনার") + if (yours > 0) " · ${num(yours)}" else ""))
+        listOf(PALESTINE to tr("Palestine flag", "প্যালেস্টাইন পতাকা"), WINTER to tr("Winter", "শীত"), FESTIVALS to tr("Festivals", "উৎসব"), YOURS to (tr("Yours", "আপনার") + if (yours > 0) " · ${num(yours)}" else ""))
     Row(
         Modifier
             .fillMaxWidth()
@@ -552,6 +628,16 @@ private fun CardSketch(sketched: KeyboardTheme, modifier: Modifier) {
         } else {
             drawRect(Color(theme.background))
         }
+        if (theme.palestineFlag) {
+            val band = size.height / 3f
+            drawRect(Color(0xFF000000), Offset.Zero, Size(size.width, band))
+            drawRect(Color(0xFFFFFFFF), Offset(0f, band), Size(size.width, band))
+            drawRect(Color(0xFF007A3D), Offset(0f, band * 2), Size(size.width, band))
+            val triangle = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, 0f); lineTo(size.width * 0.38f, size.height / 2f); lineTo(0f, size.height); close()
+            }
+            drawPath(triangle, Color(0xFFCE1126))
+        }
         // Ambient glows, at rest (the sketches don't animate).
         theme.glows.forEach { g ->
             val center = Offset(g.x * size.width, g.y * size.height)
@@ -572,14 +658,20 @@ private fun CardSketch(sketched: KeyboardTheme, modifier: Modifier) {
                 x += w * unit + gap
             }
         }
-        val letter = 1f to theme.key
-        row(0, List(6) { letter })
-        row(1, List(6) { letter })
-        row(2, listOf(1f to theme.functionKey, 3f to theme.key, 1f to theme.functionKey, 1f to theme.accent))
+        if (theme.colorBlock) {
+            val labels = listOf("qwerty", "asdfgh", "zxcvbn")
+            labels.forEachIndexed { r, s -> row(r, s.map { 1f to com.yeamin.jolpai.theme.ColorBlock.colourFor(it.toString(), r, s.indexOf(it)) }) }
+        } else {
+            val letter = 1f to theme.key
+            row(0, List(6) { letter })
+            row(1, List(6) { letter })
+            row(2, listOf(1f to theme.functionKey, 3f to theme.key, 1f to theme.functionKey, 1f to theme.accent))
+        }
     }
 }
 
 private const val WINTER = "WINTER"
+private const val PALESTINE = "PALESTINE"
 private const val FESTIVALS = "FESTIVALS"
 private const val YOURS = "YOURS"
 
@@ -604,6 +696,7 @@ private val CHAMELEON_SAMPLES: List<Pair<Int?, String>>
 /** The kind of the theme being drawn ([id]), for the "In use" line: its family and type ("Dark · Soft dark"). */
 private fun themeTypeLabel(id: String): String = when {
     id.startsWith(KeyboardTheme.CUSTOM_PREFIX) -> tr("Yours", "আপনার")
+    BuiltInThemes.palestine.any { it.id == id } -> tr("Palestine flag", "প্যালেস্টাইন পতাকা")
     BuiltInThemes.winter.any { it.id == id } -> tr("Winter", "শীত")
     BuiltInThemes.festivals.any { it.id == id } -> tr("Festivals", "উৎসব")
     else -> ThemeTypes.typeOf(id)?.let { "${it.family.galleryLabel} · ${it.galleryName}" } ?: tr("Basics · Essentials", "সাধারণ · প্রয়োজনীয়")
@@ -842,6 +935,16 @@ private fun SketchBody(sketched: KeyboardTheme) {
             .clip(RoundedCornerShape(12.dp))
             .background(bg)
             .drawBehind {
+                if (theme.palestineFlag) {
+                    val band = size.height / 3f
+                    drawRect(Color(0xFF000000), Offset.Zero, Size(size.width, band))
+                    drawRect(Color(0xFFFFFFFF), Offset(0f, band), Size(size.width, band))
+                    drawRect(Color(0xFF007A3D), Offset(0f, band * 2), Size(size.width, band))
+                    val triangle = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(0f, 0f); lineTo(size.width * 0.38f, size.height / 2f); lineTo(0f, size.height); close()
+                    }
+                    drawPath(triangle, Color(0xFFCE1126))
+                }
                 // Ambient glows, at rest (the sketches don't animate).
                 theme.glows.forEach { g ->
                     val center = Offset(g.x * size.width, g.y * size.height)

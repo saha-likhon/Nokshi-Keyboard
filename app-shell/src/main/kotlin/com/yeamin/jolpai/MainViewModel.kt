@@ -21,6 +21,7 @@ import com.yeamin.jolpai.data.SnippetEntity
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import androidx.lifecycle.AndroidViewModel
+import kotlinx.coroutines.flow.first
 import androidx.lifecycle.viewModelScope
 import com.yeamin.jolpai.core.fonts.message
 import com.yeamin.jolpai.core.model.LayoutId
@@ -71,6 +72,7 @@ class MainViewModel @Inject constructor(
     init {
         // The ready-made snippet packs (Islamic greetings, everyday messages), added once.
         viewModelScope.launch { clipboard.addPacksOnce() }
+        viewModelScope.launch { PrayerNotifications.schedule(app, repository.settings.first()) }
     }
 
     fun setClipboardHistory(v: Boolean) {
@@ -300,6 +302,25 @@ class MainViewModel @Inject constructor(
     }
 
     /** Deletes the picked key font; the keys go back to the phone's font if it was in use. */
+    fun pickEmojiFont(uri: Uri, onResult: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val imported = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                com.yeamin.jolpai.ui.CustomEmojiFont.import(app, uri)
+            }
+            if (imported.ok) repository.setEmojiFont(imported.name)
+            onResult(imported.ok)
+        }
+    }
+
+    fun removeEmojiFont() {
+        viewModelScope.launch {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                com.yeamin.jolpai.ui.CustomEmojiFont.remove(app)
+            }
+            repository.setEmojiFont(null)
+        }
+    }
+
     fun removeCustomKeyFont() {
         viewModelScope.launch {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.yeamin.jolpai.ui.CustomKeyFont.remove(app) }
@@ -514,6 +535,18 @@ class MainViewModel @Inject constructor(
     }
     fun setWinterSnowfall(v: Boolean) {
         viewModelScope.launch { repository.setWinterSnowfall(v) }
+    }
+    fun setPrayerNotifications(v: Boolean) {
+        viewModelScope.launch {
+            repository.setPrayerNotifications(v)
+            PrayerNotifications.schedule(getApplication(), repository.settings.first().copy(prayerNotifications = v))
+        }
+    }
+    fun setPrayerCity(city: String, lat: Double, lon: Double) {
+        viewModelScope.launch {
+            repository.setPrayerCity(city, lat, lon)
+            PrayerNotifications.schedule(getApplication(), repository.settings.first())
+        }
     }
     fun setRememberLastLayout(v: Boolean) {
         viewModelScope.launch { repository.setRememberLastLayout(v) }

@@ -2,6 +2,7 @@ package com.yeamin.jolpai
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -267,6 +268,39 @@ fun TypingScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () -> Un
                 ),
                 settings.banglaAutoVowels, vm::setBanglaAutoVowels, UiR.drawable.ms_auto_awesome,
             )
+        }
+        SettingsGroup(tr("Prayer notifications", "নামাজের নোটিফিকেশন")) {
+            SettingsSwitch(
+                tr("Prayer-time notifications", "নামাজের সময় নোটিফিকেশন"),
+                tr("Off by default. Fajr, Dhuhr, Asr, Maghrib and Isha, calculated on this phone.",
+                    "ডিফল্টে বন্ধ। ফজর, যোহর, আসর, মাগরিব ও এশা — সময় এই ফোনেই হিসাব হয়।"),
+                settings.prayerNotifications, vm::setPrayerNotifications, UiR.drawable.ms_auto_awesome,
+            )
+            if (settings.prayerNotifications) {
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    PrayerTimes.CITIES.forEach { (city, lat, lon) ->
+                        val selected = settings.prayerCity == city
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+                            modifier = Modifier.clickable { vm.setPrayerCity(city, lat, lon) },
+                        ) {
+                            Text(city, Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface)
+                        }
+                    }
+                }
+                val next = remember(settings.prayerLat, settings.prayerLon) {
+                    PrayerTimes.next(java.time.LocalDateTime.now(), settings.prayerLat, settings.prayerLon)
+                }
+                SettingsNote(
+                    tr("Next: ${next.nameEn} ${next.time.toLocalTime()}", "পরের নামাজ: ${next.nameBn} ${num(next.time.hour)}:${num(next.time.minute)}"),
+                    Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
         }
         SettingsGroup(tr("Hold for more characters", "চেপে ধরলে আরও অক্ষর")) {
             LongPressSetting(settings.longPressMs, vm::setLongPressMs)
