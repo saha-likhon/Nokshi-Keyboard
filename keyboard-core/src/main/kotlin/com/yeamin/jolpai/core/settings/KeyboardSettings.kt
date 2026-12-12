@@ -100,6 +100,8 @@ data class KeyboardSettings(
     val themeId: String = KeyboardTheme.DEFAULT_ID,
     /** On festival days (Pohela Boishakh, 21 February, Eid, Ramadan, 26 March, 16 December) use that day's theme. */
     val festivalThemes: Boolean = true,
+    /** Soft snowfall animation over the keys (winter). Off by default. */
+    val winterSnowfall: Boolean = false,
     /** Keyboard height, percent of normal (70–140), separately for portrait and landscape. Nokshi
      *  starts tall (120% in portrait) with large keys, so it is easy to read and tap. */
     val heightPortrait: Int = 120,
@@ -379,6 +381,7 @@ class KeyboardSettingsRepository @Inject constructor(
                 giphyApiKey = p[GIPHY_KEY].orEmpty(),
                 themeId = p[THEME_ID] ?: KeyboardTheme.DEFAULT_ID,
                 festivalThemes = p[FESTIVAL_THEMES] ?: true,
+                winterSnowfall = p[WINTER_SNOWFALL] ?: false,
                 heightPortrait = (p[HEIGHT_PORTRAIT] ?: 120).coerceIn(70, 140),
                 heightLandscape = (p[HEIGHT_LANDSCAPE] ?: 100).coerceIn(70, 140),
                 numberRow = p[NUMBER_ROW] ?: false,
@@ -453,6 +456,7 @@ class KeyboardSettingsRepository @Inject constructor(
     suspend fun setGiphyApiKey(value: String) = dataStore.edit { it[GIPHY_KEY] = value.trim() }
     suspend fun setThemeId(value: String) = dataStore.edit { it[THEME_ID] = value }
     suspend fun setFestivalThemes(value: Boolean) = dataStore.edit { it[FESTIVAL_THEMES] = value }
+    suspend fun setWinterSnowfall(value: Boolean) = dataStore.edit { it[WINTER_SNOWFALL] = value }
     suspend fun setHeight(portrait: Boolean, percent: Int) = dataStore.edit {
         it[if (portrait) HEIGHT_PORTRAIT else HEIGHT_LANDSCAPE] = percent.coerceIn(70, 140)
     }
@@ -562,6 +566,7 @@ class KeyboardSettingsRepository @Inject constructor(
         val DOUBLE_SPACE_PERIOD = booleanPreferencesKey("double_space_period")
         val BANGLA_AUTO_VOWELS = booleanPreferencesKey("bangla_auto_vowels")
         val FESTIVAL_THEMES = booleanPreferencesKey("festival_themes")
+        val WINTER_SNOWFALL = booleanPreferencesKey("winter_snowfall")
         val GIF_SEARCH = booleanPreferencesKey("gif_search")
         val REMEMBER_LAST_LAYOUT = booleanPreferencesKey("remember_last_layout")
         val DEFAULT_LAYOUT = stringPreferencesKey("default_layout")
