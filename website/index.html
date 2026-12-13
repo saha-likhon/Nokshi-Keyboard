@@ -60,7 +60,7 @@ h1 .en{display:block;font-size:clamp(26px,4vw,46px);font-weight:600;margin-top:8
 .kb .sp{grid-column:span 5;color:var(--gold);background:#262a45}.kb .w{grid-column:span 2;background:#1f2238;font-size:13px;padding-top:10px}
 /* stats */
 .stats{background:var(--gold);color:var(--ink)}
-.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stats .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
 .stats div{padding:34px 10px 28px;border-left:2px solid var(--ink)}.stats div:first-child{border-left:0}
 .stats b{display:block;font:800 clamp(44px,7vw,84px)/1 "Anek Bangla"}
 .stats span{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
@@ -145,7 +145,7 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 <div class="kb" lang="bn"><b>অ</b><b>আ</b><b>ই</b><b>ঈ</b><b>উ</b><b>ঊ</b><b>এ</b><b>ঐ</b><b>ও</b><b>ক</b><b>খ</b><b>গ</b><b>ঘ</b><b>ঙ</b><b>চ</b><b>ছ</b><b>জ</b><b>ঝ</b><b>ট</b><b>ঠ</b><b>ড</b><b>ঢ</b><b>ণ</b><b>ত</b><b>থ</b><b>দ</b><b>ধ</b><b class="w">বাংলা</b><b class="sp">নকশী কিবোর্ড</b><b class="w">।</b></div>
 </div>
 </div></div>
-<div class="stats" role="region" aria-label="Key numbers"><div class="wrap"><div><b>7</b><span>layouts</span></div><div><b>84</b><span>snippets</span></div><div><b>160</b><span>themes</span></div><div><b>35</b><span>fonts</span></div><div><b>617</b><span>tests passing</span></div></div></div>
+<div class="stats" role="region" aria-label="Key numbers"><div class="wrap"><div><b>7</b><span>layouts</span></div><div><b>84</b><span>snippets</span></div><div><b>160</b><span>themes</span></div><div><b>35</b><span>fonts</span></div><div><b>620</b><span>tests passing</span></div><div><b id="dl-count">39+</b><span>downloads</span></div></div></div>
 
 <section id="whats-new" class="dark"><div class="wrap">
 <p class="kick">Fresh off the needle</p><h2>What’s new</h2>
@@ -253,6 +253,13 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 <footer><div class="wrap"><p class="mid">Made in Bangladesh <span lang="bn">· বাংলাদেশে তৈরি</span></p><div class="foot"><div><a href="https://github.com/saha-likhon/Nokshi-Keyboard">GitHub</a><a href="mailto:sahalikhon.official@gmail.com">sahalikhon.official@gmail.com</a></div><div>Free · No ads · Offline</div></div></div></footer>
 <script>
 (function(){var b=document.getElementById('copy');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('sha').textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})})();
+</script>
+<script>
+fetch("https://api.github.com/repos/saha-likhon/Nokshi-Keyboard/releases?per_page=100")
+.then(function(r){return r.json()})
+.then(function(rels){var n=0;rels.forEach(function(rel){(rel.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))n+=a.download_count||0})});
+if(n>0)document.getElementById("dl-count").textContent=n.toLocaleString("en-US");})
+.catch(function(){});
 </script>
 </body>
 </html>
