@@ -89,6 +89,7 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
 
 ### v3.0.0 — ক-বোর্ড icon, 160 curated themes, size up to 180% (13 Dec 2026)
 
+- **Built-in GIFs** — search and send GIFs from the emoji panel, no setup needed (Powered by KLIPY).
 - **New ক-বোর্ড icon** — a cream board with a red ক, on the home screen and splash.
 - **160 curated themes** (was 223) — duplicates removed; BLACK, Nokshi Kantha, winter, Christmas/New Year, Palestine, festival and calligraphy themes stay. A removed theme falls back to a nearby one.
 - **Keyboard size up to 180%** — portrait and landscape.
