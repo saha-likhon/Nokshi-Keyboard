@@ -199,7 +199,7 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
   <b>Nokshi Keyboard</b> · নকশী কিবোর্ড — লিখুন নিজের মতো, বাংলার টানে
 </p>
 
-> **Screenshots:** phone screenshots of the keyboard, the themes gallery and the opening screen are being added. The banner above and the icon are the real brand art used in the app. If you want to see a layout or a theme before installing, check the [v3.0.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v3.0.0) and the feature list below — every layout and theme named there is in the app.
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-01.png" width="220" alt="Nokshi Keyboard — Your typing stays on your phone"></td><td align="center"><img src="assets/screenshots/nokshi-02.png" width="220" alt="Nokshi Keyboard — Type how it sounds — ami becomes আমি"></td><td align="center"><img src="assets/screenshots/nokshi-03.png" width="220" alt="Nokshi Keyboard — Avro, Jatiya, Probhat layouts"></td><td align="center"><img src="assets/screenshots/nokshi-04.png" width="220" alt="Nokshi Keyboard — Pick the style you like"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-05.png" width="220" alt="Nokshi Keyboard — Themes for every mood"></td><td align="center"><img src="assets/screenshots/nokshi-06.png" width="220" alt="Nokshi Keyboard — Bright and colourful themes"></td><td align="center"><img src="assets/screenshots/nokshi-07.png" width="220" alt="Nokshi Keyboard — Smart suggestions, on-device"></td><td align="center"><img src="assets/screenshots/nokshi-08.png" width="220" alt="Nokshi Keyboard — Clipboard and snippets"></td></tr></table>
 
 ## ✨ Features — Avro keyboard, Bangla layouts, emoji, GIFs and more
 
