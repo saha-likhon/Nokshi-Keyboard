@@ -109,7 +109,7 @@ data class KeyboardSettings(
     val prayerLon: Double = 90.4125,
     val emojiFontName: String? = null,
     val emojiFontVersion: Long = 0,
-    /** Keyboard height, percent of normal (70–140), separately for portrait and landscape. Nokshi
+    /** Keyboard height, percent of normal (70–180), separately for portrait and landscape. Nokshi
      *  starts tall (120% in portrait) with large keys, so it is easy to read and tap. */
     val heightPortrait: Int = 120,
     val heightLandscape: Int = 100,
@@ -306,7 +306,7 @@ const val DEFAULT_LONG_PRESS_MS = 200
 /** Hold times the settings allow (ms): quick for Bangla hint letters, slower for careful typists. */
 val LONG_PRESS_RANGE = 150..800
 
-/** Key-press vibration. SYSTEM uses the phone's own keyboard vibration and its setting. */
+/** Key-press vibration. SYSTEM uses the phone's own keyboard vibration, with a short pulse as a stand-in when the phone doesn't act on it. */
 enum class HapticLevel(val storageKey: String, val label: String, val millis: Long, val amplitude: Int) {
     OFF("off", "Off", 0, 0),
     SYSTEM("system", "Phone default", 0, 0),
@@ -398,8 +398,8 @@ class KeyboardSettingsRepository @Inject constructor(
                 prayerLon = (p[PRAYER_LON] ?: 90.4125f).toDouble(),
                 emojiFontName = p[EMOJI_FONT_NAME],
                 emojiFontVersion = p[EMOJI_FONT_VERSION] ?: 0L,
-                heightPortrait = (p[HEIGHT_PORTRAIT] ?: 120).coerceIn(70, 140),
-                heightLandscape = (p[HEIGHT_LANDSCAPE] ?: 100).coerceIn(70, 140),
+                heightPortrait = (p[HEIGHT_PORTRAIT] ?: 120).coerceIn(70, 180),
+                heightLandscape = (p[HEIGHT_LANDSCAPE] ?: 100).coerceIn(70, 180),
                 numberRow = p[NUMBER_ROW] ?: false,
                 oneHanded = OneHanded.entries.firstOrNull { it.storageKey == p[ONE_HANDED] } ?: OneHanded.OFF,
                 keyFont = KeyFont.fromStorageKey(p[KEY_FONT]),
@@ -482,7 +482,7 @@ class KeyboardSettingsRepository @Inject constructor(
         it[EMOJI_FONT_VERSION] = System.currentTimeMillis()
     }
     suspend fun setHeight(portrait: Boolean, percent: Int) = dataStore.edit {
-        it[if (portrait) HEIGHT_PORTRAIT else HEIGHT_LANDSCAPE] = percent.coerceIn(70, 140)
+        it[if (portrait) HEIGHT_PORTRAIT else HEIGHT_LANDSCAPE] = percent.coerceIn(70, 180)
     }
     suspend fun setNumberRow(value: Boolean) = dataStore.edit { it[NUMBER_ROW] = value }
     suspend fun setOneHanded(value: OneHanded) = dataStore.edit { it[ONE_HANDED] = value.storageKey }

@@ -25,12 +25,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -50,6 +53,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -144,6 +152,9 @@ fun ClipboardPanel(
     Column(Modifier.fillMaxSize().padding(horizontal = 8.dp).padding(top = 6.dp)) {
         // Search + Recent / Pinned / Snippets.
         Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Back to the keys, like the voice panel's keyboard button.
+            PanelBackButton(colors) { actions.close() }
+            Spacer(Modifier.width(8.dp))
             Search(
                 query = query,
                 hint = if (tab == Tab.SNIPPETS) "Search snippets" else "Search clipboard",
@@ -384,6 +395,20 @@ private fun SnippetList(snippets: List<SnippetEntity>, colors: PanelColors, onPi
                 Text(s.text, color = colors.hint, fontSize = 12.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
+    }
+}
+
+/** Back to the keys: the keyboard icon, like the voice panel's button. */
+@Composable
+private fun PanelBackButton(colors: PanelColors, onClick: () -> Unit) {
+    Box(
+        Modifier.size(38.dp).clip(CircleShape).background(colors.surface).semantics {
+            contentDescription = "Back to the keys"
+            role = Role.Button
+        }.clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(R.drawable.ms_keyboard), null, tint = colors.text, modifier = Modifier.size(20.dp))
     }
 }
 

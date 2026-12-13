@@ -9,6 +9,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -60,6 +62,7 @@ import com.yeamin.jolpai.clipboard.PanelColors
 import com.yeamin.jolpai.core.model.DateTimeKind
 import com.yeamin.jolpai.core.model.EditCommand
 import com.yeamin.jolpai.core.model.KeyAction
+import com.yeamin.jolpai.core.model.Panel
 import com.yeamin.jolpai.core.tools.TextStyle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -87,6 +90,10 @@ fun EditingPanel(selecting: Boolean, textStyle: TextStyle?, colors: PanelColors,
             .padding(horizontal = 6.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        // Back to the keys, like the voice panel's keyboard button.
+        Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+            BackToKeysButton(colors) { onAction(KeyAction.ShowPanel(Panel.NONE)) }
+        }
         Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             // ---- cursor pad
             Column(
@@ -179,6 +186,25 @@ fun EditingPanel(selecting: Boolean, textStyle: TextStyle?, colors: PanelColors,
                 Chip(null, s.sample, textStyle == s, colors) { onAction(KeyAction.SetTextStyle(s)) }
             }
         }
+    }
+}
+
+/** Back to the keys: the keyboard icon, like the voice panel's button. */
+@Composable
+private fun BackToKeysButton(colors: PanelColors, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .size(38.dp)
+            .clip(CircleShape)
+            .background(colors.surface)
+            .semantics {
+                contentDescription = "Back to the keys"
+                role = Role.Button
+            }
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(painterResource(R.drawable.ms_keyboard), null, Modifier.size(20.dp), tint = colors.text)
     }
 }
 

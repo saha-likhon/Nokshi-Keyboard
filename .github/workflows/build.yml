@@ -2,7 +2,7 @@ name: Build Nokshi Keyboard
 
 on:
   push:
-    branches: [main]
+    branches: [main, v3-work]
   workflow_dispatch:
 
 permissions:
@@ -21,8 +21,38 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # android-actions/setup-android@v3 defaulted to installing the
+      # retired 'tools' package, which Google no longer serves, so the
+      # step failed with "Failed to find package 'tools'". v4 drops
+      # 'tools' from its defaults (default packages: platform-tools)
+      # and accepts the SDK licences; it also puts sdkmanager on PATH.
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      # Install exactly what this project targets (compileSdk 36,
+      # buildTools 36.1.0), instead of relying on AGP to fetch them.
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.1.0"
+
+      # gradlew is stored mode 100644 in the repo (not executable), so CI
+      # must restore the exec bit before running it.
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest :lm-trainer:test :theme-engine:test :suggestion-engine:test :bangla-engine:test :emoji-engine:test --continue --stacktrace
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            **/build/test-results/testDebugUnitTest/*.xml
+            **/build/test-results/test/*.xml
+            **/build/reports/tests/testDebugUnitTest/
 
       - name: Build debug APK
         run: ./gradlew :app-shell:assembleDebug --stacktrace
@@ -32,3 +62,27 @@ jobs:
         with:
           name: NokshiKeyboard-debug
           path: app-shell/build/outputs/apk/debug/**/*.apk
+
+      # Release APK, unsigned: no keystore is present in CI, so the
+      # release signing config is not applied and assembleRelease
+      # produces an unsigned APK for the earlier Muse to sign.
+      # On a clean build, :<module>:bundleReleaseLocalLintAar fails
+      # validation because its checkReleaseAarMetadata output
+      # directory does not exist yet (runs #221-#223; the check task
+      # itself is SKIPPED on a clean runner, so requesting it first
+      # does not help). Creating the empty directories up front for
+      # every Android library module lets the validation pass — the
+      # mkdir for voice-input fixed it there in run #223, and the
+      # same failure then moved to core-data.
+      - name: Build unsigned release APK
+        run: |
+          for m in keyboard-core keyboard-ui clipboard-manager core-data media voice-input; do
+            mkdir -p "$m/build/intermediates/aar_metadata_check/release/checkReleaseAarMetadata"
+          done
+          ./gradlew :app-shell:assembleRelease --stacktrace
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NokshiKeyboard-release-unsigned
+          path: app-shell/build/outputs/apk/release/**/*.apk

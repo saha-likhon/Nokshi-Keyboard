@@ -61,8 +61,8 @@ class AppUpdatesTest {
         assertEquals("https://x/nokshi.apk", AppUpdates.parseLatest(universalRelease, emptyList())!!.apkUrl)
     }
 
-    @Test fun `share text carries the download link`() {
-        assertTrue(shareText().contains("https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest"))
+    @Test fun `share text carries the website link`() {
+        assertTrue(shareText().contains("https://saha-likhon.github.io/Nokshi-Keyboard/"))
     }
     @Test fun `in-app update gets the APK's name, size and the checksum file`() {
         val r = AppUpdates.parseLatest(release, listOf("arm64-v8a"))!!

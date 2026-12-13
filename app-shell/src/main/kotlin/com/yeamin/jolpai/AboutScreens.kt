@@ -323,8 +323,8 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
 
 /**
  * The app mark, name, version and tagline, centred on the plain ground: no card, no gradient.
- * The mark is the launcher icon as drawn in the icon notes: indigo, a khadi tile with a turmeric
- * edge, and the needle and thread on top (the existing ic_launcher_foreground, unchanged).
+ * The mark is the launcher icon: the red board with the cream ক on it
+ * (ic_launcher_foreground, v3.0.0).
  */
 @Composable
 private fun AboutHeader(version: String) {

@@ -112,8 +112,8 @@ class LiveThemesTest {
     }
 
     @Test fun `a single stop or a still theme is returned as it is`() {
-        val one = LiveStyle.TimeOfDay(listOf(TimeStop.at(9, 0, BuiltInThemes.FROST)))
-        assertSame(BuiltInThemes.FROST, LiveThemes.lookAt(one, 3 * 60))
+        val one = LiveStyle.TimeOfDay(listOf(TimeStop.at(9, 0, BuiltInThemes.MIDNIGHT)))
+        assertSame(BuiltInThemes.MIDNIGHT, LiveThemes.lookAt(one, 3 * 60))
         assertSame(BuiltInThemes.NEBULA, LiveThemes.at(BuiltInThemes.NEBULA, LocalTime.NOON))
         assertSame(BuiltInThemes.AURORA_DRIFT, LiveThemes.at(BuiltInThemes.AURORA_DRIFT, LocalTime.NOON))
     }
@@ -157,7 +157,7 @@ class LiveThemesTest {
     }
 
     @Test fun `glows survive export and import, and silly glows are clamped`() {
-        val t = BuiltInThemes.MOON_HALO.copy(id = "custom:3")
+        val t = BuiltInThemes.NEBULA.copy(id = "custom:3")
         assertEquals(t.glows, ThemeCodec.decode(ThemeCodec.encode(t), "custom:3").glows)
         val wild = BuiltInThemes.NEBULA.copy(glows = List(5) { Glow(0x40FFFFFF, 9f, -9f, 0f) })
         val back = ThemeCodec.decode(ThemeCodec.encode(wild), "custom:4").glows

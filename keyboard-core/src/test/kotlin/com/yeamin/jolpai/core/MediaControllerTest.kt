@@ -52,6 +52,17 @@ class MediaControllerTest {
         assertEquals(Panel.EMOJI, state.panel)
     }
 
+    @Test fun `closing a panel with the back-to-keys button shows the keys again`() {
+        // The back-to-keys button in the emoji, clipboard and editing panels issues
+        // ShowPanel(Panel.NONE) through each panel's close() action.
+        for (panel in listOf(Panel.EMOJI, Panel.CLIPBOARD, Panel.EDITING, Panel.VOICE)) {
+            key(KeyAction.ShowPanel(panel))
+            assertEquals(panel, state.panel)
+            key(KeyAction.ShowPanel(Panel.NONE))
+            assertEquals(Panel.NONE, state.panel)
+        }
+    }
+
     @Test fun `opening clipboard twice closes it, and emoji switches straight to emoji`() {
         key(KeyAction.ShowPanel(Panel.CLIPBOARD))
         key(KeyAction.ShowPanel(Panel.EMOJI))

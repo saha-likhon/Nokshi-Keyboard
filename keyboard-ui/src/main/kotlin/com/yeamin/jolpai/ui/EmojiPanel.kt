@@ -212,6 +212,9 @@ fun EmojiPanel(data: EmojiPanelData, query: String, colors: PanelColors, actions
     Column(Modifier.fillMaxSize().padding(horizontal = 8.dp).padding(top = 6.dp)) {
         // Search bar + backspace (no search for kaomoji and stickers).
         Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Back to the keys, like the voice panel's keyboard button.
+            RoundButton(R.drawable.ms_keyboard, "Back to the keys", colors) { actions.close() }
+            Spacer(Modifier.width(8.dp))
             if (mode == Mode.EMOJI || mode == Mode.GIFS) {
                 SearchPill(
                     hint = when {

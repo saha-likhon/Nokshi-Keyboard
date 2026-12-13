@@ -23,6 +23,26 @@ class ThemeTest {
         assertNull(BuiltInThemes.byId("nope"))
     }
 
+    @Test fun `v3 keeps exactly 160 built-in themes, and removed ones fall back to a near theme`() {
+        val kept = BuiltInThemes.all + BuiltInThemes.festivals + BuiltInThemes.winter +
+            BuiltInThemes.palestine + listOf(BuiltInThemes.COLOR_BLOCK)
+        assertEquals(160, kept.size)
+        assertEquals(kept.size, kept.map { it.id }.toSet().size)
+        // The must-keeps: the default, the house theme, the flag, all winter and festival themes.
+        assertTrue(BuiltInThemes.NOKSHI_BLACK in kept)
+        assertTrue(BuiltInThemes.NOKSHI_KANTHA in kept)
+        assertTrue(BuiltInThemes.PALESTINE_FLAG in kept)
+        assertEquals(4, BuiltInThemes.winter.size)
+        assertEquals(5, BuiltInThemes.festivals.size)
+        // Every removed id (63) resolves to its near kept theme, never to itself.
+        assertEquals(63, BuiltInThemes.removedFallbacks.size)
+        BuiltInThemes.removedFallbacks.forEach { (removed, near) ->
+            val resolved = BuiltInThemes.byId(removed)
+            assertEquals(near, resolved?.id)
+            assertTrue("fallback $near is not a kept theme", resolved in kept)
+        }
+    }
+
     @Test fun `the default System theme is Material You in the phone's light or dark mode`() {
         assertEquals(BuiltInThemes.MATERIAL_YOU_LIGHT, BuiltInThemes.forSystem(dark = false))
         assertEquals(BuiltInThemes.MATERIAL_YOU_DARK, BuiltInThemes.forSystem(dark = true))
