@@ -403,7 +403,7 @@ fun openLink(context: Context, url: String) {
     if (!context.startFirst(Intent(Intent.ACTION_VIEW, url.toUri()))) {
         Toast.makeText(context, tr("No app on this phone can open links", "এই ফোনে লিংক খোলার মতো কোনো অ্যাপ নেই"), Toast.LENGTH_SHORT).show()
     }
-
+}
 
 /**
  * Starts the first of [intents] the phone can open and returns whether one opened. Phone makers'
