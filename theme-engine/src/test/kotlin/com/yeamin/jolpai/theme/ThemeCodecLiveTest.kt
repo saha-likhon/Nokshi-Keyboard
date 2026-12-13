@@ -29,7 +29,8 @@ class ThemeCodecLiveTest {
 
     @Test fun `every chameleon style and its drift survive`() {
         BuiltInThemes.chameleon.forEach { t -> assertEquals(t.name, t.live, roundTrip(t).live) }
-        assertEquals(LiveStyle.AppColour(AppTintStyle.GLOW, driftSeconds = 50), roundTrip(BuiltInThemes.CHAMELEON_DRIFT).live)
+        val drifting = BuiltInThemes.CHAMELEON.copy(live = LiveStyle.AppColour(AppTintStyle.GLOW, driftSeconds = 50))
+        assertEquals(LiveStyle.AppColour(AppTintStyle.GLOW, driftSeconds = 50), roundTrip(drifting).live)
     }
 
     @Test fun `time-of-day copies keep their stops and change through the day`() {

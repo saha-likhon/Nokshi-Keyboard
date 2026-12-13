@@ -74,7 +74,9 @@ class AppTintTest {
             assertEquals("${base.name} keeps its press effect", base.pressEffect, t.pressEffect)
             if (t.pressEffect != null) assertEquals("${base.name}: effect in the app's colour", t.accent, t.effectColor)
         }
-        assertEquals(LiveStyle.Drift(50), AppTint.apply(BuiltInThemes.CHAMELEON_DRIFT, green).live)
+        // A drifting chameleon (AppColour with driftSeconds) keeps its drift when tinted.
+        val drifting = BuiltInThemes.CHAMELEON.copy(live = LiveStyle.AppColour(AppTintStyle.GLOW, driftSeconds = 50))
+        assertEquals(LiveStyle.Drift(50), AppTint.apply(drifting, green).live)
         // Each style looks different for the same app.
         val looks = chameleons.filter { it.pressEffect == null && (it.live as LiveStyle.AppColour).driftSeconds == 0 }
             .map { AppTint.apply(it, green).let { t -> listOf(t.background, t.key, t.accent, t.border, t.glows) } }
