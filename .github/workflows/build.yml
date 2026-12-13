@@ -2,7 +2,7 @@ name: Build Nokshi Keyboard
 
 on:
   push:
-    branches: [main]
+    branches: [main, v3-work]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,22 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest :lm-trainer:test --continue --stacktrace
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: |
+            **/build/test-results/testDebugUnitTest/*.xml
+            **/build/test-results/test/*.xml
+            **/build/reports/tests/testDebugUnitTest/
 
       - name: Build debug APK
         run: ./gradlew :app-shell:assembleDebug --stacktrace
