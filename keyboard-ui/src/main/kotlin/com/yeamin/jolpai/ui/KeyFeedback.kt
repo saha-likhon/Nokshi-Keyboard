@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import android.view.View
 import com.yeamin.jolpai.core.model.KeyStyle
@@ -17,8 +16,9 @@ import com.yeamin.jolpai.core.settings.SoundPack
 
 /**
  * Vibration and click sounds for key presses, following the user's settings and the phone's:
- * - "Phone default" vibration uses the system keyboard haptic, which obeys the system
- *   touch-feedback setting; custom strengths (Light, Medium, Strong) vibrate whatever that setting says.
+ * - "Phone default" vibration uses the system keyboard haptic first, with a short motor
+ *   pulse as a stand-in when the phone doesn't act on it; custom strengths (Light, Medium,
+ *   Strong) vibrate whatever the phone's touch-feedback setting says.
  * - Sounds play only in normal ringer mode and when Do Not Disturb isn't silencing things.
  * - Space, Enter and Backspace sound (and feel) slightly different from letters.
  */
@@ -58,32 +58,25 @@ class KeyFeedback(context: Context, private val settings: () -> KeyboardSettings
             HapticLevel.OFF -> Unit
             HapticLevel.SYSTEM -> {
                 // Some phones (Xiaomi / HyperOS, for one) don't act on the keyboard haptic types even
-                // with touch feedback on; then a short motor pulse stands in for it.
-                if (!view.performHapticFeedback(systemConstant) && systemTouchFeedbackOn()) pulse(HapticLevel.MEDIUM, extraMillis, asTouch = true)
+                // with touch feedback on; then a short motor pulse stands in for it. The pulse goes
+                // out unlabelled, so it is felt even when the phone's own touch-feedback switch is
+                // off — a vibration labelled for touch would be filtered out by that switch, and
+                // the keyboard's vibration setting, not the phone's switch, decides here.
+                if (!view.performHapticFeedback(systemConstant)) pulse(HapticLevel.MEDIUM, extraMillis)
             }
             // Light, Medium, Strong: the user picked a strength in Jolpai, so it vibrates even when the
             // phone's own touch-feedback switch is off or missing (some phones hide it).
-            else -> pulse(level, extraMillis, asTouch = false)
+            else -> pulse(level, extraMillis)
         }
     }
 
-    /** A short pulse from the vibration motor. */
-    private fun pulse(level: HapticLevel, extraMillis: Long, asTouch: Boolean) {
+    /** A short pulse from the vibration motor, unlabelled so the phone's touch-feedback switch doesn't filter it out. */
+    private fun pulse(level: HapticLevel, extraMillis: Long) {
         val v = vibrator?.takeIf { it.hasVibrator() } ?: return
         val ms = (level.millis + extraMillis).coerceAtLeast(4)
         val amplitude = if (v.hasAmplitudeControl()) level.amplitude else VibrationEffect.DEFAULT_AMPLITUDE
-        val effect = VibrationEffect.createOneShot(ms, amplitude)
-        // Labelled as touch feedback only when following the phone's setting; a strength picked in
-        // Jolpai goes out unlabelled, which the phone's touch-feedback switch doesn't filter.
-        if (asTouch && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            v.vibrate(effect, android.os.VibrationAttributes.createForUsage(android.os.VibrationAttributes.USAGE_TOUCH))
-        } else {
-            v.vibrate(effect)
-        }
+        v.vibrate(VibrationEffect.createOneShot(ms, amplitude))
     }
-
-    private fun systemTouchFeedbackOn(): Boolean =
-        Settings.System.getInt(appContext.contentResolver, Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) == 1
 
     private fun sound(style: KeyStyle) {
         val s = settings()
