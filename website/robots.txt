@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saha-likhon.github.io/Nokshi-Keyboard/sitemap.xml
