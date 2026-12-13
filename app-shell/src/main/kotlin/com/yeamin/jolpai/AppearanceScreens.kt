@@ -1272,10 +1272,10 @@ fun SizeScreen(vm: MainViewModel, settings: KeyboardSettings, theme: KeyboardThe
         KeyboardPreview(theme, settings)
         SettingsGroup(tr("Height", "উচ্চতা")) {
             Column(Modifier.padding(GroupContentPadding)) {
-                LabeledSlider(tr("Portrait", "খাড়া অবস্থায়"), settings.heightPortrait.toFloat(), 70f..140f, "${num(settings.heightPortrait)} %") {
+                LabeledSlider(tr("Portrait", "খাড়া অবস্থায়"), settings.heightPortrait.toFloat(), 70f..180f, "${num(settings.heightPortrait)} %") {
                     vm.setHeight(portrait = true, percent = it.toInt())
                 }
-                LabeledSlider(tr("Landscape", "আড়াআড়ি অবস্থায়"), settings.heightLandscape.toFloat(), 70f..140f, "${num(settings.heightLandscape)} %") {
+                LabeledSlider(tr("Landscape", "আড়াআড়ি অবস্থায়"), settings.heightLandscape.toFloat(), 70f..180f, "${num(settings.heightLandscape)} %") {
                     vm.setHeight(portrait = false, percent = it.toInt())
                 }
             }
