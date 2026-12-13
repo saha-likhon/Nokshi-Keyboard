@@ -117,6 +117,19 @@ class EditorSessionTest {
         assertEquals(0, app.capsReads)
     }
 
+    @Test fun `backspace inside the composing word keeps the copy`() {
+        val app = App("hello ")
+        val editor = session(app)
+        editor.assertMatches(app)
+        editor.setComposing("ka")
+        editor.deleteBackward() // deletes inside the composing word, not past it
+        editor.assertMatches(app)
+        // The shortened word is still composing: the next letter replaces it.
+        editor.setComposing("ki")
+        editor.assertMatches(app)
+        assertEquals(1, app.textReads)
+    }
+
     @Test fun `late reports of the keyboard's own edits keep the copy`() {
         val app = App()
         val editor = session(app)
