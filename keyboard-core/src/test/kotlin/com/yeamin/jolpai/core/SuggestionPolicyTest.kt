@@ -52,6 +52,16 @@ class SuggestionPolicyTest {
         }
     }
 
+    @Test fun `addresses get words but no sentence predictions`() {
+        val email = policy(text or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)
+        val uri = policy(text or InputType.TYPE_TEXT_VARIATION_URI)
+        assertTrue(email.words)
+        assertTrue(uri.words)
+        assertFalse(email.nextWords)
+        assertFalse(uri.nextWords)
+        assertTrue(policy(text).nextWords)
+    }
+
     @Test fun `no suggestions stops changes and learning`() {
         val p = policy(text or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
         assertTrue(p.words)
