@@ -21,19 +21,28 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # android-actions/setup-android@v3 defaulted to installing the
+      # retired 'tools' package, which Google no longer serves, so the
+      # step failed with "Failed to find package 'tools'". v4 drops
+      # 'tools' from its defaults (default packages: platform-tools)
+      # and accepts the SDK licences; it also puts sdkmanager on PATH.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
 
+      # Install exactly what this project targets (compileSdk 36,
+      # buildTools 36.1.0), instead of relying on AGP to fetch them.
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.1.0"
 
+      # gradlew is stored mode 100644 in the repo (not executable), so CI
+      # must restore the exec bit before running it.
       - name: Make gradlew executable
         run: chmod +x gradlew
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest :lm-trainer:test --continue --stacktrace
+        run: ./gradlew testDebugUnitTest :lm-trainer:test :theme-engine:test :suggestion-engine:test :bangla-engine:test :emoji-engine:test --continue --stacktrace
 
       - name: Upload test reports
         if: always()
