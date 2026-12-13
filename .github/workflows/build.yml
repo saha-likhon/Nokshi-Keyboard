@@ -62,3 +62,15 @@ jobs:
         with:
           name: NokshiKeyboard-debug
           path: app-shell/build/outputs/apk/debug/**/*.apk
+
+      # Release APK, unsigned: no keystore is present in CI, so the
+      # release signing config is not applied and assembleRelease
+      # produces an unsigned APK for the earlier Muse to sign.
+      - name: Build unsigned release APK
+        run: ./gradlew :app-shell:assembleRelease --stacktrace
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NokshiKeyboard-release-unsigned
+          path: app-shell/build/outputs/apk/release/**/*.apk
