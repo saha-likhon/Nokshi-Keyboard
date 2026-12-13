@@ -36,8 +36,8 @@ data class SuggestionPolicy(
             val asked = !field.noSuggestions
             return SuggestionPolicy(
                 words = true,
-                // Sentence words are noise in an address.
-                nextWords = !email,
+                // Sentence words are noise in an address (email, or a web address).
+                nextWords = prose,
                 autoCorrect = prose && asked,
                 dictionaryDefault = asked,
                 learn = prose && asked && !field.noPersonalizedLearning,
