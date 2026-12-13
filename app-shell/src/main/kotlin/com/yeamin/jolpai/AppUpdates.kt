@@ -40,7 +40,26 @@ object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
         ChangelogRelease(
-            "2.2.0", null,
+            "3.0.0", "13 Dec 2026",
+            listOf(
+                "নতুন ক-বোর্ড আইকন: ক্রিম বোর্ডে লাল ক",
+                "New Ko Board icon: a red ক on a cream board",
+                "বিল্ট-ইন GIF: ইমোজি প্যানেল থেকে সরাসরি GIF খুঁজুন ও পাঠান, কোনো সেটআপ ছাড়াই (Powered by KLIPY)",
+                "Built-in GIFs: search and send GIFs from the emoji panel, no setup needed (Powered by KLIPY)",
+                "বাছাই করা ১৬০টি থিম (আগে ২২৩টি): BLACK, নকশী কাঁথা, শীত, প্যালেস্টাইন ও উৎসবের থিম থাকছেই",
+                "160 curated themes (was 223): BLACK, Nokshi Kantha, winter, Palestine and festival themes stay",
+                "কিবোর্ড সাইজ এখন ১৮০% পর্যন্ত, পোর্ট্রেট ও ল্যান্ডস্কেপ দুটোতেই",
+                "Keyboard size now up to 180%, portrait and landscape",
+                "ইমোজি, ক্লিপবোর্ড আর এডিটিং প্যানেলে ব্যাক বোতাম",
+                "Back button in the emoji, clipboard and editing panels",
+                "দ্রুত টাইপিং, ওয়েব ও ইমেইল বাক্সে ভালো সাজেশন, ফোনের টাচ ফিডব্যাক বন্ধ থাকলেও ভাইব্রেশন চলবে",
+                "Faster typing, better suggestions in web and email boxes, vibration works even when phone touch feedback is off",
+                "নতুন শেয়ার মেসেজ, ইংরেজি ও বাংলায়",
+                "New share message in English and Bengali",
+            ),
+        ),
+        ChangelogRelease(
+            "2.2.0", "12 Dec 2026",
             listOf(
                 "প্যালেস্টাইন পতাকা থিম: কী-র পেছনে পতাকাটাই — কালো, সাদা, সবুজ ডোরা আর বাঁ দিক থেকে লাল ত্রিভুজ; কী হালকা সাদা, অক্ষর পরিষ্কার পড়া যায়",
                 "Palestine flag theme: the flag itself behind the keys — black, white and green bands with the red triangle from the left; pale keys, letters stay clear",
@@ -293,7 +312,14 @@ object AppUpdates {
             return@withContext LatestLookup.Offline
         } catch (e: Exception) {
             return@withContext LatestLookup.Unavailable
-        } ?: return@withContext LatestLookup.Unavailable
+        }
+        if (body == null) {
+            // GitHub's API rate-limits unauthenticated calls per IP (60/hour), and
+            // mobile carriers share IPs, so the API often refuses. Fall back to the
+            // releases/latest redirect, which needs no API quota.
+            val fallback = try { fetchLatestViaRedirect() } catch (e: Exception) { null }
+            return@withContext fallback?.let { LatestLookup.Found(it) } ?: LatestLookup.Unavailable
+        }
         val release = parseLatest(body, Build.SUPPORTED_ABIS?.toList().orEmpty())
             ?: return@withContext LatestLookup.Unavailable
         LatestLookup.Found(release)
@@ -312,6 +338,29 @@ object AppUpdates {
             conn.setRequestProperty("Accept", "application/vnd.github+json")
             if (conn.responseCode !in 200..299) return null
             return conn.inputStream.use { it.readBytes().decodeToString() }
+        } finally {
+            conn.disconnect()
+        }
+    }
+    /**
+     * Latest release from the github.com/releases/latest redirect (no API quota):
+     * the Location header carries the tag; asset URLs follow the release naming.
+     */
+    private fun fetchLatestViaRedirect(): LatestRelease? {
+        val conn = URL(NokshiLinks.LATEST_RELEASE).openConnection() as HttpURLConnection
+        try {
+            conn.instanceFollowRedirects = false
+            conn.connectTimeout = 10_000
+            conn.readTimeout = 10_000
+            conn.setRequestProperty("User-Agent", "NokshiKeyboard")
+            val location = conn.getHeaderField("Location") ?: return null
+            val tag = location.substringAfterLast("/tag/").substringBefore('?').trim()
+            if (tag.isBlank() || !tag.startsWith("v")) return null
+            val version = tag.removePrefix("v")
+            val abi = Build.SUPPORTED_ABIS?.firstOrNull { it in listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86") }
+            val apkName = if (abi != null) "NokshiKeyboard-$tag-$abi.apk" else "NokshiKeyboard-$tag-arm64-v8a.apk"
+            val base = "https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/$tag"
+            return LatestRelease(version, location, "$base/$apkName", apkName, 0L, "$base/SHA256SUMS.txt")
         } finally {
             conn.disconnect()
         }
@@ -354,7 +403,7 @@ fun openLink(context: Context, url: String) {
     if (!context.startFirst(Intent(Intent.ACTION_VIEW, url.toUri()))) {
         Toast.makeText(context, tr("No app on this phone can open links", "এই ফোনে লিংক খোলার মতো কোনো অ্যাপ নেই"), Toast.LENGTH_SHORT).show()
     }
-}
+
 
 /**
  * Starts the first of [intents] the phone can open and returns whether one opened. Phone makers'
