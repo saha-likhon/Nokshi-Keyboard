@@ -85,6 +85,24 @@ internal class CursorText(private val clock: () -> Long) {
         move(new.length - removed)
     }
 
+    /**
+     * A backspace: deletes [count] characters before the cursor and nothing else.
+     * Unlike [replace], this can be mirrored while a word is composing: the
+     * deletion stays inside the composing word (the usual case while typing),
+     * so only its tail shortens and the copy stays valid — the next keystroke
+     * doesn't have to ask the app for its text again. A deletion reaching past
+     * the composing word still drops the copy, as [replace] does.
+     */
+    fun delete(count: Int) {
+        if (count <= 0) return
+        dropIfStale()
+        val composed = composing.length
+        if (composed > 0 && count > composed) return moveTo(-1)
+        if (composed > 0) composing = composing.dropLast(count)
+        text = text?.dropLast(count)
+        move(-count)
+    }
+
     private fun dropIfStale() {
         if (clock() - touchedAt > STALE_MS) text = null
     }
