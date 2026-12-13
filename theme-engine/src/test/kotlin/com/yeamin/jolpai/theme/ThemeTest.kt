@@ -23,7 +23,7 @@ class ThemeTest {
         assertNull(BuiltInThemes.byId("nope"))
     }
 
-    @Test fun `v3.0.0 keeps exactly 160 built-in themes, and removed ones fall back to a near theme`() {
+    @Test fun `v3 keeps exactly 160 built-in themes, and removed ones fall back to a near theme`() {
         val kept = BuiltInThemes.all + BuiltInThemes.festivals + BuiltInThemes.winter +
             BuiltInThemes.palestine + listOf(BuiltInThemes.COLOR_BLOCK)
         assertEquals(160, kept.size)
