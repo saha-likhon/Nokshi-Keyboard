@@ -55,6 +55,8 @@ jobs:
             **/build/reports/tests/testDebugUnitTest/
 
       - name: Build debug APK
+        env:
+          KLIPY_API_KEY: ${{ secrets.KLIPY_API_KEY }}
         run: ./gradlew :app-shell:assembleDebug --stacktrace
 
       - name: Upload APK
@@ -75,6 +77,8 @@ jobs:
       # mkdir for voice-input fixed it there in run #223, and the
       # same failure then moved to core-data.
       - name: Build unsigned release APK
+        env:
+          KLIPY_API_KEY: ${{ secrets.KLIPY_API_KEY }}
         run: |
           for m in keyboard-core keyboard-ui clipboard-manager core-data media voice-input; do
             mkdir -p "$m/build/intermediates/aar_metadata_check/release/checkReleaseAarMetadata"
