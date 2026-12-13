@@ -365,14 +365,16 @@ fun Context.startFirst(vararg intents: Intent): Boolean = intents.any { intent -
     runCatching { startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
 }
 
-/** The share text, in the app's language, with the download link. */
+/** The share text, in the app's language, with the website link (v3.0.0 wording, verbatim). */
 fun shareText(): String = tr(
-    "Nokshi Keyboard (নকশী কিবোর্ড) — a free, private Bangla & English keyboard for Android: " +
-        "Avro phonetic, the National (জাতীয়) layout, offline translation and many themes. No ads.\n" +
-        "Download here: ${NokshiLinks.LATEST_RELEASE}",
-    "নকশী কিবোর্ড — Android-এর জন্য ফ্রি ও প্রাইভেট বাংলা-ইংরেজি কীবোর্ড: " +
-        "অভ্র ফোনেটিক, জাতীয় লেআউট, অফলাইন অনুবাদ আর অনেক থিম। কোনো বিজ্ঞাপন নেই।\n" +
-        "ডাউনলোড করুন: ${NokshiLinks.LATEST_RELEASE}",
+    "Hey! If you ever struggle typing Bangla on your phone, try Nokshi Keyboard. It’s free, has no ads, " +
+        "needs no account and works without internet. A student developer in Bangladesh made it. " +
+        "The keys are big and easy, the themes are lovely, and typing Bangla finally feels nice. Thought of you 🙂\n" +
+        "https://saha-likhon.github.io/Nokshi-Keyboard/",
+    "নিজের ভাষায় লিখতে পারাটাই তো আসল আনন্দ। 🇧🇩 বাংলাদেশে বানানো ফ্রি বাংলা কিবোর্ড " +
+        "\"নকশী কিবোর্ড\" ব্যবহার করে দেখো। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না, নেট ছাড়াই চলে। " +
+        "অভ্র, জাতীয়, প্রভাত, সব লেআউটই আছে, সঙ্গে সুন্দর থিম। আমাদের ভাষা, আমাদের কিবোর্ড।\n" +
+        "https://saha-likhon.github.io/Nokshi-Keyboard/",
 )
 
 /** Android's share sheet with a short pitch, in the app's language, with the download link. */
