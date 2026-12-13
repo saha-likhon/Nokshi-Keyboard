@@ -29,6 +29,8 @@
 
 **Nokshi Keyboard** is a free Bangla keyboard for Android — the best Bangla keyboard for Android if you want Avro phonetic typing, Jatiya and Probhat layouts, Banglish, emoji, GIFs and themes in one clean app, with no ads and no account. Download the Bangla keyboard APK below and type Bangla the way you already think. It is a simple, fast Ridmik alternative made in Bangladesh, for Bangladesh. The **v3.0.0 update** brings the new ক-বোর্ড icon, 160 curated themes, keyboard size up to 180%, a back button in the emoji, clipboard and editing panels, faster typing, better suggestions in web and email boxes, and a vibration fix.
 
+**Get Nokshi Keyboard:** [GitHub Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest) · [BengalLaunch](https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd) · [itch.io](https://rakeshsahalikhon.itch.io/nokshi-keyboard) · [SourceForge](https://sourceforge.net/projects/nokshi-keyboard/)
+
 **[🌐 Website](https://saha-likhon.github.io/Nokshi-Keyboard/)** · [What's new](#-whats-new) · [Features](#-features) · [All features](#-all-features) · [Screenshots](#-see-it-in-action) · [Download](#-download-nokshi-keyboard-apk-v210) · [Architecture](#-architecture) · [Build](#-build-from-source) · [FAQ](#-faq--bangla-keyboard-download-and-avro-keyboard-questions) · [বাংলা](#বাংলায়--নকশী-কিবোর্ড-ফ্রি-বাংলা-কিবোর্ড)
 
 ## Contents
