@@ -154,18 +154,6 @@ object BuiltInThemes {
         background = c(0xFF1B3A2F), key = c(0xFF2D5A47), keyPressed = c(0xFF3F7A61), functionKey = c(0xFF234A3B),
         text = c(0xFFEFF7F1), hint = c(0xFFA9CDB8), accent = c(0xFFF4D35E), onAccent = c(0xFF1B3A2F),
     )
-    val SLATE = KeyboardTheme(
-        id = "builtin:slate", name = "Professional", dark = false,
-        background = c(0xFFDDE1E6), key = c(0xFFF4F5F7), keyPressed = c(0xFFCBD2DA), functionKey = c(0xFFB9C1CB),
-        text = c(0xFF1C2733), hint = c(0xFF5D6B7A), accent = c(0xFF2F4B6E), onAccent = c(0xFFFFFFFF),
-        keyRadiusDp = 4f, border = c(0xFFC4CBD3), shadow = false,
-    )
-    val GLASS = KeyboardTheme(
-        id = "builtin:glass", name = "Glass", dark = true,
-        background = c(0xFF23395B), backgroundEnd = c(0xFF406E8E), key = c(0x40FFFFFF), keyPressed = c(0x66FFFFFF),
-        functionKey = c(0x26FFFFFF), text = c(0xFFFFFFFF), hint = c(0xFFDCE8F5), accent = c(0xFFFFFFFF), onAccent = c(0xFF23395B),
-        border = c(0x55FFFFFF), shadow = false, keyRadiusDp = 12f,
-    )
     val HIGH_CONTRAST = KeyboardTheme(
         id = "builtin:contrast", name = "High contrast", dark = true,
         background = c(0xFF000000), key = c(0xFF000000), keyPressed = c(0xFF333333), functionKey = c(0xFF000000),
@@ -208,12 +196,6 @@ object BuiltInThemes {
         id = "builtin:mocha", name = "Mocha", dark = true,
         background = c(0xFF221A16), key = c(0xFF3A2D26), keyPressed = c(0xFF564236), functionKey = c(0xFF2D231E),
         text = c(0xFFF3E7DC), hint = c(0xFFB59C88), accent = c(0xFFE0A872), onAccent = c(0xFF2A1B10),
-        shadow = false, keyRadiusDp = 10f,
-    )
-    val FROST = KeyboardTheme(
-        id = "builtin:frost", name = "Frost", dark = true,
-        background = c(0xFF2E3440), key = c(0xFF3B4252), keyPressed = c(0xFF4C566A), functionKey = c(0xFF343A47),
-        text = c(0xFFECEFF4), hint = c(0xFFA3ABBA), accent = c(0xFF88C0D0), onAccent = c(0xFF2E3440),
         shadow = false, keyRadiusDp = 10f,
     )
     val TWILIGHT = KeyboardTheme(
@@ -273,12 +255,6 @@ object BuiltInThemes {
         text = c(0xFF2E3440), hint = c(0xFF6B7385), accent = c(0xFF5E81AC), onAccent = c(0xFFFFFFFF),
         shadow = false, keyRadiusDp = 10f,
     )
-    val ROSE_GOLD = KeyboardTheme(
-        id = "builtin:rose-gold", name = "Rose gold", dark = false,
-        background = c(0xFFF7E1DA), backgroundEnd = c(0xFFEBC9C0), key = c(0xFFFFF8F5), keyPressed = c(0xFFF0D2C8),
-        functionKey = c(0xFFF3DAD2), text = c(0xFF3E2723), hint = c(0xFF9A7368), accent = c(0xFFA45C67), onAccent = c(0xFFFFFFFF),
-        keyRadiusDp = 14f,
-    )
     val LAGOON = KeyboardTheme(
         id = "builtin:lagoon", name = "Lagoon", dark = false,
         background = c(0xFFD8F3F1), backgroundEnd = c(0xFFBFE6EE), key = c(0xFFF7FDFD), keyPressed = c(0xFFC2E8E4),
@@ -297,12 +273,6 @@ object BuiltInThemes {
         functionKey = c(0xFF332B4D), text = c(0xFFF1ECFF), hint = c(0xFFB9AEDB), accent = c(0xFFC6A7FF), onAccent = c(0xFF2A1B4A),
         shadow = false, keyRadiusDp = 14f,
     )
-    val DUSK_ROSE = KeyboardTheme(
-        id = "builtin:dusk-rose", name = "Dusk rose", dark = true,
-        background = c(0xFF2B1D24), key = c(0xFF3F2B35), keyPressed = c(0xFF5A3F4C), functionKey = c(0xFF33232B),
-        text = c(0xFFF8E9EF), hint = c(0xFFC49DAE), accent = c(0xFFF4A6C0), onAccent = c(0xFF3B1426),
-        shadow = false, keyRadiusDp = 14f,
-    )
     val DEEP_SEA = KeyboardTheme(
         id = "builtin:deep-sea", name = "Deep sea", dark = true,
         background = c(0xFF0A1F2E), backgroundEnd = c(0xFF0F3346), key = c(0xFF16384D), keyPressed = c(0xFF22506B),
@@ -311,42 +281,6 @@ object BuiltInThemes {
     )
 
     // ---------------------------------------------------------------- third set, 2026-11-07
-    val CORAL = KeyboardTheme(
-        id = "builtin:coral", name = "Coral", dark = false,
-        background = c(0xFFFFE5DF), key = c(0xFFFFFFFF), keyPressed = c(0xFFFFCFC4), functionKey = c(0xFFFFD6CC),
-        text = c(0xFF3D211C), hint = c(0xFFA5736A), accent = c(0xFFD0503A), onAccent = c(0xFFFFFFFF),
-        keyRadiusDp = 14f,
-    )
-    val HONEY = KeyboardTheme(
-        id = "builtin:honey", name = "Honey", dark = false,
-        background = c(0xFFFFF1CF), backgroundEnd = c(0xFFFBE2A8), key = c(0xFFFFFCF2), keyPressed = c(0xFFF7DE9A),
-        functionKey = c(0xFFF8E3AE), text = c(0xFF3A2C0E), hint = c(0xFF94783A), accent = c(0xFF9A6200), onAccent = c(0xFFFFFFFF),
-        keyRadiusDp = 14f,
-    )
-    val PISTACHIO = KeyboardTheme(
-        id = "builtin:pistachio", name = "Pistachio", dark = false,
-        background = c(0xFFEAF4DC), key = c(0xFFFBFEF6), keyPressed = c(0xFFD6EABD), functionKey = c(0xFFDCEBC8),
-        text = c(0xFF1F3311), hint = c(0xFF6B8656), accent = c(0xFF4C7A26), onAccent = c(0xFFFFFFFF),
-        shadow = false, keyRadiusDp = 16f,
-    )
-    val SAND = KeyboardTheme(
-        id = "builtin:sand", name = "Sand dune", dark = false,
-        background = c(0xFFF2E6D6), backgroundEnd = c(0xFFE6D2B8), key = c(0xFFFBF5EC), keyPressed = c(0xFFE8D8C0),
-        functionKey = c(0xFFEADBC6), text = c(0xFF3A2E22), hint = c(0xFF8C7660), accent = c(0xFF96603A), onAccent = c(0xFFFFFFFF),
-        keyRadiusDp = 12f,
-    )
-    val POLAR = KeyboardTheme(
-        id = "builtin:polar", name = "Polar", dark = false,
-        background = c(0xFFEAF3F8), key = c(0xFFFFFFFF), keyPressed = c(0xFFD3E5EF), functionKey = c(0xFFDAE8F0),
-        text = c(0xFF14222B), hint = c(0xFF6D8796), accent = c(0xFF2B7A9E), onAccent = c(0xFFFFFFFF),
-        shadow = false, keyRadiusDp = 12f, border = c(0xFFD5E3EB),
-    )
-    val SEAFOAM = KeyboardTheme(
-        id = "builtin:seafoam", name = "Seafoam", dark = false,
-        background = c(0xFFDDF7EE), backgroundEnd = c(0xFFC9EBF2), key = c(0xB3FFFFFF), keyPressed = c(0xFFFFFFFF),
-        functionKey = c(0x59FFFFFF), text = c(0xFF10322B), hint = c(0xFF4F8076), accent = c(0xFF167A66), onAccent = c(0xFFFFFFFF),
-        shadow = false, keyRadiusDp = 16f,
-    )
     val GRAPHITE = KeyboardTheme(
         id = "builtin:graphite", name = "Graphite", dark = true,
         background = c(0xFF1C1D1F), key = c(0xFF2E3033), keyPressed = c(0xFF46494D), functionKey = c(0xFF252629),
@@ -358,18 +292,6 @@ object BuiltInThemes {
         background = c(0xFF26132A), key = c(0xFF3B2141), keyPressed = c(0xFF57325F), functionKey = c(0xFF301A35),
         text = c(0xFFF8E8FB), hint = c(0xFFC79ED0), accent = c(0xFFE58BF0), onAccent = c(0xFF34103A),
         shadow = false, keyRadiusDp = 14f,
-    )
-    val MOSS = KeyboardTheme(
-        id = "builtin:moss", name = "Moss", dark = true,
-        background = c(0xFF1A221B), key = c(0xFF2A362B), keyPressed = c(0xFF3E4F40), functionKey = c(0xFF222C23),
-        text = c(0xFFE7F0E4), hint = c(0xFF9DB39A), accent = c(0xFFA8D58C), onAccent = c(0xFF16280C),
-        shadow = false, keyRadiusDp = 12f,
-    )
-    val COSMIC = KeyboardTheme(
-        id = "builtin:cosmic", name = "Cosmic", dark = true,
-        background = c(0xFF0D0B26), backgroundEnd = c(0xFF2A1450), key = c(0x29FFFFFF), keyPressed = c(0x4DFFFFFF),
-        functionKey = c(0x14FFFFFF), text = c(0xFFFFFFFF), hint = c(0xFFC7BDF2), accent = c(0xFF9D7BFF), onAccent = c(0xFF14073A),
-        border = c(0x24FFFFFF), shadow = false, keyRadiusDp = 14f,
     )
     val EMBER = KeyboardTheme(
         id = "builtin:ember", name = "Ember", dark = true,
@@ -452,38 +374,17 @@ object BuiltInThemes {
         text = c(0xFFF1FBE8), hint = c(0xFFA6C48E), accent = c(0xFFB6F23A), onAccent = c(0xFF1C2A00),
         border = c(0xFF3B4A2E), shadow = false, keyRadiusDp = 10f,
     )
-
-    // Soft dark: cool, muted colours with gentle contrast, for low light and long typing.
-    // Text stays well above the 3:1 test; accents are pastel instead of saturated.
-    val MISTY_BLUE = KeyboardTheme(
-        id = "builtin:misty-blue", name = "Misty blue", dark = true,
-        background = c(0xFF1C2230), backgroundEnd = c(0xFF232B3C), key = c(0xFF2A3344), keyPressed = c(0xFF3A4659),
-        functionKey = c(0xFF232A39), text = c(0xFFE4EAF5), hint = c(0xFF98A6BF), accent = c(0xFF9BB8E8), onAccent = c(0xFF14223A),
-        shadow = false, keyRadiusDp = 12f,
-    )
     val ARCTIC_NIGHT = KeyboardTheme(
         id = "builtin:arctic-night", name = "Arctic night", dark = true,
         background = c(0xFF182327), key = c(0xFF24343A), keyPressed = c(0xFF33484F), functionKey = c(0xFF1E2B30),
         text = c(0xFFE2F1F3), hint = c(0xFF93B2B8), accent = c(0xFF8FD9D9), onAccent = c(0xFF0D2E30),
         shadow = false, keyRadiusDp = 12f,
     )
-    val STORM = KeyboardTheme(
-        id = "builtin:storm", name = "Storm", dark = true,
-        background = c(0xFF22262B), key = c(0xFF30363D), keyPressed = c(0xFF424A53), functionKey = c(0xFF292E34),
-        text = c(0xFFE6EAEE), hint = c(0xFF9AA3AD), accent = c(0xFF8EB3D1), onAccent = c(0xFF142636),
-        shadow = false, keyRadiusDp = 10f,
-    )
     val MOONLIGHT = KeyboardTheme(
         id = "builtin:moonlight", name = "Moonlight", dark = true,
         background = c(0xFF161A2B), backgroundEnd = c(0xFF252B45), key = c(0x1FFFFFFF), keyPressed = c(0x40FFFFFF),
         functionKey = c(0x12FFFFFF), text = c(0xFFF0F2FA), hint = c(0xFFB4BAD6), accent = c(0xFFC9D3FF), onAccent = c(0xFF1A2048),
         border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
-    )
-    val SAGE_NIGHT = KeyboardTheme(
-        id = "builtin:sage-night", name = "Sage night", dark = true,
-        background = c(0xFF1C2421), key = c(0xFF2A3531), keyPressed = c(0xFF3B4943), functionKey = c(0xFF232C29),
-        text = c(0xFFE5EFEA), hint = c(0xFF9DB2A8), accent = c(0xFF9FD3BE), onAccent = c(0xFF12302A),
-        shadow = false, keyRadiusDp = 12f,
     )
     val PERIWINKLE = KeyboardTheme(
         id = "builtin:periwinkle", name = "Periwinkle", dark = true,
@@ -519,19 +420,6 @@ object BuiltInThemes {
         text = c(0xFFE6E7FA), hint = c(0xFF9A9CC8), accent = c(0xFF8F9BFF), onAccent = c(0xFF141A52),
         shadow = false, keyRadiusDp = 12f,
     )
-    val BLUE_STEEL = KeyboardTheme(
-        id = "builtin:blue-steel", name = "Blue steel", dark = true,
-        background = c(0xFF1A1F26), key = c(0xFF28303A), keyPressed = c(0xFF3A4450), functionKey = c(0xFF20262E),
-        text = c(0xFFE4E9EF), hint = c(0xFF97A2AF), accent = c(0xFFB0C4DE), onAccent = c(0xFF1A2838),
-        border = c(0xFF323B46), shadow = false, keyRadiusDp = 8f,
-    )
-    val NORDIC_PINE = KeyboardTheme(
-        id = "builtin:nordic-pine", name = "Nordic pine", dark = true,
-        background = c(0xFF121C1C), key = c(0xFF1E2C2B), keyPressed = c(0xFF2D403E), functionKey = c(0xFF182424),
-        text = c(0xFFE2F0EC), hint = c(0xFF8FABA5), accent = c(0xFF7FD1B9), onAccent = c(0xFF0C2E25),
-        shadow = false, keyRadiusDp = 12f,
-    )
-    /** Near-black for OLED screens, with faint outlines so the keys still read as keys. */
     val DEEP_SPACE = KeyboardTheme(
         id = "builtin:deep-space", name = "Deep space", dark = true,
         background = c(0xFF05070C), key = c(0xFF10141C), keyPressed = c(0xFF1D2430), functionKey = c(0xFF0A0D13),
@@ -558,25 +446,11 @@ object BuiltInThemes {
         functionKey = c(0x0FFFFFFF), text = c(0xFFE8FFFB), hint = c(0xFFA6DCD2), accent = c(0xFF4FF0CF), onAccent = c(0xFF00241D),
         border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f, glows = TIDE_GLOWS,
     )
-    val MOON_HALO = KeyboardTheme(
-        id = "builtin:moon-halo", name = "Moon halo", dark = true,
-        background = c(0xFF0F1424), backgroundEnd = c(0xFF0B0F1B), key = c(0x1FFFFFFF), keyPressed = c(0x40FFFFFF),
-        functionKey = c(0x12FFFFFF), text = c(0xFFF2F4FB), hint = c(0xFFB3BCD9), accent = c(0xFFD3DCFF), onAccent = c(0xFF1A2147),
-        border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
-        glows = listOf(Glow(c(0x4DB8C8FF), 0.78f, -0.1f, 0.7f), Glow(c(0x1F6E7BFF), 0.1f, 1.1f, 0.6f)),
-    )
     val NORTHERN_LIGHTS = KeyboardTheme(
         id = "builtin:northern-lights", name = "Northern lights", dark = true,
         background = c(0xFF08141A), backgroundEnd = c(0xFF0C1C24), key = c(0x1AFFFFFF), keyPressed = c(0x3DFFFFFF),
         functionKey = c(0x0FFFFFFF), text = c(0xFFFFFFFF), hint = c(0xFFB5E3D0), accent = c(0xFF6BF0B4), onAccent = c(0xFF04291A),
         border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f, glows = NORTHERN_GLOWS,
-    )
-    val DUSK_HAZE = KeyboardTheme(
-        id = "builtin:dusk-haze", name = "Dusk haze", dark = true,
-        background = c(0xFF171329), backgroundEnd = c(0xFF221A33), key = c(0x1FFFFFFF), keyPressed = c(0x40FFFFFF),
-        functionKey = c(0x12FFFFFF), text = c(0xFFFFFFFF), hint = c(0xFFE0CBE0), accent = c(0xFFFFB3C9), onAccent = c(0xFF40142A),
-        border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
-        glows = listOf(Glow(c(0x45FF8FB1), 0.5f, 1.15f, 0.85f), Glow(c(0x334F7BFF), 0f, -0.05f, 0.6f)),
     )
 
     // ---------------------------------------------------------------- dynamic, 2026-11-21
@@ -652,7 +526,6 @@ object BuiltInThemes {
 
     val AURORA_DRIFT = NORTHERN_LIGHTS.copy(id = "builtin:live-aurora-drift", name = "Aurora drift", live = LiveStyle.Drift(periodSeconds = 52))
     val NEBULA_DRIFT = NEBULA.copy(id = "builtin:live-nebula-drift", name = "Nebula drift", live = LiveStyle.Drift(periodSeconds = 44))
-    val TIDE_DRIFT = BIOLUMINESCENCE.copy(id = "builtin:live-tide-drift", name = "Tide drift", live = LiveStyle.Drift(periodSeconds = 60))
 
     // ---------------------------------------------------------------- iPhone style, 2026-12-09
     // Approximations of the iPhone keyboard's colours, not copies. Real background blur isn't
@@ -676,13 +549,6 @@ object BuiltInThemes {
         text = c(0xFFFFFFFF), hint = c(0xFF98989D), accent = c(0xFF0A84FF), onAccent = c(0xFFFFFFFF),
         shadow = false, keyRadiusDp = 8f, keyGapDp = 6f,
     ).let(ThemeColors::accessible)
-
-    val IOS_MIDNIGHT = KeyboardTheme(
-        id = "builtin:ios-midnight", name = "iPhone midnight", dark = true,
-        background = c(0xFF14161F), key = c(0xFF3A3D4D), keyPressed = c(0xFF565A6E), functionKey = c(0xFF262836),
-        text = c(0xFFFFFFFF), hint = c(0xFFB4B8C8), accent = c(0xFF5E9CFF), onAccent = c(0xFF0B1220),
-        shadow = true, keyRadiusDp = 6f, keyGapDp = 6f,
-    ).let(ThemeColors::accessible)
     val IOS_FROSTED = KeyboardTheme(
         id = "builtin:ios-frosted", name = "iPhone frosted", dark = false,
         background = c(0xFFE4E7EC), backgroundEnd = c(0xFFD8DCE3), key = c(0xCCFFFFFF), keyPressed = c(0xFFC4C8D0),
@@ -693,12 +559,6 @@ object BuiltInThemes {
         id = "builtin:ios-pink", name = "iPhone pink", dark = false,
         background = c(0xFFD9D3D8), key = c(0xFFFFFFFF), keyPressed = c(0xFFBFB6BD), functionKey = c(0xFFB4ABB2),
         text = c(0xFF000000), hint = c(0xFF6C6C70), accent = c(0xFFD6245F), onAccent = c(0xFFFFFFFF),
-        shadow = true, keyRadiusDp = 6f, keyGapDp = 6f,
-    ).let(ThemeColors::accessible)
-    val IOS_GREEN = KeyboardTheme(
-        id = "builtin:ios-green", name = "iPhone green", dark = true,
-        background = c(0xFF2A2D2B), key = c(0xFF666B68), keyPressed = c(0xFF8A908C), functionKey = c(0xFF424643),
-        text = c(0xFFFFFFFF), hint = c(0xFFD0D6D2), accent = c(0xFF30D158), onAccent = c(0xFF04210D),
         shadow = true, keyRadiusDp = 6f, keyGapDp = 6f,
     ).let(ThemeColors::accessible)
 
@@ -716,29 +576,6 @@ object BuiltInThemes {
         border = c(0x55FFFFFF), shadow = false, keyRadiusDp = 14f, keyGapDp = 6f,
         glows = listOf(Glow(c(0x33FFFFFF), 0.5f, 0.0f, 0.9f)),
     ).let(ThemeColors::accessible)
-    val CRYSTAL_OCEAN = KeyboardTheme(
-        id = "builtin:crystal-ocean", name = "Crystal ocean", dark = true,
-        background = c(0xFF052830), backgroundEnd = c(0xFF08333F), key = c(0x2EFFFFFF), keyPressed = c(0x59FFFFFF),
-        functionKey = c(0x1FFFFFFF), text = c(0xFFFFFFFF), hint = c(0xFFCDEBF0), accent = c(0xFF5EE6D0), onAccent = c(0xFF032126),
-        border = c(0x73FFFFFF), shadow = false, keyRadiusDp = 15f, keyGapDp = 6f,
-        glows = listOf(Glow(c(0x2840E0D0), 0.9f, 0.0f, 0.7f), Glow(c(0x244D9CFF), 0.1f, 1.05f, 0.7f)),
-    ).let(ThemeColors::accessible)
-    val CRYSTAL_PEACH = KeyboardTheme(
-        id = "builtin:crystal-peach", name = "Crystal peach", dark = false,
-        background = c(0xFFFDEFE6), backgroundEnd = c(0xFFFBE4E4), key = c(0x99FFFFFF), keyPressed = c(0xCCFFFFFF),
-        functionKey = c(0x66FFFFFF), text = c(0xFF3A2218), hint = c(0xFF92705F), accent = c(0xFFD9541E), onAccent = c(0xFFFFFFFF),
-        border = c(0xCCFFFFFF), shadow = false, keyRadiusDp = 14f, keyGapDp = 6f,
-        glows = listOf(Glow(c(0x66FFC9A3), 0.85f, 0.0f, 0.8f), Glow(c(0x55FFB3C6), 0.1f, 1.05f, 0.8f)),
-    ).let(ThemeColors::accessible)
-    val CRYSTAL_AURORA = KeyboardTheme(
-        id = "builtin:crystal-aurora", name = "Crystal aurora", dark = true,
-        background = c(0xFF0A1F2A), backgroundEnd = c(0xFF1A1636), key = c(0x33FFFFFF), keyPressed = c(0x59FFFFFF),
-        functionKey = c(0x1FFFFFFF), text = c(0xFFFFFFFF), hint = c(0xFFD0E4EE), accent = c(0xFF7CF0B8), onAccent = c(0xFF04201A),
-        border = c(0x73FFFFFF), shadow = false, keyRadiusDp = 15f, keyGapDp = 6f,
-        glows = listOf(Glow(c(0x3350F0A8), 0.15f, 0.0f, 0.8f), Glow(c(0x33A070FF), 0.9f, 1.05f, 0.8f)),
-    ).let(ThemeColors::accessible)
-
-    /** The iOS 26 keyboard as Apple shows it: frosted pale panel, flat white keys, black labels. */
     val IOS26_GLASS = KeyboardTheme(
         id = "builtin:ios26-glass", name = "iOS 26 glass", dark = false,
         background = c(0x59DDDFE6), backgroundEnd = c(0xFFD6D9E1), key = c(0xFAFFFFFF), keyPressed = c(0xFFE4E6EC),
@@ -753,13 +590,6 @@ object BuiltInThemes {
         border = c(0xCCFFFFFF), shadow = true, keyRadiusDp = 12f, keyGapDp = 5f, blurDp = 28, glass = true,
         glows = listOf(Glow(c(0x99FFE066), 0.15f, 0.0f, 0.9f), Glow(c(0x88FFD23F), 0.8f, 0.1f, 0.8f)),
     ).let(ThemeColors::accessible)
-    val GLASS_SKY = KeyboardTheme(
-        id = "builtin:glass-sky", name = "Glass sky", dark = false,
-        background = c(0x59E6EDF6), backgroundEnd = c(0xFFD9E3F0), key = c(0xF2FFFFFF), keyPressed = c(0xFFFFFFFF),
-        functionKey = c(0xA6FFFFFF), text = c(0xFF1C1C1E), hint = c(0xFF6B6B70), accent = c(0xFF0A84FF), onAccent = c(0xFFFFFFFF),
-        border = c(0xCCFFFFFF), shadow = true, keyRadiusDp = 12f, keyGapDp = 5f, blurDp = 28, glass = true,
-        glows = listOf(Glow(c(0x8890C8FF), 0.1f, 0.0f, 0.9f), Glow(c(0x66B8E0FF), 0.9f, 0.15f, 0.8f)),
-    ).let(ThemeColors::accessible)
     val GLASS_BLUSH = KeyboardTheme(
         id = "builtin:glass-blush", name = "Glass blush", dark = false,
         background = c(0x59F0E7EB), backgroundEnd = c(0xFFE6DBE2), key = c(0xF2FFFFFF), keyPressed = c(0xFFFFFFFF),
@@ -773,20 +603,6 @@ object BuiltInThemes {
         functionKey = c(0xA6FFFFFF), text = c(0xFF1C1C1E), hint = c(0xFF6B6B70), accent = c(0xFF0B8A66), onAccent = c(0xFFFFFFFF),
         border = c(0xCCFFFFFF), shadow = true, keyRadiusDp = 12f, keyGapDp = 5f, blurDp = 28, glass = true,
         glows = listOf(Glow(c(0x8860E0B0), 0.15f, 0.0f, 0.9f), Glow(c(0x6690E0F0), 0.9f, 0.1f, 0.8f)),
-    ).let(ThemeColors::accessible)
-    val GLASS_LILAC = KeyboardTheme(
-        id = "builtin:glass-lilac", name = "Glass lilac", dark = false,
-        background = c(0x59EBE7F3), backgroundEnd = c(0xFFDFDAEC), key = c(0xF2FFFFFF), keyPressed = c(0xFFFFFFFF),
-        functionKey = c(0xA6FFFFFF), text = c(0xFF1C1C1E), hint = c(0xFF6B6B70), accent = c(0xFF6A4FE0), onAccent = c(0xFFFFFFFF),
-        border = c(0xCCFFFFFF), shadow = true, keyRadiusDp = 12f, keyGapDp = 5f, blurDp = 28, glass = true,
-        glows = listOf(Glow(c(0x88C0A8FF), 0.1f, 0.0f, 0.9f), Glow(c(0x66FFB8E8), 0.9f, 0.1f, 0.8f)),
-    ).let(ThemeColors::accessible)
-    val GLASS_SILVER = KeyboardTheme(
-        id = "builtin:glass-silver", name = "Glass silver", dark = false,
-        background = c(0x59E8E8EA), backgroundEnd = c(0xFFD6D7DB), key = c(0xF2FFFFFF), keyPressed = c(0xFFFFFFFF),
-        functionKey = c(0xA6FFFFFF), text = c(0xFF1C1C1E), hint = c(0xFF6B6B70), accent = c(0xFF0A84FF), onAccent = c(0xFFFFFFFF),
-        border = c(0xCCFFFFFF), shadow = true, keyRadiusDp = 12f, keyGapDp = 5f, blurDp = 28, glass = true,
-        glows = listOf(Glow(c(0x99FFFFFF), 0.5f, 0.0f, 1.0f)),
     ).let(ThemeColors::accessible)
     val GLASS_SMOKE = KeyboardTheme(
         id = "builtin:glass-smoke", name = "Glass smoke", dark = true,
@@ -873,20 +689,9 @@ object BuiltInThemes {
     val CHAMELEON_GLASS = chameleon("builtin:chameleon-glass", "Chameleon glass", AppTintStyle.GLASS)
     val CHAMELEON_FROST = chameleon("builtin:chameleon-frost", "Chameleon frost", AppTintStyle.FROST_LIGHT, radius = 12f)
     val CHAMELEON_SMOKE = chameleon("builtin:chameleon-smoke", "Chameleon smoke", AppTintStyle.FROST_DARK, radius = 12f)
-    val CHAMELEON_PRISM = chameleon("builtin:chameleon-prism", "Chameleon prism", AppTintStyle.CRYSTAL_LIGHT, radius = 12f)
-    val CHAMELEON_CRYSTAL = chameleon("builtin:chameleon-crystal", "Chameleon crystal", AppTintStyle.CRYSTAL_DARK, radius = 12f)
     val CHAMELEON_BLACK = chameleon("builtin:chameleon-black", "Chameleon black", AppTintStyle.BLACK, radius = 12f)
     val CHAMELEON_NEON = chameleon("builtin:chameleon-neon", "Chameleon neon", AppTintStyle.NEON, radius = 10f)
     val CHAMELEON_PASTEL = chameleon("builtin:chameleon-pastel", "Chameleon pastel", AppTintStyle.PASTEL, radius = 16f)
-    // Moving: drifting app-coloured glows, or a press effect in the app's colour.
-    val CHAMELEON_DRIFT = chameleon("builtin:chameleon-drift", "Chameleon drift", AppTintStyle.GLOW, driftSeconds = 50)
-    val CHAMELEON_RIPPLE = chameleon("builtin:chameleon-ripple", "Chameleon ripple", AppTintStyle.GLOW, effect = PressEffect.DROPLET)
-    val CHAMELEON_SPARKLE = chameleon("builtin:chameleon-sparkle", "Chameleon sparkle", AppTintStyle.DUO, effect = PressEffect.SPARKLE)
-    val CHAMELEON_INK = chameleon("builtin:chameleon-ink", "Chameleon ink", AppTintStyle.MIST, effect = PressEffect.INK)
-    val CHAMELEON_HALO = chameleon("builtin:chameleon-halo", "Chameleon halo", AppTintStyle.NEON, radius = 10f, effect = PressEffect.HALO)
-    val CHAMELEON_RUBBER = chameleon("builtin:chameleon-rubber", "Chameleon rubber", AppTintStyle.MIST, radius = 18f, effect = PressEffect.RUBBER)
-    val CHAMELEON_JELLY = chameleon("builtin:chameleon-jelly", "Chameleon jelly", AppTintStyle.PASTEL, radius = 20f, effect = PressEffect.JELLY)
-    val CHAMELEON_SQUISH = chameleon("builtin:chameleon-squish", "Chameleon squish", AppTintStyle.BLACK, radius = 16f, effect = PressEffect.SQUISH)
 
     // ---------------------------------------------------------------- key press effects (dynamic), 2026-11-21
     val NEON_HALO = KeyboardTheme(
@@ -947,33 +752,12 @@ object BuiltInThemes {
         border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
         glows = listOf(Glow(c(0x4DFF7FAE), 0.85f, -0.05f, 0.75f), Glow(c(0x339B6BFF), 0.05f, 1.05f, 0.55f)),
     )
-    val EMERALD_MIST = KeyboardTheme(
-        id = "builtin:emerald-mist", name = "Emerald mist", dark = true,
-        background = c(0xFF06160F), backgroundEnd = c(0xFF0A2016), key = c(0x1AFFFFFF), keyPressed = c(0x3DFFFFFF),
-        functionKey = c(0x0FFFFFFF), text = c(0xFFEAFFF4), hint = c(0xFFA8D9BF), accent = c(0xFF5BE3A2), onAccent = c(0xFF032617),
-        border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
-        glows = listOf(Glow(c(0x4D2FD08A), 0.3f, 1.1f, 0.85f), Glow(c(0x2E7FE0C0), 0.9f, -0.05f, 0.5f)),
-    )
     val AMBER_HEARTH = KeyboardTheme(
         id = "builtin:amber-hearth", name = "Amber hearth", dark = true,
         background = c(0xFF17100A), backgroundEnd = c(0xFF21160D), key = c(0x1FFFFFFF), keyPressed = c(0x40FFFFFF),
         functionKey = c(0x12FFFFFF), text = c(0xFFFFF4E8), hint = c(0xFFE4C6A6), accent = c(0xFFFFB866), onAccent = c(0xFF3A1F00),
         border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
         glows = listOf(Glow(c(0x4DFF9F43), 0.5f, 1.15f, 0.85f), Glow(c(0x26FF6B4A), 0.05f, -0.05f, 0.5f)),
-    )
-    val OCEAN_DEPTH = KeyboardTheme(
-        id = "builtin:ocean-depth", name = "Ocean depth", dark = true,
-        background = c(0xFF041420), backgroundEnd = c(0xFF06101A), key = c(0x1AFFFFFF), keyPressed = c(0x3DFFFFFF),
-        functionKey = c(0x0FFFFFFF), text = c(0xFFE6F8FF), hint = c(0xFF9CCFE3), accent = c(0xFF5FD4F5), onAccent = c(0xFF002A38),
-        border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
-        glows = listOf(Glow(c(0x4D2EC4E6), 0.6f, -0.1f, 0.85f), Glow(c(0x262E6BE6), 0f, 0.9f, 0.5f)),
-    )
-    val LAVENDER_HAZE = KeyboardTheme(
-        id = "builtin:lavender-haze", name = "Lavender haze", dark = true,
-        background = c(0xFF16122A), backgroundEnd = c(0xFF1F1938), key = c(0x1FFFFFFF), keyPressed = c(0x40FFFFFF),
-        functionKey = c(0x12FFFFFF), text = c(0xFFFFFFFF), hint = c(0xFFD4C8F5), accent = c(0xFFCBB8FF), onAccent = c(0xFF261655),
-        border = c(0x1AFFFFFF), shadow = false, keyRadiusDp = 14f,
-        glows = listOf(Glow(c(0x4DB79CFF), 0.5f, 1.1f, 0.85f), Glow(c(0x2EFF9CE0), 0.9f, 0f, 0.5f)),
     )
     /** Light ambient: soft pastel glows behind frosted keys. */
     val MORNING_MIST = KeyboardTheme(
@@ -1106,13 +890,6 @@ object BuiltInThemes {
         shadow = true, keyRadiusDp = 20f,
         pressEffect = PressEffect.JELLY, effectColor = c(0xFFB8C8FF),
     )
-    val GUM_DROP = KeyboardTheme(
-        id = "builtin:fx-gum-drop", name = "Gum drop", dark = true,
-        background = c(0xFF1C1020), key = c(0xFF341E3C), keyPressed = c(0xFF4A2C55), functionKey = c(0xFF28162E),
-        text = c(0xFFFBEFFF), hint = c(0xFFD2A9DC), accent = c(0xFFF08BD8), onAccent = c(0xFF3D0A33),
-        shadow = true, keyRadiusDp = 20f,
-        pressEffect = PressEffect.RUBBER, effectColor = c(0xFFFFB3EA),
-    )
     val LIME_JELLY = KeyboardTheme(
         id = "builtin:fx-lime-jelly", name = "Lime jelly", dark = true,
         background = c(0xFF101A0E), key = c(0xFF1F3119), keyPressed = c(0xFF2E4725), functionKey = c(0xFF182714),
@@ -1128,18 +905,6 @@ object BuiltInThemes {
         border = c(0xFF222222), shadow = false, keyRadiusDp = 16f,
         pressEffect = PressEffect.RUBBER, effectColor = c(0xFFFFB27A),
     )
-    val SOFT_SLATE = KeyboardTheme(
-        id = "builtin:fx-soft-slate", name = "Soft slate", dark = true,
-        background = c(0xFF1B1F26), key = c(0xFF2A303A), keyPressed = c(0xFF38404C), functionKey = c(0xFF222730),
-        text = c(0xFFE9EDF2), hint = c(0xFF98A2AF), accent = c(0xFFA6C8E0), onAccent = c(0xFF12283A),
-        shadow = true, keyRadiusDp = 18f,
-        pressEffect = PressEffect.SQUISH, effectColor = c(0xFFD0E4F2),
-    )
-    /** Nebula's glows with jelly keys. */
-    val BOUNCY_NEBULA = NEBULA.copy(
-        id = "builtin:fx-bouncy-nebula", name = "Bouncy nebula", keyRadiusDp = 18f,
-        pressEffect = PressEffect.JELLY, effectColor = c(0xFFD8C8FF),
-    )
     val MARSHMALLOW = KeyboardTheme(
         id = "builtin:fx-marshmallow", name = "Marshmallow", dark = false,
         background = c(0xFFF8F1EC), key = c(0xFFFFFFFF), keyPressed = c(0xFFF1E3DA), functionKey = c(0xFFF0E6E0),
@@ -1147,37 +912,11 @@ object BuiltInThemes {
         shadow = true, keyRadiusDp = 22f,
         pressEffect = PressEffect.SQUISH, effectColor = c(0xFFFFC4CF),
     )
-    val CLOUD_PUFF = KeyboardTheme(
-        id = "builtin:fx-cloud-puff", name = "Cloud puff", dark = false,
-        background = c(0xFFEAF2FC), key = c(0xFFFFFFFF), keyPressed = c(0xFFDCE8F7), functionKey = c(0xFFE1EBF8),
-        text = c(0xFF18263A), hint = c(0xFF6A7C94), accent = c(0xFF3F7CD6), onAccent = c(0xFFFFFFFF),
-        shadow = true, keyRadiusDp = 22f,
-        pressEffect = PressEffect.SQUISH, effectColor = c(0xFFBFD8FF),
-    )
-    val MOCHI = KeyboardTheme(
-        id = "builtin:fx-mochi", name = "Mochi", dark = false,
-        background = c(0xFFEEF2E4), key = c(0xFFFDFEF8), keyPressed = c(0xFFE1E9CF), functionKey = c(0xFFE4EAD6),
-        text = c(0xFF23301A), hint = c(0xFF6E7E5E), accent = c(0xFF5B7F3A), onAccent = c(0xFFFFFFFF),
-        shadow = true, keyRadiusDp = 24f,
-        pressEffect = PressEffect.RUBBER, effectColor = c(0xFFD6E8B8),
-    )
-    val PEACH_JELLY = KeyboardTheme(
-        id = "builtin:fx-peach-jelly", name = "Peach jelly", dark = false,
-        background = c(0xFFFDEDE4), key = c(0xFFFFFFFF), keyPressed = c(0xFFF8D9C9), functionKey = c(0xFFF7DFD2),
-        text = c(0xFF3B2620), hint = c(0xFFA07A6C), accent = c(0xFFC2533A), onAccent = c(0xFFFFFFFF),
-        shadow = true, keyRadiusDp = 22f,
-        pressEffect = PressEffect.JELLY, effectColor = c(0xFFFFC9AE),
-    )
-
     // Glow backgrounds with a press effect on top.
     val GALAXY_SPARKLE = NEBULA.copy(id = "builtin:fx-galaxy-sparkle", name = "Galaxy sparkle", pressEffect = PressEffect.SPARKLE, effectColor = c(0xFFFFF0C8))
     val LAGOON_RIPPLE = BIOLUMINESCENCE.copy(id = "builtin:fx-lagoon-ripple", name = "Lagoon ripple", pressEffect = PressEffect.DROPLET, effectColor = c(0xFF7FF5DD))
     val ROSE_HEARTS = ROSE_QUARTZ.copy(id = "builtin:fx-rose-hearts", name = "Rose hearts", pressEffect = PressEffect.HEARTS, effectColor = c(0xFFFFA8C8))
     /** Drifting aurora glows and a light trail as you type. */
-    val LIVING_AURORA = NORTHERN_LIGHTS.copy(
-        id = "builtin:live-living-aurora", name = "Living aurora",
-        live = LiveStyle.Drift(periodSeconds = 56), pressEffect = PressEffect.TRAIL, effectColor = c(0xFF9FF7CF),
-    )
 
     // ---------------------------------------------------------------- more time of day and drift, 2026-11-21
     private val CYCLE_DAY = KeyboardTheme(
@@ -1210,51 +949,37 @@ object BuiltInThemes {
         ),
     )
     val EMBER_DRIFT = AMBER_HEARTH.copy(id = "builtin:live-ember-drift", name = "Ember drift", live = LiveStyle.Drift(periodSeconds = 50))
-    val LAVENDER_DRIFT = LAVENDER_HAZE.copy(id = "builtin:live-lavender-drift", name = "Lavender drift", live = LiveStyle.Drift(periodSeconds = 54))
-
-    /** The original gallery, before the grouped sets below. Nokshi's own themes first. */
     val classic: List<KeyboardTheme> = listOf(
         NOKSHI_BLACK, NOKSHI_KANTHA,
         LIGHT, DARK, AMOLED, MATERIAL_YOU_LIGHT, MATERIAL_YOU_DARK,
-        CLOUD, POLAR, PEACH, CORAL, SKY, LAVENDER, MINT, PISTACHIO, MATCHA, VANILLA, HONEY, SAND,
-        SAKURA, ROSE_GOLD, LAGOON, SEAFOAM, SUNRISE, PAPER, FJORD, MINIMAL, SLATE,
-        TANGERINE, LEMONADE, BUBBLEGUM, AZURE, CANDY,
-        OLIVE_NIGHT, MISTY_BLUE, ARCTIC_NIGHT, STORM, MOONLIGHT, SAGE_NIGHT, PERIWINKLE,
-        GRAPHITE, LILAC_DUSK, BERRY, DUSK_ROSE, DEEP_SEA, MIDNIGHT, MOCHA, EMBER, MOSS, FROST, OCEAN, FOREST,
+        CLOUD, PEACH, SKY, LAVENDER, MINT, MATCHA, VANILLA, SAKURA, LAGOON, SUNRISE, PAPER, FJORD, MINIMAL, TANGERINE, LEMONADE, BUBBLEGUM, AZURE, CANDY,
+        OLIVE_NIGHT, ARCTIC_NIGHT, MOONLIGHT, PERIWINKLE,
+        GRAPHITE, LILAC_DUSK, BERRY, DEEP_SEA, MIDNIGHT, MOCHA, EMBER, OCEAN, FOREST,
         GRAPE, EMERALD, SAPPHIRE, RUBY, TEAL, LIME, MANGO,
-        TWILIGHT, COSMIC, AURORA, SUNSET, GLASS, NEON, HIGH_CONTRAST,
+        TWILIGHT, AURORA, SUNSET, NEON, HIGH_CONTRAST,
     )
-    val coolDark: List<KeyboardTheme> = listOf(OBSIDIAN, GLACIER, INDIGO_INK, BLUE_STEEL, NORDIC_PINE, DEEP_SPACE)
+    val coolDark: List<KeyboardTheme> = listOf(OBSIDIAN, GLACIER, INDIGO_INK, DEEP_SPACE)
     /** Themes that take the colour of the app being typed in. */
     val chameleon: List<KeyboardTheme> = listOf(
         CHAMELEON, CHAMELEON_MIST, CHAMELEON_DUO, CHAMELEON_SPOTLIGHT, CHAMELEON_GLASS,
         CHAMELEON_BLACK, CHAMELEON_NEON,
         CHAMELEON_LIGHT, CHAMELEON_PASTEL,
-        CHAMELEON_FROST, CHAMELEON_PRISM, CHAMELEON_SMOKE, CHAMELEON_CRYSTAL,
-        CHAMELEON_DRIFT, CHAMELEON_RIPPLE, CHAMELEON_SPARKLE, CHAMELEON_INK, CHAMELEON_HALO, CHAMELEON_RUBBER, CHAMELEON_JELLY, CHAMELEON_SQUISH,
-    )
+        CHAMELEON_FROST, CHAMELEON_SMOKE, )
     val ambient: List<KeyboardTheme> = listOf(
-        NEBULA, BIOLUMINESCENCE, MOON_HALO, NORTHERN_LIGHTS, DUSK_HAZE,
-        SAPPHIRE_GLOW, ROSE_QUARTZ, EMERALD_MIST, AMBER_HEARTH, OCEAN_DEPTH, LAVENDER_HAZE,
+        NEBULA, BIOLUMINESCENCE, NORTHERN_LIGHTS, SAPPHIRE_GLOW, ROSE_QUARTZ, AMBER_HEARTH,
         MORNING_MIST, PETAL, MINT_BREEZE, PEACH_HAZE,
         BLUE_SPOTLIGHT, VIOLET_SPOTLIGHT, TEAL_SPOTLIGHT, SUNBEAM,
     )
     /** Themes in the style of the iPhone keyboard. */
     val iphone: List<KeyboardTheme> = listOf(
-        IOS_LIGHT, IOS_DARK, IOS_GRAPHITE, IOS_MIDNIGHT, IOS_FROSTED, IOS_PINK, IOS_GREEN,
-        CRYSTAL_CLEAR, CRYSTAL_NIGHT, CRYSTAL_BLUE, CRYSTAL_ROSE, CRYSTAL_MINT, CRYSTAL_SUNSET,
-        CRYSTAL_LAVENDER, CRYSTAL_GRAPHITE, CRYSTAL_OCEAN, CRYSTAL_PEACH, CRYSTAL_AURORA,
-        IOS26_GLASS, GLASS_LEMON, GLASS_SKY, GLASS_BLUSH, GLASS_MINT, GLASS_LILAC, GLASS_SILVER, GLASS_SMOKE, GLASS_DUSK,
+        IOS_LIGHT, IOS_DARK, IOS_GRAPHITE, IOS_FROSTED, IOS_PINK, CRYSTAL_CLEAR, CRYSTAL_NIGHT, CRYSTAL_BLUE, CRYSTAL_ROSE, CRYSTAL_MINT, CRYSTAL_SUNSET,
+        CRYSTAL_LAVENDER, CRYSTAL_GRAPHITE, IOS26_GLASS, GLASS_LEMON, GLASS_BLUSH, GLASS_MINT, GLASS_SMOKE, GLASS_DUSK,
     )
     val dynamicThemes: List<KeyboardTheme> = listOf(
         NEON_HALO, STARDUST, FIREFLIES, BACKLIT, TEAL_INK, FLOAT,
         BOUNCE, GLASS_SHEEN, TWINKLE, RAINDROP, HEARTBEAT, NEON_LINE,
-        RUBBER, GUMMY, JELLY, BLUEBERRY, GUM_DROP, LIME_JELLY, RUBBER_BLACK, SOFT_SLATE, BOUNCY_NEBULA,
-        MARSHMALLOW, CLOUD_PUFF, MOCHI, PEACH_JELLY,
-        GALAXY_SPARKLE, LAGOON_RIPPLE, ROSE_HEARTS, LIVING_AURORA,
-        DAY_AND_NIGHT, NIGHT_SHIFT, TWILIGHT_CYCLE,
-        AURORA_DRIFT, NEBULA_DRIFT, TIDE_DRIFT, EMBER_DRIFT, LAVENDER_DRIFT,
-    )
+        RUBBER, GUMMY, JELLY, BLUEBERRY, LIME_JELLY, RUBBER_BLACK, MARSHMALLOW, GALAXY_SPARKLE, LAGOON_RIPPLE, ROSE_HEARTS, DAY_AND_NIGHT, NIGHT_SHIFT, TWILIGHT_CYCLE,
+        AURORA_DRIFT, NEBULA_DRIFT, EMBER_DRIFT, )
 
     /** Every built-in theme except the festival ones. */
     /**
@@ -1283,38 +1008,20 @@ object BuiltInThemes {
     }
     /** The best-loved classic themes as frosted glass. */
     val classicGlass: List<KeyboardTheme> = listOf(
-        LIGHT, DARK, AMOLED, CLOUD, SKY, MINT, LAVENDER, PEACH, SAKURA, ROSE_GOLD, LAGOON,
-        OLIVE_NIGHT, MISTY_BLUE, ARCTIC_NIGHT, MIDNIGHT, MOCHA, GRAPHITE, EMERALD, SAPPHIRE, RUBY, GRAPE,
+        LIGHT, DARK, AMOLED, CLOUD, SKY, MINT, LAVENDER, PEACH, SAKURA, LAGOON,
+        OLIVE_NIGHT, ARCTIC_NIGHT, MIDNIGHT, MOCHA, GRAPHITE, EMERALD, SAPPHIRE, RUBY, GRAPE,
     ).map(::glassOf)
     // ---------------------------------------------------------------- Orbit Board (v1.0.3)
-    // The 15 presets of Orbit Board (fahitakrim/Orbit-Board, Apache 2.0 — LICENSE.md verified
-    // at build time; only the colour values are ported, no Orbit code). Each theme appears
-    // once: "Deep Sea", "Emerald" and "Cotton Candy" already exist in Jolpai with different
-    // colours, so the Orbit ones carry "(Orbit)" in the name. "Dynamic System" is the
-    // wallpaper-colour theme Jolpai already ships as Material You; "Dynamic Nothing" is the
-    // Nothing palette with wallpaper colours. Default stays builtin:nokshi-black.
+    // Orbit Board's presets (fahitakrim/Orbit-Board, Apache 2.0 — LICENSE.md verified
+    // at build time; only the colour values are ported, no Orbit code). v3.0.0 keeps 4 of
+    // the 15: the rest were near-duplicates of themes Jolpai already ships ("Deep Sea",
+    // "Emerald" and "Cotton Candy" already exist with different colours; "Dynamic System"
+    // is the wallpaper-colour theme Jolpai already ships as Material You). Default stays
+    // builtin:nokshi-black.
     val ORBIT = KeyboardTheme(
         id = "builtin:orbit", name = "Orbit", dark = true,
         background = c(0xFF000000), key = c(0xFF1C1D20), keyPressed = c(0xFF2B2D31), functionKey = c(0xFF121212),
         text = c(0xFFFFFFFF), hint = c(0xFFEAE6E1), accent = c(0xFFE2B438), onAccent = c(0xFF121212),
-        shadow = false, keyRadiusDp = 8f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_NOTHING_DARK = KeyboardTheme(
-        id = "builtin:orbit-nothing-dark", name = "Nothing Dark", dark = true,
-        background = c(0xFF000000), key = c(0xFF1B1A1F), keyPressed = c(0xFF49454F), functionKey = c(0xFF0D0C11),
-        text = c(0xFFE6E1E5), hint = c(0xFFCAC4D0), accent = c(0xFFD71921), onAccent = c(0xFFF1F1F1),
-        shadow = false, keyRadiusDp = 8f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_NOTHING_LIGHT = KeyboardTheme(
-        id = "builtin:orbit-nothing-light", name = "Nothing Light", dark = false,
-        background = c(0xFFFFFBFE), key = c(0xFFFFFFFF), keyPressed = c(0xFFD5D5D5), functionKey = c(0xFFD5D5D5),
-        text = c(0xFF1C1B1F), hint = c(0xFF49454F), accent = c(0xFFD71921), onAccent = c(0xFFFFFFFF),
-        shadow = false, keyRadiusDp = 8f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_AMOLED_NOTHING = KeyboardTheme(
-        id = "builtin:orbit-amoled-nothing", name = "AMOLED Nothing", dark = true,
-        background = c(0xFF000000), key = c(0xFF151419), keyPressed = c(0xFF1B1A1F), functionKey = c(0xFF0D0C11),
-        text = c(0xFFE6E1E5), hint = c(0xFFCAC4D0), accent = c(0xFFD0BCFF), onAccent = c(0xFF381E72),
         shadow = false, keyRadiusDp = 8f,
     ).let(ThemeColors::accessible)
     val ORBIT_AMOLED_DARK_PURPLE = KeyboardTheme(
@@ -1322,42 +1029,6 @@ object BuiltInThemes {
         background = c(0xFF000000), key = c(0xFF1E1A24), keyPressed = c(0xFF4F378B), functionKey = c(0xFF000000),
         text = c(0xFFE6E1E5), hint = c(0xFFCCC2DC), accent = c(0xFFD0BCFF), onAccent = c(0xFF381E72),
         shadow = false, keyRadiusDp = 8f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_CLASSIC_MATERIAL_DARK = KeyboardTheme(
-        id = "builtin:orbit-classic-material-dark", name = "Classic Material Dark", dark = true,
-        background = c(0xFF21272B), key = c(0xFF263238), keyPressed = c(0xFF34434B), functionKey = c(0xFF1B2126),
-        text = c(0xFFFFFFFF), hint = c(0xFFBEC9C7), accent = c(0xFF80CBC4), onAccent = c(0xFF00332F),
-        shadow = false, keyRadiusDp = 8f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_CLASSIC_MATERIAL_LIGHT = KeyboardTheme(
-        id = "builtin:orbit-classic-material-light", name = "Classic Material Light", dark = false,
-        background = c(0xFFE4E7E9), key = c(0xFFECEFF1), keyPressed = c(0xFFCCE8E4), functionKey = c(0xFFDAE5E2),
-        text = c(0xFF191C1C), hint = c(0xFF3F4947), accent = c(0xFF4DB6AC), onAccent = c(0xFF00201D),
-        shadow = false, keyRadiusDp = 8f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_COTTON_CANDY = KeyboardTheme(
-        id = "builtin:orbit-cotton-candy", name = "Cotton Candy (Orbit)", dark = false,
-        background = c(0xFFFFECF9), key = c(0xFFFFFFFF), keyPressed = c(0xFFFFA5F5), functionKey = c(0xFFF2DDEB),
-        text = c(0xFF21191F), hint = c(0xFF51434E), accent = c(0xFFEC5EB4), onAccent = c(0xFF2E001F),
-        shadow = false, keyRadiusDp = 12f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_DEEP_SEA = KeyboardTheme(
-        id = "builtin:orbit-deep-sea", name = "Deep Sea (Orbit)", dark = true,
-        background = c(0xFF12132D), key = c(0xFF1E2038), keyPressed = c(0xFF2A2D55), functionKey = c(0xFF12132A),
-        text = c(0xFFE3E1EC), hint = c(0xFFC5C5DA), accent = c(0xFFBEC2FF), onAccent = c(0xFF000CA5),
-        shadow = false, keyRadiusDp = 12f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_EMERALD = KeyboardTheme(
-        id = "builtin:orbit-emerald", name = "Emerald (Orbit)", dark = true,
-        background = c(0xFF0D1A0B), key = c(0xFF1A2217), keyPressed = c(0xFF242C21), functionKey = c(0xFF161E13),
-        text = c(0xFFDCE5D5), hint = c(0xFFBCCBB4), accent = c(0xFF67FB59), onAccent = c(0xFF003A02),
-        shadow = false, keyRadiusDp = 12f,
-    ).let(ThemeColors::accessible)
-    val ORBIT_SNOWFALL = KeyboardTheme(
-        id = "builtin:orbit-snowfall", name = "Snowfall", dark = false,
-        background = c(0xFFF8F8F8), key = c(0xFFFFFFFF), keyPressed = c(0xFFE5E2E1), functionKey = c(0xFFE0E3E3),
-        text = c(0xFF000000), hint = c(0xFF212525), accent = c(0xFF212223), onAccent = c(0xFFFFFFFF),
-        border = c(0xFFE0E0E0), shadow = false, keyRadiusDp = 8f,
     ).let(ThemeColors::accessible)
     val ORBIT_STEEL_GREY = KeyboardTheme(
         id = "builtin:orbit-steel-grey", name = "Steel Grey", dark = false,
@@ -1372,16 +1043,11 @@ object BuiltInThemes {
         shadow = false, keyRadiusDp = 12f,
     ).let(ThemeColors::accessible)
     /** Wallpaper colours (Material You), like Orbit's DynamicSystem. */
-    val ORBIT_DYNAMIC_SYSTEM = MATERIAL_YOU_DARK.copy(id = "builtin:orbit-dynamic-system", name = "Dynamic System", dynamic = true)
-    /** Nothing Dark with wallpaper colours, like Orbit's DynamicNothing. */
-    val ORBIT_DYNAMIC_NOTHING = ORBIT_NOTHING_DARK.copy(id = "builtin:orbit-dynamic-nothing", name = "Dynamic Nothing", dynamic = true)
 
     val orbit: List<KeyboardTheme> = listOf(
-        ORBIT, ORBIT_NOTHING_DARK, ORBIT_NOTHING_LIGHT, ORBIT_AMOLED_NOTHING, ORBIT_AMOLED_DARK_PURPLE,
-        ORBIT_CLASSIC_MATERIAL_DARK, ORBIT_CLASSIC_MATERIAL_LIGHT, ORBIT_COTTON_CANDY, ORBIT_DEEP_SEA,
-        ORBIT_EMERALD, ORBIT_SNOWFALL, ORBIT_STEEL_GREY, ORBIT_SUNFLOWER,
-        ORBIT_DYNAMIC_SYSTEM, ORBIT_DYNAMIC_NOTHING,
-    )
+        ORBIT, ORBIT_AMOLED_DARK_PURPLE,
+        ORBIT_STEEL_GREY, ORBIT_SUNFLOWER,
+        )
 
     val all: List<KeyboardTheme> = classic + coolDark + chameleon + ambient + dynamicThemes + iphone + classicGlass + orbit
 
@@ -1482,11 +1148,85 @@ object BuiltInThemes {
         onAccent = c(0xFFEAE7E2), shadow = false, keyRadiusDp = 14f, keyGapDp = 7f, colorBlock = true,
     )
 
+    /**
+     * Themes removed in v3.0.0 (63 near-duplicates): the id each one falls back to, so a
+     * phone that had one keeps a close theme instead of jumping to Black. Anything not
+     * listed here falls back to [DEFAULT] (see ThemeRepository.resolve). Custom themes
+     * live in their own store and are never touched by this list.
+     */
+    val removedFallbacks: Map<String, String> = mapOf(
+        "builtin:blue-steel" to "builtin:obsidian",
+        "builtin:chameleon-crystal" to "builtin:chameleon-smoke",
+        "builtin:chameleon-drift" to "builtin:chameleon",
+        "builtin:chameleon-halo" to "builtin:chameleon",
+        "builtin:chameleon-ink" to "builtin:chameleon",
+        "builtin:chameleon-jelly" to "builtin:chameleon",
+        "builtin:chameleon-prism" to "builtin:chameleon-frost",
+        "builtin:chameleon-ripple" to "builtin:chameleon",
+        "builtin:chameleon-rubber" to "builtin:chameleon",
+        "builtin:chameleon-sparkle" to "builtin:chameleon",
+        "builtin:chameleon-squish" to "builtin:chameleon",
+        "builtin:coral" to "builtin:peach",
+        "builtin:cosmic" to "builtin:twilight",
+        "builtin:crystal-aurora" to "builtin:crystal-night",
+        "builtin:crystal-ocean" to "builtin:crystal-blue",
+        "builtin:crystal-peach" to "builtin:crystal-rose",
+        "builtin:dusk-haze" to "builtin:rose-quartz",
+        "builtin:dusk-rose" to "builtin:berry",
+        "builtin:emerald-mist" to "builtin:northern-lights",
+        "builtin:frost" to "builtin:midnight",
+        "builtin:fx-bouncy-nebula" to "builtin:nebula",
+        "builtin:fx-cloud-puff" to "builtin:fx-marshmallow",
+        "builtin:fx-gum-drop" to "builtin:fx-gummy",
+        "builtin:fx-mochi" to "builtin:fx-marshmallow",
+        "builtin:fx-peach-jelly" to "builtin:fx-marshmallow",
+        "builtin:fx-soft-slate" to "builtin:fx-rubber",
+        "builtin:glass" to "builtin:aurora",
+        "builtin:glass-lilac" to "builtin:glass-blush",
+        "builtin:glass-of-misty-blue" to "builtin:glass-of-arctic-night",
+        "builtin:glass-of-rose-gold" to "builtin:glass-of-sakura",
+        "builtin:glass-silver" to "builtin:ios26-glass",
+        "builtin:glass-sky" to "builtin:ios26-glass",
+        "builtin:honey" to "builtin:vanilla",
+        "builtin:ios-green" to "builtin:ios-dark",
+        "builtin:ios-midnight" to "builtin:ios-dark",
+        "builtin:lavender-haze" to "builtin:nebula",
+        "builtin:live-lavender-drift" to "builtin:live-nebula-drift",
+        "builtin:live-living-aurora" to "builtin:northern-lights",
+        "builtin:live-tide-drift" to "builtin:live-nebula-drift",
+        "builtin:misty-blue" to "builtin:arctic-night",
+        "builtin:moon-halo" to "builtin:nebula",
+        "builtin:moss" to "builtin:forest",
+        "builtin:nordic-pine" to "builtin:glacier",
+        "builtin:ocean-depth" to "builtin:sapphire-glow",
+        "builtin:orbit-amoled-nothing" to "builtin:amoled",
+        "builtin:orbit-classic-material-dark" to "builtin:dark",
+        "builtin:orbit-classic-material-light" to "builtin:light",
+        "builtin:orbit-cotton-candy" to "builtin:candy",
+        "builtin:orbit-deep-sea" to "builtin:deep-sea",
+        "builtin:orbit-dynamic-nothing" to "builtin:nokshi-black",
+        "builtin:orbit-dynamic-system" to "builtin:you-dark",
+        "builtin:orbit-emerald" to "builtin:emerald",
+        "builtin:orbit-nothing-dark" to "builtin:nokshi-black",
+        "builtin:orbit-nothing-light" to "builtin:light",
+        "builtin:orbit-snowfall" to "builtin:minimal",
+        "builtin:pistachio" to "builtin:matcha",
+        "builtin:polar" to "builtin:cloud",
+        "builtin:rose-gold" to "builtin:sakura",
+        "builtin:sage-night" to "builtin:arctic-night",
+        "builtin:sand" to "builtin:vanilla",
+        "builtin:seafoam" to "builtin:lagoon",
+        "builtin:slate" to "builtin:light",
+        "builtin:storm" to "builtin:obsidian",
+    )
+
     fun byId(id: String): KeyboardTheme? = all.firstOrNull { it.id == id } ?: festivals.firstOrNull { it.id == id }
         ?: winter.firstOrNull { it.id == id } ?: palestine.firstOrNull { it.id == id }
         // The preview's light Palestine variant became the single flag theme.
         ?: PALESTINE_FLAG.takeIf { id == "builtin:palestine-light" }
         ?: COLOR_BLOCK.takeIf { it.id == id }
+        // A theme removed in v3.0.0 falls back to the near theme it was cut for.
+        ?: removedFallbacks[id]?.let { byId(it) }
 
     /**
      * What the "System" theme (the default on a fresh install) draws: Material You in the phone's
