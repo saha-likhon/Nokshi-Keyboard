@@ -121,7 +121,9 @@ class EditorSession(
         val count = Deletion.lengthToDelete(textBeforeCursor(BACKSPACE_CONTEXT))
         if (count > 0) {
             ic.deleteSurroundingText(count, 0)
-            before.replace(count, "", stillComposing = false)
+            // A backspace deletes and commits nothing else, so the copy can be
+            // kept even inside a composing word (see CursorText.delete).
+            before.delete(count)
         } else {
             // Nothing we can see before the cursor: let the app handle a real key press
             // (e.g. removing a chip in a recipient field, or fields that hide their text).
