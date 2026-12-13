@@ -66,12 +66,16 @@ jobs:
       # Release APK, unsigned: no keystore is present in CI, so the
       # release signing config is not applied and assembleRelease
       # produces an unsigned APK for the earlier Muse to sign.
-      # The release AAR metadata check must run first: on a clean
-      # build, :voice-input:bundleReleaseLocalLintAar otherwise fails
-      # because its checkReleaseAarMetadata output directory does not
-      # exist yet (run #221).
+      # On a clean build, :voice-input:bundleReleaseLocalLintAar fails
+      # validation because its checkReleaseAarMetadata output
+      # directory does not exist yet (runs #221-#222; the check task
+      # itself is SKIPPED on a clean runner, so requesting it first
+      # does not help). Creating the empty directory up front lets
+      # the validation pass.
       - name: Build unsigned release APK
-        run: ./gradlew :voice-input:checkReleaseAarMetadata :app-shell:assembleRelease --stacktrace
+        run: |
+          mkdir -p voice-input/build/intermediates/aar_metadata_check/release/checkReleaseAarMetadata
+          ./gradlew :app-shell:assembleRelease --stacktrace
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
