@@ -8,7 +8,7 @@
 A free, ad-free Bangla keyboard for Android. No account. Your typing stays on your phone.</p>
 
 <p align="center">
-  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.0"><img src="https://img.shields.io/badge/Download-APK%20v4.0.0-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download APK v4.0.0"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.1"><img src="https://img.shields.io/badge/Download-APK%20v4.0.1-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download APK v4.0.1"></a>
   <a href="https://nokshikeyboard.asf.sale/"><img src="https://img.shields.io/badge/Website-nokshikeyboard.asf.sale-174B36?style=for-the-badge" alt="Website"></a>
 </p>
 
@@ -25,7 +25,7 @@ A free, ad-free Bangla keyboard for Android. No account. Your typing stays on yo
 
 **Get it:** [GitHub Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest) · [BengalLaunch](https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd) · [itch.io](https://rakeshsahalikhon.itch.io/nokshi-keyboard) · [SourceForge](https://sourceforge.net/projects/nokshi-keyboard/)
 
-**New in v4.0.0:** বর্ণক্রমিক, জাতীয় 2018, আরবি হরকত, हिन्दी and اردو layouts; defaults Avro + জাতীয় + English (Sanskrit off by default); OTP suggestions; emoji/font/suggestion/language packs; downloadable Nepali, Chakma, Sylheti, German, Spanish, Portuguese, Chinese and Japanese packs; emoji size, custom font, spelling, prefix matching and smart ranking. See [CHANGELOG.md](CHANGELOG.md).  > **Signed APK note:** the v4.0.0 signed APK asset (`NokshiKeyboard-v4.0.0-arm64-v8a.apk`, following the v3.0.0 naming) is available in the [v4.0.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.0). Until it is attached, build #269 debug/unsigned artefacts are in Actions — do not install an unsigned APK as an update over a signed install.  **Community:** [Facebook Page](https://www.facebook.com/profile.php?id=61597336420119) · [Facebook Group](https://www.facebook.com/groups/3657172294461142) · [Telegram](https://t.me/nokshikeyboard)
+**New in v4.0.1:** বর্ণক্রমিক, জাতীয় 2018, আরবি হরকত, हिन्दी and اردو layouts; defaults Avro + জাতীয় + English (Sanskrit off by default); OTP suggestions; emoji/font/suggestion/language packs; downloadable Nepali, Chakma, Sylheti, German, Spanish, Portuguese, Chinese and Japanese packs; emoji size, custom font, spelling, prefix matching and smart ranking. See [CHANGELOG.md](CHANGELOG.md).  > **Signed APK note:** the v4.0.1 signed APK asset (`NokshiKeyboard-v4.0.1-arm64-v8a.apk`, following the v3.0.0 naming) is available in the [v4.0.1 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.1). Until it is attached, build #269 debug/unsigned artefacts are in Actions — do not install an unsigned APK as an update over a signed install.  **Community:** [Facebook Page](https://www.facebook.com/profile.php?id=61597336420119) · [Facebook Group](https://www.facebook.com/groups/3657172294461142) · [Telegram](https://t.me/nokshikeyboard)
 
 ---
 
@@ -296,7 +296,7 @@ Keep the lines you reuse under short `@tags`, search and pin what you copied, an
 | | |
 |---|---|
 | **Latest version** | **v3.0.0** (versionCode 11) — new ক-বোর্ড icon, 160 curated themes, size up to 180% |
-| **Download APK** | [**NokshiKeyboard-v4.0.0-arm64-v8a.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.0) — 38,802,887 bytes (~37 MB), for most phones |
+| **Download APK** | [**NokshiKeyboard-v4.0.1-arm64-v8a.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.1) — 38,802,887 bytes (~37 MB), for most phones |
 | **Release page** | [Nokshi Keyboard v3.0.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v3.0.0) |
 | **All versions** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
 | **Package** | `com.likhon.nokshikeyboard` |
