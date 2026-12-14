@@ -399,6 +399,9 @@ Everything in Nokshi Keyboard, in one place. The [Features](#features) section a
 | **প্রভাত Probhat** | Classic fixed Bangla layout; off by default, enable it in Settings |
 | **Gboard বাংলা (বাংলাদেশ)** | Alphabetical 5-row Bangla layout, added in v1.0.3; off by default, enable it in Settings |
 | **সংস্কৃত Sanskrit (Devanagari)** | Vowels on Shift, conjuncts on long-press, Devanagari digits |
+
+</details>
+
 ## ❓ FAQ — Bangla keyboard download and Avro keyboard questions
 
 <details>
@@ -743,6 +746,8 @@ Android 8.0 (Oreo) বা তার উপরের যেকোনো ভার
 
 <details>
 <summary><b>আপডেট করব কীভাবে?</b></summary>
+
+</details>
 
 ডাউনলোড: [সর্বশেষ রিলিজ](https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest) · ওয়েবসাইট: [nokshikeyboard.asf.sale](https://nokshikeyboard.asf.sale/) · টেলিগ্রাম: [t.me/nokshikeyboard](https://t.me/nokshikeyboard)
 
