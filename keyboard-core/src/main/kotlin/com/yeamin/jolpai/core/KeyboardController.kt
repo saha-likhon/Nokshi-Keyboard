@@ -356,7 +356,7 @@ class KeyboardController(
         // shares the National composer too.
         LayoutId.GBOARD to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }),
         // Sanskrit commits Devanagari directly; the phone's text shaper forms the conjuncts.
-        LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }),
+        LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.BORNOKROMIK to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }), LayoutId.NATIONAL_2018 to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }), LayoutId.HINDI to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.ARABIC_HARAKAT to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.URDU to SanskritProcessor({ settings.doubleSpacePeriod }),
     )
 
     private val processor: InputProcessor get() = processors.getValue(activeLayout)
@@ -1678,12 +1678,12 @@ class KeyboardController(
                 script = TypingScript.AVRO
                 prefix = processor.composition?.roman.orEmpty()
             }
-            LayoutId.NATIONAL, LayoutId.PROBHAT, LayoutId.GBOARD -> {
+            LayoutId.NATIONAL, LayoutId.PROBHAT, LayoutId.GBOARD, LayoutId.BORNOKROMIK, LayoutId.NATIONAL_2018 -> {
                 script = TypingScript.NATIONAL
                 prefix = WordContext.bangla(editor.textBeforeCursor(CONTEXT_CHARS)).current
             }
             // Sanskrit has no prediction model: predictive touch stays off (see [allowed]).
-            LayoutId.SANSKRIT -> {
+            LayoutId.SANSKRIT, LayoutId.HINDI, LayoutId.ARABIC_HARAKAT, LayoutId.URDU -> {
                 script = TypingScript.NATIONAL
                 prefix = ""
             }

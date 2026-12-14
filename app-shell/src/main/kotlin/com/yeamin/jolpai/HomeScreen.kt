@@ -505,5 +505,5 @@ fun layoutBadge(id: LayoutId): String = when (id) {
     LayoutId.NATIONAL -> "জা"
     LayoutId.PROBHAT -> "প্র"
     LayoutId.GBOARD -> "বা"
-    LayoutId.SANSKRIT -> "सं"
+    LayoutId.BORNOKROMIK -> "বর্ণ"; LayoutId.NATIONAL_2018 -> "জা১৮"; LayoutId.ARABIC_HARAKAT -> "ع"; LayoutId.HINDI -> "हि"; LayoutId.URDU -> "اُ"; LayoutId.SANSKRIT -> "सं"
 }

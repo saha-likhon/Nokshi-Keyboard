@@ -281,7 +281,7 @@ class MainActivity : ComponentActivity() {
                             onAppThemeMode = viewModel::setAppThemeMode,
                             onOpen = open,
                         )
-                        Destination.SEARCH -> SettingsSearchScreen(onOpen = open, onBack = back)
+                        Destination.PACKS -> PacksScreen(); Destination.SEARCH -> SettingsSearchScreen(onOpen = open, onBack = back)
                         Destination.LANGUAGES -> LanguagesScreen(viewModel, settings, back)
                         Destination.TYPING -> TypingScreen(viewModel, settings, back)
                         Destination.GESTURES -> GestureScreen(viewModel, settings, back)
@@ -503,7 +503,7 @@ internal val PageEasing = CubicBezierEasing(0.2f, 0.9f, 0.25f, 1f)
 enum class Destination {
     HOME, LANGUAGES, TYPING, GESTURES, SUGGESTIONS, DICTIONARY, THEMES, THEME_EDITOR, SIZE, KEY_FONT, SOUND,
     CLIPBOARD_SETTINGS, CLIPBOARD, SNIPPETS, TOOLBAR, VOICE, MEDIA, PRIVACY, BACKUP, ABOUT, TEST_FIELDS, STATS, QUICK_SETUP, REPORT_BUG,
-    LEARN_GESTURES, SEARCH, TUTORIAL, ALL_SETTINGS,
+    LEARN_GESTURES, SEARCH, TUTORIAL, ALL_SETTINGS, PACKS,
 }
 
 /** The tab root for a bottom-nav tab id. */

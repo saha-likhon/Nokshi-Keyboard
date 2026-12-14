@@ -24,8 +24,8 @@ android {
         applicationId = "com.likhon.nokshikeyboard"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "3.0.0"
+        versionCode = 12
+        versionName = "4.0.0"
     }
 
     signingConfigs {
