@@ -857,7 +857,20 @@ Found a bug, or want a layout or a theme? Contributions are welcome.
 - **Hind Siliguri** — the Bangla font used across the app, under the SIL Open Font License.
 - **KLIPY** — the built-in GIFs are powered by KLIPY.
 - **GIPHY** — optional GIPHY search works only with a key you add yourself in Settings → Media. No GIPHY key is built into the app.
-- **Avro phonetic rules** — the Avro transliteration scheme, as implemented in the open-source Avro phonetic layout data.
+- **Avro Phonetic rule table** — from [OpenBangla/rupantor-rs](https://github.com/OpenBangla/rupantor-rs) (MPL-2.0, unmodified).
+- **Bangla word list and Avro search patterns** — from [OpenBangla/upodesh](https://github.com/OpenBangla/upodesh) (MIT).
+- **Avro suffixes and Roman autocorrections** — from [OpenBangla/riti](https://github.com/OpenBangla/riti) (MPL-2.0, unmodified).
+- **English word list** — from AOSP LatinIME (Apache-2.0).
+- **Bangla word frequencies** — from [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (code MIT; counts from OpenSubtitles 2018, CC BY-SA 4.0).
+- **Bangla next-word lists** — counted from [Bangla Wikipedia](https://bn.wikipedia.org) (CC BY-SA 4.0), the [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/ben) (CC BY) and [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR).
+- **Bangla and Banglish next-word models** — trained on open corpora (Bangla: HPLT web text, YouTube and online comments, Common Voice, OpenSubtitles, Tatoeba, Wikipedia; Banglish: BanglaTLit, YouTube comments, BANTEN and other Mendeley comment sets). Bangla model CC BY-SA 4.0, Banglish model CC BY 4.0.
+- **English next-word model** — [youcoded/next-word-english](https://huggingface.co/youcoded/next-word-english) by Destin Moss via youcoded.ai (ODC-By 1.0 and CC BY 2.0 FR; built from FineWeb and Tatoeba sentences).
+- **Banglish spellings** — from [BanglaTLit](https://github.com/farhanishmam/BanglaTLit) (Fahim et al., 2024; MIT).
+- **Key fonts** — Hind Siliguri, Tiro Bangla, Galada, Atma, Baloo Da 2, Alkatra, Noto Serif Bengali, Poppins, Dancing Script and the other key fonts from Google Fonts, plus [Kalpurush](https://github.com/potasiyam/Kalpurush) and [Kalaa](https://github.com/danhhong/Kalaa); SIL Open Font License 1.1, except Satisfy and Permanent Marker (Apache-2.0).
+- **Emoji data** — Unicode Emoji and CLDR annotations (Unicode License V3).
+- **Icons** — Material Symbols by Google (Apache-2.0).
+
+MPL, CC BY-SA and OFL apply to those files only; the rest of the app is not affected.
 
 
 
