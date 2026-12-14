@@ -11,7 +11,7 @@ object Otp {
         if (KEYWORDS.none { lower.contains(it) }) return candidates.singleOrNull()
         return candidates.maxByOrNull { c -> if (c.length == 6) 2 else if (c.length == 4) 1 else 0 }
     }
-    fun suggestion(text: String?): List<String> = listOfNotNull(text?.let { extract(it) })
+    fun suggestion(text: String?): List<String> = listOfNotNull(text?.let { extract(it) }); fun extractForPaste(text: String?): String? { val t = text ?: return null; val lower = t.lowercase(); return if (KEYWORDS.any { lower.contains(it) }) extract(t) else null }
     fun isOtpField(hint: String?, inputType: Int): Boolean {
         val h = hint?.lowercase().orEmpty()
         return KEYWORDS.any { h.contains(it) } || inputType == 0x00000090
@@ -44,7 +44,7 @@ object FontPacks {
     fun forScript(script: String): List<FontPack> = ALL.filter { script in it.scripts }
 }
 
-object SuggestionPacks {
+object SuggestionPacks { val WORDS: List<String> by lazy { ALL.flatMap { it.items }.distinct() }
     val ALL = listOf(
         Pack("suggest-bangla-common", "Bangla common", "বাংলা সাধারণ", listOf("আমি", "তুমি", "আপনি", "ধন্যবাদ", "কেমন আছেন")),
         Pack("suggest-banglish", "Banglish", "বাংলিশ", listOf("ami", "tumi", "kemon acho", "dhonnobad", "bhalo")),
