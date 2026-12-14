@@ -53,7 +53,7 @@ class LayoutFactory(
                 LayoutId.NATIONAL -> national(shifted, field, enter)
                 LayoutId.PROBHAT -> probhat(shifted, field, enter)
                 LayoutId.GBOARD -> gboard(shifted, field, enter)
-                LayoutId.SANSKRIT -> sanskrit(shifted, field, enter)
+                LayoutId.SANSKRIT -> sanskrit(shifted, field, enter) LayoutId.BORNOKROMIK -> gboard(shifted, field, enter) LayoutId.NATIONAL_2018 -> national(shifted, field, enter) LayoutId.HINDI -> sanskrit(shifted, field, enter) LayoutId.ARABIC_HARAKAT -> arabicHarakat(shifted, field, enter) LayoutId.URDU -> urdu(shifted, field, enter)
             }
             KeyboardPage.SYMBOLS -> symbols(id, field, enter)
             KeyboardPage.SYMBOLS_MORE -> moreSymbols(id, field, enter)
@@ -227,7 +227,7 @@ class LayoutFactory(
         return KeyboardLayout(digits + rows.map { KeyRow(it) } + bottomRow(LayoutId.SANSKRIT, field, enter, "?१२३", KeyboardPage.SYMBOLS))
     }
 
-    // ---------------------------------------------------------------- Symbols
+    private fun arabicHarakat(shifted: Boolean, field: FieldInfo, enter: Key): KeyboardLayout = arabicScript(LayoutId.ARABIC_HARAKAT, shifted, field, enter, listOf(listOf("ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"), listOf("ش","س","ي","ب","ل","ا","ت","ن","م","ك"), listOf("ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ")), listOf(listOf("َ","ً","ُ","ٌ","ِ","ٍ","ْ","ّ","ٰ","ٓ","ٔ"), listOf("أ","إ","آ","ٱ","ؤ","ئ","ة","ى","لآ","لأ"), listOf("ٕ","ٖ","ٗ","٘","ٙ","ٚ","ٛ","ٜ","ٝ","ٞ"))) private fun urdu(shifted: Boolean, field: FieldInfo, enter: Key): KeyboardLayout = arabicScript(LayoutId.URDU, shifted, field, enter, listOf(listOf("ق","و","ع","ر","ت","ے","ء","ی","ہ","پ"), listOf("ا","س","د","ف","گ","ح","ج","ک","ل"), listOf("ز","ش","چ","ط","ب","ن","م","ں","۔")), listOf(listOf("ً","ُ","ِ","ّ","ْ","ٰ","ۂ","ۓ","ؤ","ئ"), listOf("آ","ص","ض","ث","ذ","خ","ژ","ڑ","ۃ"), listOf("ظ","غ","ۄ","ٹ","ڈ","ڑ","ں","ۓ","؟"))) private fun arabicScript(id: LayoutId, shifted: Boolean, field: FieldInfo, enter: Key, normal: List<List<String>>, shiftedRows: List<List<String>>): KeyboardLayout { val primary = if (shifted) shiftedRows else normal; val rows = primary.indices.map { r -> val keys = primary[r].map { label -> Key(label, KeyAction.Text(label)) }; if (r == primary.lastIndex) listOf(shiftKey()) + keys + deleteKey() else keys }; val digits = if (numberRow) listOf(KeyRow(DIGITS.map { textKey(it.toString(), listOf<String>()) })) else emptyList(); return KeyboardLayout(digits + rows.map { KeyRow(it) } + bottomRow(id, field, enter, "?123", KeyboardPage.SYMBOLS)) } // ---------------------------------------------------------------- Symbols
 
     private fun symbols(id: LayoutId, field: FieldInfo, enter: Key): KeyboardLayout {
         val bangla = id.isFixedBangla
