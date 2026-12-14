@@ -38,7 +38,7 @@
 | 😀 **Emoji, GIFs, stickers** | ✍️ **84 ready-made snippets** | ⌨️ **Size up to 180%** | 🔒 **Typing stays on your phone** |
 
 <p align="center">
-  <b><a href="https://saha-likhon.github.io/Nokshi-Keyboard/">🌐 Website</a></b> · <a href="#download">⬇️ Download</a> · <a href="#screenshots">📸 Screenshots</a> · <a href="#why">⭐ Why Nokshi</a> · <a href="#features">✨ Features</a> · <a href="#how-to-use">📖 How to use</a> · <a href="#whats-new">🆕 What's new</a> · <a href="#faq">❓ FAQ</a> · <a href="#build">🛠️ Build</a> · <a href="#bangla">বাংলা</a>
+  <b><a href="https://nokshikeyboard.asf.sale/">🌐 Website</a></b> · <a href="#download">⬇️ Download</a> · <a href="#screenshots">📸 Screenshots</a> · <a href="#why">⭐ Why Nokshi</a> · <a href="#features">✨ Features</a> · <a href="#how-to-use">📖 How to use</a> · <a href="#whats-new">🆕 What's new</a> · <a href="#faq">❓ FAQ</a> · <a href="#build">🛠️ Build</a> · <a href="#bangla">বাংলা</a>
 </p>
 
 <details>
