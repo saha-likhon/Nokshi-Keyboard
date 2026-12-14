@@ -114,52 +114,37 @@ Real screenshots, grouped by what you want to do. Tap any image to see it full s
 
 Setup is quick: turn Nokshi on, choose it, pick a style, then give it a try. **VEXON**, the friendly ghost, walks you through it in Bangla or English.
 
-<table align="center">
-<tr><td align="center"><img src="assets/screenshots/nokshi-01.png" width="220" alt="Nokshi Keyboard — Your typing stays on your phone"></td><td align="center"><img src="assets/screenshots/nokshi-04.png" width="220" alt="Nokshi Keyboard — Pick the style you like"></td><td align="center"><img src="assets/screenshots/nokshi-29.png" width="220" alt="Nokshi Keyboard — Nokshi is on"></td><td align="center"><img src="assets/screenshots/nokshi-15.png" width="220" alt="Nokshi Keyboard — Give it a try"></td></tr>
-<tr><td align="center"><img src="assets/screenshots/nokshi-23.png" width="220" alt="Nokshi Keyboard — Meet Vexon, your guide"></td><td align="center"><img src="assets/screenshots/nokshi-14.png" width="220" alt="Nokshi Keyboard — Five steps to get started"></td><td align="center"><img src="assets/screenshots/nokshi-22.png" width="220" alt="Nokshi Keyboard — Turn on, then choose Nokshi"></td><td align="center"><img src="assets/screenshots/nokshi-28.png" width="220" alt="Nokshi Keyboard — Every step has a shortcut"></td></tr>
-</table>
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-01.png" width="420" alt="Nokshi Keyboard — Your typing stays on your phone"></td><td align="center"><img src="assets/screenshots/nokshi-04.png" width="420" alt="Nokshi Keyboard — Pick the style you like"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-29.png" width="420" alt="Nokshi Keyboard — Nokshi is on"></td><td align="center"><img src="assets/screenshots/nokshi-15.png" width="420" alt="Nokshi Keyboard — Give it a try"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-23.png" width="420" alt="Nokshi Keyboard — Meet Vexon, your guide"></td><td align="center"><img src="assets/screenshots/nokshi-14.png" width="420" alt="Nokshi Keyboard — Five steps to get started"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-22.png" width="420" alt="Nokshi Keyboard — Turn on, then choose Nokshi"></td><td align="center"><img src="assets/screenshots/nokshi-28.png" width="420" alt="Nokshi Keyboard — Every step has a shortcut"></td></tr></table>
 
 ### ⌨️ Type Bangla your way
 
 Avro phonetic, Jatiya, Probhat and more — each layout has its own toggle, and the globe key switches between them. The whole app can be Bangla or English.
 
-<table align="center">
-<tr><td align="center"><img src="assets/screenshots/nokshi-16.png" width="220" alt="Nokshi Keyboard — The whole app, in Bangla"></td><td align="center"><img src="assets/screenshots/nokshi-02.png" width="220" alt="Nokshi Keyboard — Type how it sounds"></td><td align="center"><img src="assets/screenshots/nokshi-03.png" width="220" alt="Nokshi Keyboard — Your layout, your way"></td><td align="center"><img src="assets/screenshots/nokshi-17.png" width="220" alt="Nokshi Keyboard — Switch layouts on and off"></td></tr>
-<tr><td align="center"><img src="assets/screenshots/nokshi-24.png" width="220" alt="Nokshi Keyboard — Tap the globe to switch"></td></tr>
-</table>
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-16.png" width="420" alt="Nokshi Keyboard — The whole app, in Bangla"></td><td align="center"><img src="assets/screenshots/nokshi-02.png" width="420" alt="Nokshi Keyboard — Type how it sounds"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-03.png" width="420" alt="Nokshi Keyboard — Your layout, your way"></td><td align="center"><img src="assets/screenshots/nokshi-17.png" width="420" alt="Nokshi Keyboard — Switch layouts on and off"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-24.png" width="420" alt="Nokshi Keyboard — Tap the globe to switch"></td></tr></table>
 
 ### 💡 Smart suggestions
 
 Next-word, emoji and Banglish suggestions, with on-device AI that runs only on your phone — and you decide what is switched on.
 
-<table align="center">
-<tr><td align="center"><img src="assets/screenshots/nokshi-07.png" width="220" alt="Nokshi Keyboard — Smart suggestions, on-device"></td><td align="center"><img src="assets/screenshots/nokshi-20.png" width="220" alt="Nokshi Keyboard — Suggestions you control"></td><td align="center"><img src="assets/screenshots/nokshi-30.png" width="220" alt="Nokshi Keyboard — Bangla in English letters"></td></tr>
-</table>
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-07.png" width="420" alt="Nokshi Keyboard — Smart suggestions, on-device"></td><td align="center"><img src="assets/screenshots/nokshi-20.png" width="420" alt="Nokshi Keyboard — Suggestions you control"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-30.png" width="420" alt="Nokshi Keyboard — Bangla in English letters"></td></tr></table>
 
 ### 👆 Typing, gestures & more
 
 Hold a key for hidden letters like ঋ and ৎ, slide on the space bar to move the cursor, hold Enter for more, and (optionally) get prayer-time notifications.
 
-<table align="center">
-<tr><td align="center"><img src="assets/screenshots/nokshi-09.png" width="220" alt="Nokshi Keyboard — Typing, tuned to you"></td><td align="center"><img src="assets/screenshots/nokshi-10.png" width="220" alt="Nokshi Keyboard — Swipe gestures and hold time"></td><td align="center"><img src="assets/screenshots/nokshi-19.png" width="220" alt="Nokshi Keyboard — Hold Enter for more"></td><td align="center"><img src="assets/screenshots/nokshi-18.png" width="220" alt="Nokshi Keyboard — Prayer-time notifications"></td></tr>
-</table>
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-09.png" width="420" alt="Nokshi Keyboard — Typing, tuned to you"></td><td align="center"><img src="assets/screenshots/nokshi-10.png" width="420" alt="Nokshi Keyboard — Swipe gestures and hold time"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-19.png" width="420" alt="Nokshi Keyboard — Hold Enter for more"></td><td align="center"><img src="assets/screenshots/nokshi-18.png" width="420" alt="Nokshi Keyboard — Prayer-time notifications"></td></tr></table>
 
 ### 🎨 Themes
 
 From the essentials to Chameleon themes that take the colour of the app you are typing in — 160 curated themes in all.
 
-<table align="center">
-<tr><td align="center"><img src="assets/screenshots/nokshi-05.png" width="220" alt="Nokshi Keyboard — Themes for every mood"></td><td align="center"><img src="assets/screenshots/nokshi-06.png" width="220" alt="Nokshi Keyboard — Bright and colourful"></td><td align="center"><img src="assets/screenshots/nokshi-11.png" width="220" alt="Nokshi Keyboard — The essentials"></td><td align="center"><img src="assets/screenshots/nokshi-12.png" width="220" alt="Nokshi Keyboard — Chameleon themes"></td></tr>
-<tr><td align="center"><img src="assets/screenshots/nokshi-13.png" width="220" alt="Nokshi Keyboard — Black, light and frosted glass"></td><td align="center"><img src="assets/screenshots/nokshi-26.png" width="220" alt="Nokshi Keyboard — Themes that follow the clock"></td><td align="center"><img src="assets/screenshots/nokshi-27.png" width="220" alt="Nokshi Keyboard — See what's active"></td></tr>
-</table>
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-05.png" width="420" alt="Nokshi Keyboard — Themes for every mood"></td><td align="center"><img src="assets/screenshots/nokshi-06.png" width="420" alt="Nokshi Keyboard — Bright and colourful"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-11.png" width="420" alt="Nokshi Keyboard — The essentials"></td><td align="center"><img src="assets/screenshots/nokshi-12.png" width="420" alt="Nokshi Keyboard — Chameleon themes"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-13.png" width="420" alt="Nokshi Keyboard — Black, light and frosted glass"></td><td align="center"><img src="assets/screenshots/nokshi-26.png" width="420" alt="Nokshi Keyboard — Themes that follow the clock"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-27.png" width="420" alt="Nokshi Keyboard — See what's active"></td></tr></table>
 
 ### 📋 Snippets & clipboard
 
 Keep the lines you reuse under short `@tags`, search and pin what you copied, and choose how long copies stay.
 
-<table align="center">
-<tr><td align="center"><img src="assets/screenshots/nokshi-25.png" width="220" alt="Nokshi Keyboard — Snippets with short tags"></td><td align="center"><img src="assets/screenshots/nokshi-08.png" width="220" alt="Nokshi Keyboard — Clipboard and snippets"></td><td align="center"><img src="assets/screenshots/nokshi-21.png" width="220" alt="Nokshi Keyboard — Choose how long copies stay"></td></tr>
-</table>
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-25.png" width="420" alt="Nokshi Keyboard — Snippets with short tags"></td><td align="center"><img src="assets/screenshots/nokshi-08.png" width="420" alt="Nokshi Keyboard — Clipboard and snippets"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-21.png" width="420" alt="Nokshi Keyboard — Choose how long copies stay"></td></tr></table>
 
 
 <a id="story"></a>
@@ -952,9 +937,7 @@ Bangla keyboard, Bengali keyboard, Bangla keyboard for Android, Avro keyboard, A
 
 ## 📸 স্ক্রিনশট
 
-<table align="center">
-<tr><td align="center"><img src="assets/screenshots/nokshi-02.png" width="200" alt="Nokshi Keyboard — Type how it sounds"></td><td align="center"><img src="assets/screenshots/nokshi-05.png" width="200" alt="Nokshi Keyboard — Themes for every mood"></td><td align="center"><img src="assets/screenshots/nokshi-07.png" width="200" alt="Nokshi Keyboard — Smart suggestions, on-device"></td><td align="center"><img src="assets/screenshots/nokshi-08.png" width="200" alt="Nokshi Keyboard — Clipboard and snippets"></td></tr>
-</table>
+<table align="center"><tr><td align="center"><img src="assets/screenshots/nokshi-02.png" width="420" alt="Nokshi Keyboard — Type how it sounds"></td><td align="center"><img src="assets/screenshots/nokshi-05.png" width="420" alt="Nokshi Keyboard — Themes for every mood"></td></tr><tr><td align="center"><img src="assets/screenshots/nokshi-07.png" width="420" alt="Nokshi Keyboard — Smart suggestions, on-device"></td><td align="center"><img src="assets/screenshots/nokshi-08.png" width="420" alt="Nokshi Keyboard — Clipboard and snippets"></td></tr></table>
 
 আরও স্ক্রিনশট [উপরে](#screenshots) দেখুন।
 
