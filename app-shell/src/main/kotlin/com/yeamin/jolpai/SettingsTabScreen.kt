@@ -185,8 +185,8 @@ fun AllSettingsScreen(
                 UiR.drawable.ms_shield,
             ) { onOpen(Destination.PRIVACY) }
             SettingsItem(
-                tr("About", "অ্যাপ সম্পর্কে"),
-                tr("Version, open-source credits", "ভার্সন, ওপেন-সোর্স কৃতজ্ঞতা"),
+                tr("About & community", "অ্যাপ সম্পর্কে ও কমিউনিটি"),
+                tr("Version, changelog, Page, Group, Telegram, website", "ভার্সন, চেঞ্জলগ, পেজ, গ্রুপ, টেলিগ্রাম, ওয়েবসাইট"),
                 UiR.drawable.ms_info,
             ) { onOpen(Destination.ABOUT) }
             SettingsItem(
