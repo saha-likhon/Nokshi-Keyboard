@@ -19,7 +19,7 @@ object Otp {
 
 data class Pack(val id: String, val title: String, val titleBn: String, val items: List<String>, val bundled: Boolean = true)
 
-object DownloadablePacks { data class Manifest(val packId: String, val version: Int, val url: String, val sha256: String); val ALL = listOf<Manifest>(); fun byId(id: String) = ALL.firstOrNull { it.packId == id } }; object EmojiPacks {
+object DownloadablePacks { data class Manifest(val packId: String, val version: Int, val url: String, val sha256: String); val ALL = listOf(Manifest("lang-nepali",1,"packs-v4/lang-nepali.zip",""),Manifest("lang-chakma",1,"packs-v4/lang-chakma.zip",""),Manifest("lang-sylheti",1,"packs-v4/lang-sylheti.zip",""),Manifest("lang-german",1,"packs-v4/lang-german.zip",""),Manifest("lang-spanish",1,"packs-v4/lang-spanish.zip",""),Manifest("lang-portuguese",1,"packs-v4/lang-portuguese.zip",""),Manifest("lang-chinese",1,"packs-v4/lang-chinese.zip",""),Manifest("lang-japanese",1,"packs-v4/lang-japanese.zip","")); fun byId(id: String) = ALL.firstOrNull { it.packId == id } }; object EmojiPacks {
     }; object EmojiPacks { val ALL = listOf(
         Pack("emoji-faces", "Faces", "মুখ", listOf("😀", "😂", "🥰", "😍", "🤔", "😴", "🥺", "😎")),
         Pack("emoji-bangla", "Bangla life", "বাংলা জীবন", listOf("🇧🇩", "🌧️", "🍵", "🍚", "🐟", "🚲", "🛺", "🌺")),
