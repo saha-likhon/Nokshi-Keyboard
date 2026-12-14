@@ -251,22 +251,22 @@ enum class LayoutId(
      */
     GBOARD("bn-gboard", "বাংলা (বাংলাদেশ)", "বাংলা"),
 
-    /** Sanskrit (সংস্কৃত) in Devanagari: a fixed layout like জাতীয়, with its own key map. */
+    BORNOKROMIK("bn-bornokromik", "বাংলা (বর্ণক্রমিক)", "বর্ণক্রমিক"), NATIONAL_2018("bn-national-2018", "বাংলা (জাতীয় ২০১৮)", "জাতীয় ২০১৮"), ARABIC_HARAKAT("ar-harakat", "আরবি (হরকত)", "আরবি"), HINDI("hi-devanagari", "हिन्दी", "हिन्दी"), URDU("ur", "اردو", "اردو"), /** Sanskrit (সংস্কৃত) in Devanagari: a fixed layout like জাতীয়, with its own key map. */
     SANSKRIT("sa-devanagari", "সংস্কৃত", "সংস্কৃত");
 
     /** Shown faintly on the space bar, like Ridmik: "English", "অভ্র", "জাতীয়". */
     val spaceLabel: String get() = if (this == ENGLISH) displayName else shortLabel
 
     /** A fixed Bangla layout (each key types a Bangla letter): Bangla symbol pages, digits and labels. */
-    val isFixedBangla: Boolean get() = this == NATIONAL || this == PROBHAT || this == GBOARD
+    val isFixedBangla: Boolean get() = this == NATIONAL || this == PROBHAT || this == GBOARD || this == BORNOKROMIK || this == NATIONAL_2018
 
     /** A fixed Indic layout (Bangla or Sanskrit): its own symbol pages, digits and labels. */
-    val isFixedIndic: Boolean get() = isFixedBangla || this == SANSKRIT
+    val isFixedIndic: Boolean get() = isFixedBangla || this == SANSKRIT || this == HINDI
 
     companion object {
         fun fromStorageKey(key: String?): LayoutId? = entries.firstOrNull { it.storageKey == key }
 
         /** On for a fresh install. Probhat is one switch away in Languages & layouts. */
-        val DEFAULT_ENABLED: List<LayoutId> = listOf(ENGLISH, AVRO, NATIONAL, SANSKRIT)
+        val DEFAULT_ENABLED: List<LayoutId> = listOf(AVRO, NATIONAL, ENGLISH)
     }
 }
