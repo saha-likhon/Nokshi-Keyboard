@@ -42,7 +42,7 @@ object FontPacks {
     fun forScript(script: String): List<FontPack> = ALL.filter { script in it.scripts }
 }
 
-object SuggestionPacks {
+object LanguagePacks { data class LanguagePack(val id: String, val title: String, val titleBn: String, val layouts: List<String>, val suggestionPack: String, val fontPack: String); val ALL = listOf(LanguagePack("lang-bangla", "Bangla", "বাংলা", listOf("bn-avro", "bn-national", "bn-bornokromik", "bn-national-2018", "bn-probhat", "bn-gboard"), "suggest-bangla-common", "font-noto-bangla"), LanguagePack("lang-english", "English", "ইংরেজি", listOf("en-qwerty"), "suggest-english", "font-system"), LanguagePack("lang-arabic", "Arabic", "আরবি", listOf("ar-harakat"), "suggest-arabic", "font-noto-arabic"), LanguagePack("lang-hindi", "Hindi", "হিন্দি", listOf("hi-devanagari"), "suggest-hindi", "font-noto-devanagari"), LanguagePack("lang-urdu", "Urdu", "উর্দু", listOf("ur"), "suggest-urdu", "font-noto-arabic"), LanguagePack("lang-sanskrit", "Sanskrit", "সংস্কৃত", listOf("sa-devanagari"), "suggest-hindi", "font-noto-devanagari")); fun byId(id: String): LanguagePack? = ALL.firstOrNull { it.id == id } }; object SuggestionPacks {
     val ALL = listOf(
         Pack("suggest-bangla-common", "Bangla common", "বাংলা সাধারণ", listOf("আমি", "তুমি", "আপনি", "ধন্যবাদ", "কেমন আছেন", "ভালো")),
         Pack("suggest-banglish", "Banglish", "বাংলিশ", listOf("ami", "tumi", "kemon acho", "dhonnobad", "bhalo")),
