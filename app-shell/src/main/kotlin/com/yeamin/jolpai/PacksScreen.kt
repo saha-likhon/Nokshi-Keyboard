@@ -85,9 +85,9 @@ fun PacksScreen() {
         } }
         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Font packs", style = MaterialTheme.typography.titleMedium)
-            FontPacks.ALL.filter { match(it.title, it.titleBn) }.forEach { pack ->
+            FontPacks.ALL.filter { match(it.title) }.forEach { pack ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(pack.title + " · " + pack.titleBn)
+                    Text(pack.title)
                     if (fontPack == pack.id) Button(onClick = {}) { Text("Selected") }
                     else OutlinedButton(onClick = { fontPack = pack.id; prefs.edit().putString("font_pack", pack.id).apply() }) { Text("Select") }
                 }
