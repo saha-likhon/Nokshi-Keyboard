@@ -31,6 +31,8 @@
 
 **Get Nokshi Keyboard:** [GitHub Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest) · [BengalLaunch](https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd) · [itch.io](https://rakeshsahalikhon.itch.io/nokshi-keyboard) · [SourceForge](https://sourceforge.net/projects/nokshi-keyboard/)
 
+**Join the community:** [Facebook Page](https://www.facebook.com/profile.php?id=61597336420119) · [Facebook Group](https://www.facebook.com/groups/3657172294461142) · [Telegram](https://t.me/nokshikeyboard)
+
 | 🚫 **No ads, no account** | 📴 **Works offline** | 🔤 **Avro · Jatiya · Probhat** | 🎨 **160 curated themes** |
 |:---:|:---:|:---:|:---:|
 | 😀 **Emoji, GIFs, stickers** | ✍️ **84 ready-made snippets** | ⌨️ **Size up to 180%** | 🔒 **Typing stays on your phone** |
