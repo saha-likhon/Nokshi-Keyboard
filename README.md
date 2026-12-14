@@ -296,7 +296,7 @@ Keep the lines you reuse under short `@tags`, search and pin what you copied, an
 | | |
 |---|---|
 | **Latest version** | **v3.0.0** (versionCode 11) — new ক-বোর্ড icon, 160 curated themes, size up to 180% |
-| **Download APK** | [**NokshiKeyboard-v3.0.0-arm64-v8a.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.0) — 38,790,599 bytes (~37 MB), for most phones |
+| **Download APK** | [**NokshiKeyboard-v4.0.0-arm64-v8a.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.0) — 38,802,887 bytes (~37 MB), for most phones |
 | **Release page** | [Nokshi Keyboard v3.0.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v3.0.0) |
 | **All versions** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
 | **Package** | `com.likhon.nokshikeyboard` |
