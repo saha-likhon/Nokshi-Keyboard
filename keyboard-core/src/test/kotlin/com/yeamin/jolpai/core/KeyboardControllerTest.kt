@@ -107,15 +107,15 @@ class KeyboardControllerTest {
         assertEquals(LayoutId.NATIONAL, controller.state.value.layoutId)
         assertEquals(listOf(LayoutId.AVRO, LayoutId.NATIONAL), chosen)
         key(KeyAction.NextLayout)
-        assertEquals(LayoutId.SANSKRIT, controller.state.value.layoutId)
-        assertEquals(listOf(LayoutId.AVRO, LayoutId.NATIONAL, LayoutId.SANSKRIT), chosen)
-        key(KeyAction.NextLayout)
         assertEquals(LayoutId.ENGLISH, controller.state.value.layoutId)
+        assertEquals(listOf(LayoutId.AVRO, LayoutId.NATIONAL, LayoutId.ENGLISH), chosen)
+        key(KeyAction.NextLayout)
+        assertEquals(LayoutId.AVRO, controller.state.value.layoutId)
     }
 
     @Test fun `the previous layout is remembered for double-tap and the enabled list is in the state`() {
         assertEquals(null, controller.state.value.lastLayout)
-        assertEquals(controller.state.value.enabledLayouts.first(), LayoutId.ENGLISH)
+        assertEquals(controller.state.value.enabledLayouts.first(), LayoutId.AVRO)
         key(KeyAction.NextLayout) // English -> Avro
         assertEquals(LayoutId.ENGLISH, controller.state.value.lastLayout)
         key(KeyAction.NextLayout) // Avro -> National
