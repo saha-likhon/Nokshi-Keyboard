@@ -70,7 +70,7 @@ fun AllSettingsScreen(
                 tr("Language & layout", "ভাষা ও লেআউট"),
                 settings.enabledLayouts.joinToString(" · ") { if (it == com.yeamin.jolpai.core.model.LayoutId.ENGLISH) tr("English", "ইংরেজি") else it.shortLabel },
                 UiR.drawable.ms_language,
-            ) { onOpen(Destination.LANGUAGES) }
+            ) { onOpen(Destination.LANGUAGES) };SettingsItem(tr("Packs","প্যাক"),tr("OTP, emoji, font, language and downloadable packs","ওটিপি, ইমোজি, ফন্ট, ভাষা ও ডাউনলোডযোগ্য প্যাক"),UiR.drawable.ms_language) { onOpen(Destination.PACKS) }
             SettingsItem(
                 tr("Themes", "থিম"),
                 tr("Black, Nokshi Kantha and 195 more", "কালো, নকশী কাঁথা আর আরও ১৯৫টি"),
