@@ -1490,7 +1490,7 @@ class KeyboardController(
                 },
                 deliver = { result ->
                     if (generation == suggestionGeneration && wordContext.current == result.typed) {
-                        wordSuggestions = result.copy(candidates = (result.candidates + com.yeamin.jolpai.core.smart.Prefix.matches(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.ALL.flatMap { it.items }) + com.yeamin.jolpai.core.smart.Spelling.suggestions(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.ALL.flatMap { it.items })).distinct())
+                        wordSuggestions = result.copy(candidates = (result.candidates + if (result.typed.length >= 2) com.yeamin.jolpai.core.smart.Prefix.matches(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.WORDS, 4) else emptyList() + if (result.typed.length >= 3) com.yeamin.jolpai.core.smart.Spelling.suggestions(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.WORDS) else emptyList()).distinct())
                         publish()
                     }
                 },
