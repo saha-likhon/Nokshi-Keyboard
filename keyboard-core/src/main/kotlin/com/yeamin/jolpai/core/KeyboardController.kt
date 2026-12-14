@@ -1296,7 +1296,7 @@ class KeyboardController(
         if (!settings.emojiSuggestions || words.isEmpty()) return emptyList()
         // Bangla and Banglish words have their own list (they work on every layout); the English
         // meaning model adds to it while typing English.
-        val byMeaning = if (modelEnabled) emojiPredict(words) else emptyList()
+        val byMeaning = if (modelEnabled) emojiPredict(words) else emptyList<String>()
         return (emojiHint(words) + byMeaning).distinct().take(MAX_EMOJI)
     }
 
@@ -1482,7 +1482,7 @@ class KeyboardController(
                     if (lang == Language.ENGLISH) {
                         val r = s.english(typed, options)
                         // Emoji by meaning, for the sentence with the word as it will be.
-                        val emoji = if (r.typedIsKnown || r.autoCorrect != null) predictEmoji(ctx.sentence + (r.autoCorrect ?: typed)) else emptyList()
+                        val emoji = if (r.typedIsKnown || r.autoCorrect != null) predictEmoji(ctx.sentence + (r.autoCorrect ?: typed)) else emptyList<String>()
                         r.copy(emoji = emoji)
                     } else {
                         s.bangla(typed, options = options).copy(emoji = predictEmoji(ctx.sentence + typed))
@@ -1490,7 +1490,7 @@ class KeyboardController(
                 },
                 deliver = { result ->
                     if (generation == suggestionGeneration && wordContext.current == result.typed) {
-                        wordSuggestions = result.copy(candidates = (result.candidates + com.yeamin.jolpai.core.smart.Prefix.matches(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.ALL.flatMap { it.items }) + com.yeamin.jolpai.core.smart.Spelling.suggestions(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.ALL.flatMap { it.items })).distinct())
+                        wordSuggestions = result.copy(candidates = (result.candidates + if (result.typed.length >= 2) com.yeamin.jolpai.core.smart.Prefix.matches(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.WORDS, 4) else emptyList<String>() + if (result.typed.length >= 3) com.yeamin.jolpai.core.smart.Spelling.suggestions(result.typed, com.yeamin.jolpai.core.packs.SuggestionPacks.WORDS) else emptyList<String>()).distinct())
                         publish()
                     }
                 },
@@ -1578,7 +1578,7 @@ class KeyboardController(
     }
 
     private fun emojiSuggestions(word: String): List<String> =
-        if (settings.emojiSuggestions && word.length >= 2) emojiFor(word).take(2) else emptyList()
+        if (settings.emojiSuggestions && word.length >= 2) emojiFor(word).take(2) else emptyList<String>()
 
     // ------------------------------------------------------------------ layout, shift
 
