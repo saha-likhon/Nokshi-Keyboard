@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.yeamin.jolpai.core.packs.EmojiPacks
 import com.yeamin.jolpai.core.packs.FontPacks
-import com.yeamin.jolpai.core.packs.SuggestionPacks
+import com.yeamin.jolpai.core.packs.SuggestionPacks;import com.yeamin.jolpai.core.packs.DownloadablePacks
 
 /** v4 packs UI: OTP, emoji packs, font packs and suggestion packs. */
 @Composable
@@ -34,7 +34,7 @@ fun PacksScreen() {
             Text(pack.title + " (" + pack.scripts.joinToString(", ") + ")")
         }
         Spacer(Modifier.height(16.dp))
-        Text("Suggestion packs", style = MaterialTheme.typography.titleMedium)
+        Text("Downloadable language packs", style = MaterialTheme.typography.titleMedium);DownloadablePacks.ALL.forEach { Text(it.packId.removePrefix("lang-") + " v" + it.version) };Spacer(Modifier.height(16.dp));Text("Suggestion packs", style = MaterialTheme.typography.titleMedium)
         SuggestionPacks.ALL.forEach { pack ->
             Text(pack.title + " · " + pack.titleBn)
             Text(pack.items.joinToString(" · "))
