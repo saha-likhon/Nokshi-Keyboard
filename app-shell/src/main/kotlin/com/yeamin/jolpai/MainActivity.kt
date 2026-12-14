@@ -401,7 +401,7 @@ class MainActivity : ComponentActivity() {
             "clipboard" -> requestedScreen.value = Destination.CLIPBOARD
             "voice" -> requestedScreen.value = Destination.VOICE
             "gifs", "stickers" -> requestedScreen.value = Destination.MEDIA
-            "themes" -> requestedScreen.value = Destination.THEMES
+            "themes" -> requestedScreen.value = Destination.THEMES; "packs" -> requestedScreen.value = Destination.PACKS
             "about" -> requestedScreen.value = Destination.ABOUT // update notification tap
         }
     }
@@ -509,7 +509,7 @@ enum class Destination {
 /** The tab root for a bottom-nav tab id. */
 private fun tabRootName(tab: String): String = when (tab) {
     "THEMES" -> Destination.THEMES.name
-    "SNIPPETS" -> Destination.SNIPPETS.name
+    "SNIPPETS" -> Destination.SNIPPETS.name; "PACKS" -> Destination.PACKS.name
     "SETTINGS" -> Destination.ALL_SETTINGS.name
     else -> Destination.HOME.name
 }

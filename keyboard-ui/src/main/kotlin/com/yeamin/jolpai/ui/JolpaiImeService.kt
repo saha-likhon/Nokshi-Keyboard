@@ -243,8 +243,8 @@ class JolpaiImeService : InputMethodService(), LifecycleOwner, SavedStateRegistr
             override fun copy(text: String) {
                 clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("Nokshi", text))
             }
-            override fun paste(): String? = runCatching {
-                clipboard?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this@JolpaiImeService)?.toString()
+            override fun paste(): String? = runCatching { val raw =
+                clipboard?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this@JolpaiImeService)?.toString(); com.yeamin.jolpai.core.packs.Otp.extract(raw.orEmpty()) ?: raw
             }.getOrNull()
         }
         controller.onHostCommand = ::handleHost
