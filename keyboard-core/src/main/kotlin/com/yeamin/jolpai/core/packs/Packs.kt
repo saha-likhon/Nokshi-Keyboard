@@ -11,7 +11,7 @@ object Otp {
         if (KEYWORDS.none { lower.contains(it) }) return candidates.singleOrNull()
         return candidates.maxByOrNull { c -> if (c.length == 6) 2 else if (c.length == 4) 1 else 0 }
     }
-    fun isOtpField(hint: String?, inputType: Int): Boolean {
+    fun suggestion(text: String?): List<String> = listOfNotNull(text?.let { extract(it) }); fun isOtpField(hint: String?, inputType: Int): Boolean {
         val h = hint?.lowercase().orEmpty()
         return KEYWORDS.any { h.contains(it) } || inputType == 0x00000090
     }
