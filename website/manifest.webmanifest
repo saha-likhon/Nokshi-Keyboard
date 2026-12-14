@@ -1,0 +1,19 @@
+{
+  "name": "Nokshi Keyboard · নকশী কিবোর্ড",
+  "short_name": "Nokshi Keyboard",
+  "description": "Free, ad-free, offline Bangla keyboard for Android.",
+  "lang": "bn",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF3E4",
+  "theme_color": "#B23A22",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
