@@ -25,7 +25,7 @@ object SettingsIndex {
 
         // ---- whole screens
         screen(Destination.LANGUAGES, "Languages & layouts", "ভাষা ও লেআউট", "language layout bangla english avro national jatiya probhat keyboard type bhasha layout")
-        screen(Destination.TYPING, "Typing & gestures", "টাইপিং ও জেসচার", "typing type gesture swipe hold touch accuracy typing")
+        screen(Destination.PACKS, "Packs", "প্যাক", "otp emoji font suggestion language pack packs code verification"); screen(Destination.TYPING, "Typing & gestures", "টাইপিং ও জেসচার", "typing type gesture swipe hold touch accuracy typing")
         screen(Destination.GESTURES, "Custom gestures", "নিজের মতো জেসচার", "gesture swipe shortcut action custom own")
         screen(Destination.LEARN_GESTURES, "Learn gestures", "জেসচার শিখুন", "learn teach lesson tutorial practice how to gesture shikhun")
         screen(Destination.SUGGESTIONS, "Suggestions & spelling", "সাজেশন ও বানান", "suggestion spelling prediction autocorrect word shajesion banan")
