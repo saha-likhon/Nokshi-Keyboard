@@ -61,7 +61,7 @@ data class KeyboardSettings(
     val cursorSwipe: Boolean = true,
     val cursorPad: Boolean = false,
     val globeAction: GlobeAction = GlobeAction.CYCLE_LAYOUTS,
-    val languageOrder: List<LayoutId> = LayoutId.entries,
+    val languageOrder: List<LayoutId> = (LayoutId.DEFAULT_ENABLED + LayoutId.entries.filter { it !in LayoutId.DEFAULT_ENABLED }),
     /** In space-bar trackpad mode (hold space), moving up or down moves the cursor between lines. */
     val trackpadVertical: Boolean = true,
     /** Hold Enter to open the emoji panel (a tap still sends, searches or starts a new line). Off by default. */
@@ -369,7 +369,7 @@ class KeyboardSettingsRepository @Inject constructor(
                 cursorSwipe = p[CURSOR_SWIPE] ?: true,
                 cursorPad = p[CURSOR_PAD] ?: false,
                 globeAction = GlobeAction.fromStorage(p[GLOBE_ACTION]),
-                languageOrder = p[LANGUAGE_ORDER]?.split(',')?.mapNotNull { runCatching { LayoutId.valueOf(it.trim()) }.getOrNull() }?.distinct()?.takeIf { it.isNotEmpty() } ?: LayoutId.entries,
+                languageOrder = p[LANGUAGE_ORDER]?.split(',')?.mapNotNull { runCatching { LayoutId.valueOf(it.trim()) }.getOrNull() }?.distinct()?.takeIf { it.isNotEmpty() } ?: (LayoutId.DEFAULT_ENABLED + LayoutId.entries.filter { it !in LayoutId.DEFAULT_ENABLED }),
                 trackpadVertical = p[TRACKPAD_VERTICAL] ?: true,
                 enterHoldEmoji = p[ENTER_HOLD_EMOJI] ?: false,
                 enterHoldSelect = p[ENTER_HOLD_SELECT] ?: false,
