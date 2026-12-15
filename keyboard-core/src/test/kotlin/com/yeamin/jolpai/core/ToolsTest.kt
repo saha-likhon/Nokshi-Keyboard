@@ -125,13 +125,13 @@ class ToolsControllerTest {
         assertTrue(!controller.state.value.selecting) // copying ends selection mode
     }
 
-    @Test fun `long press edit actions run cut copy select all paste`() {
+    @Test fun `long press cut and copy auto select all, select all and paste run`() {
         for ((command, editorCommand) in listOf(
             EditCommand.CUT to EditorCommand.CUT, EditCommand.COPY to EditorCommand.COPY,
             EditCommand.SELECT_ALL to EditorCommand.SELECT_ALL, EditCommand.PASTE to EditorCommand.PASTE,
         )) {
             key(KeyAction.Edit(command))
-            assertEquals(editorCommand to false, editor.commands.last())
+            assertEquals(editorCommand to false, editor.commands.last()); if (command == EditCommand.CUT || command == EditCommand.COPY) assertEquals(EditorCommand.SELECT_ALL to false, editor.commands[editor.commands.lastIndex - 1])
         }
     }
 
