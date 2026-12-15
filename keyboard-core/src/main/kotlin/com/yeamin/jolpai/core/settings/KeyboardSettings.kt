@@ -457,7 +457,7 @@ class KeyboardSettingsRepository @Inject constructor(
     suspend fun setCursorSwipe(value: Boolean) = dataStore.edit { it[CURSOR_SWIPE] = value }
     suspend fun setCursorPad(v: Boolean) = dataStore.edit { it[CURSOR_PAD] = v }
     suspend fun setGlobeAction(v: GlobeAction) = dataStore.edit { it[GLOBE_ACTION] = v.storageKey }
-    suspend fun setLanguageOrder(v: List<LayoutId>) = dataStore.edit { it[LANGUAGE_ORDER] = v.distinct().joinToString(\",\") { id -> id.name } }
+    suspend fun setLanguageOrder(v: List<LayoutId>) = dataStore.edit { it[LANGUAGE_ORDER] = v.distinct().map { id -> id.name }.joinToString() }
     suspend fun setTrackpadVertical(value: Boolean) = dataStore.edit { it[TRACKPAD_VERTICAL] = value }
     suspend fun setEnterHoldEmoji(value: Boolean) = dataStore.edit { it[ENTER_HOLD_EMOJI] = value }
     suspend fun setEnterHoldSelect(value: Boolean) = dataStore.edit { it[ENTER_HOLD_SELECT] = value }
