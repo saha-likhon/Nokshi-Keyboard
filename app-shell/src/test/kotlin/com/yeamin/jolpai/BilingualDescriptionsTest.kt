@@ -73,15 +73,15 @@ class BilingualDescriptionsTest {
 
     @Test fun `settings index entries are bilingual`() {
         for (entry in SettingsIndex.entries) {
-            assertTrue("en blank for ${entry.route}", entry.en.isNotBlank())
-            assertTrue("bn has no Bangla for ${entry.route}: ${entry.bn}", bangla.containsMatchIn(entry.bn))
+            assertTrue("en blank for ${entry.screen}", entry.en.isNotBlank())
+            assertTrue("bn has no Bangla for ${entry.screen}: ${entry.bn}", bangla.containsMatchIn(entry.bn))
             assertTrue(
-                "section sides mismatch for ${entry.route}",
+                "section sides mismatch for ${entry.screen}",
                 entry.sectionEn.isBlank() == entry.sectionBn.isBlank(),
             )
             if (entry.sectionBn.isNotBlank()) {
                 assertTrue(
-                    "sectionBn has no Bangla for ${entry.route}: ${entry.sectionBn}",
+                    "sectionBn has no Bangla for ${entry.screen}: ${entry.sectionBn}",
                     bangla.containsMatchIn(entry.sectionBn),
                 )
             }
