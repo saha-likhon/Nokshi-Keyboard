@@ -57,6 +57,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.yeamin.jolpai.core.model.LayoutId
+import com.yeamin.jolpai.core.settings.orderedEnabledLayouts
+import com.yeamin.jolpai.core.settings.GlobeAction
 import com.yeamin.jolpai.core.model.ToolbarItem
 import com.yeamin.jolpai.core.settings.DEFAULT_LONG_PRESS_MS
 import com.yeamin.jolpai.core.settings.KeyboardSettings
@@ -173,6 +175,18 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
                 vm::setDefaultLayout,
                 UiR.drawable.ms_keyboard,
             )
+            SettingsChoice(tr("Globe key", "Globe key"), tr("Tap action for the globe key", "Globe key tap action"), GlobeAction.entries.map { it to if (it == GlobeAction.SYSTEM_SWITCHER) tr("System keyboard switcher", "System keyboard switcher") else tr("Cycle languages", "Cycle languages") }, settings.globeAction, vm::setGlobeAction, UiR.drawable.ms_keyboard)
+            SettingsSwitch(tr("Cursor pad (Ridmik style)", "Cursor pad"), tr("Show a cursor pad above the keyboard", "Show cursor pad above keyboard"), settings.cursorPad, vm::setCursorPad, UiR.drawable.ms_keyboard)
+            SettingsGroup(tr("Language order", "Language order")) {
+                val ordered = settings.orderedEnabledLayouts()
+                ordered.forEachIndexed { index, layout ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(layout.displayName(), Modifier.weight(1f))
+                        TextButton(onClick = { if (index > 0) { val m = ordered.toMutableList(); val t = m[index - 1]; m[index - 1] = m[index]; m[index] = t; vm.setLanguageOrder(m + LayoutId.entries.filter { it !in m }) } }, enabled = index > 0) { Text("Up") }
+                        TextButton(onClick = { if (index < ordered.lastIndex) { val m = ordered.toMutableList(); val t = m[index + 1]; m[index + 1] = m[index]; m[index] = t; vm.setLanguageOrder(m + LayoutId.entries.filter { it !in m }) } }, enabled = index < ordered.lastIndex) { Text("Down") }
+                    }
+                }
+            }
         }
 
         SettingsGroup(tr("Offline translation", "অফলাইন অনুবাদ"), tone = GroupTone.TERTIARY) {

@@ -16,6 +16,8 @@ import com.yeamin.jolpai.core.input.SanskritProcessor
 import com.yeamin.jolpai.core.layout.LayoutFactory
 import com.yeamin.jolpai.core.model.KeyAction
 import com.yeamin.jolpai.core.model.HostCommand
+import com.yeamin.jolpai.core.settings.GlobeAction
+import com.yeamin.jolpai.core.settings.orderedEnabledLayouts
 import com.yeamin.jolpai.core.model.KeyboardLayout
 import com.yeamin.jolpai.core.model.KeyboardPage
 import com.yeamin.jolpai.core.model.LayoutId
@@ -108,6 +110,7 @@ data class KeyboardUiState(
     val selecting: Boolean = false,
     /** Space-bar and backspace swipe gestures are on. */
     val cursorSwipe: Boolean = true,
+    val cursorPad: Boolean = false,
     /** Ridmik look: sliding along the space bar changes the language instead of moving the cursor. */
     val spaceLanguageSwipe: Boolean = false,
     /** The layouts the user switches between, in order (for the language button's picker). */
@@ -598,12 +601,16 @@ class KeyboardController(
                 shiftIsAutomatic = false
             }
             KeyAction.NextLayout -> {
-                val enabled = settings.enabledLayouts
-                val next = enabled[(enabled.indexOf(activeLayout) + 1).mod(enabled.size)]
-                selectLayout(next)
+                if (settings.globeAction == GlobeAction.SYSTEM_SWITCHER) {
+                    onHostCommand?.invoke(HostCommand.SYSTEM_KEYBOARD_PICKER)
+                } else {
+                    val enabled = settings.orderedEnabledLayouts()
+                    val next = enabled[(enabled.indexOf(activeLayout) + 1).mod(enabled.size)]
+                    selectLayout(next)
+                }
             }
             KeyAction.PreviousLayout -> {
-                val enabled = settings.enabledLayouts
+                val enabled = settings.orderedEnabledLayouts()
                 selectLayout(enabled[(enabled.indexOf(activeLayout) - 1).mod(enabled.size)])
             }
             is KeyAction.SelectLayout -> selectLayout(action.id)
@@ -1722,8 +1729,9 @@ class KeyboardController(
         panel = panel,
         selecting = selecting,
         cursorSwipe = settings.cursorSwipe,
+            cursorPad = settings.cursorPad,
         spaceLanguageSwipe = settings.keyLook == com.yeamin.jolpai.core.settings.KeyLook.RIDMIK && settings.enabledLayouts.size > 1,
-        enabledLayouts = settings.enabledLayouts,
+        enabledLayouts = settings.orderedEnabledLayouts(),
         lastLayout = lastLayout?.takeIf { it != activeLayout && it in settings.enabledLayouts },
         trackpadVertical = settings.trackpadVertical,
         longPressMs = settings.longPressMs.toLong(),

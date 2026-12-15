@@ -224,7 +224,7 @@ class KeyboardContainer(
                             androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120))
                     },
                     label = "upper",
-                ) { panel -> servicePanel(panel, panelColors, s) }
+                ) { panel -> if (panel == Panel.EDITING) EditingPanel(s.selecting, s.textStyle, panelColors, onAction) else servicePanel(panel, panelColors, s) }
             }
         }
     }
@@ -1068,12 +1068,12 @@ class KeyboardContainer(
         searchView.visibility = if (state.search == Panel.EMOJI) View.VISIBLE else View.GONE
         // Emoji and clipboard open above the toolbar (the keys stay), or in place of the keys if the
         // user chose that (Toolbar settings); editing and voice always cover the keys.
-        val upper = state.panelsAbove && (state.panel == Panel.EMOJI || state.panel == Panel.CLIPBOARD)
+        val upper = state.panelsAbove && (state.panel == Panel.EMOJI || state.panel == Panel.CLIPBOARD || (state.cursorPad && state.panel == Panel.NONE))
         val showPanel = state.panel != Panel.NONE && !upper
         panelView.visibility = if (showPanel) View.VISIBLE else View.GONE
         keyboardView.visibility = if (showPanel) View.INVISIBLE else View.VISIBLE
         if (upper) {
-            upperPanel.value = state.panel
+            upperPanel.value = if (state.cursorPad && state.panel == Panel.NONE) Panel.EDITING else state.panel
             showUpper()
         } else {
             hideUpper()

@@ -3,6 +3,7 @@
 ## 4.0.3 — 15 Dec 2026
 
 - Fix: emoji font update workflow no longer creates duplicate update commits when the bundled Noto Color Emoji font is unchanged.
+- New: Ridmik-style cursor pad option, globe key system-switcher option, and language order reordering in Languages settings.
 - Fix: app update notification no longer re-alerts when re-posted (setOnlyAlertOnce).
 - versionName 4.0.3, versionCode 15.
 

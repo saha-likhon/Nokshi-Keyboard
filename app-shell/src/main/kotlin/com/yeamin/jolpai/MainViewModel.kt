@@ -557,6 +557,9 @@ class MainViewModel @Inject constructor(
     fun setLayoutEnabled(layout: LayoutId, enabled: Boolean) {
         viewModelScope.launch { repository.setLayoutEnabled(layout, enabled) }
     }
+    fun setCursorPad(v: Boolean) = viewModelScope.launch { repo.setCursorPad(v) }
+    fun setGlobeAction(v: com.yeamin.jolpai.core.settings.GlobeAction) = viewModelScope.launch { repo.setGlobeAction(v) }
+    fun setLanguageOrder(v: List<LayoutId>) = viewModelScope.launch { repo.setLanguageOrder(v) }
     fun setShowSuggestions(v: Boolean) {
         viewModelScope.launch { repository.setShowSuggestions(v) }
     }
