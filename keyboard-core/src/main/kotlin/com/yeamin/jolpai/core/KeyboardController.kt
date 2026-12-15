@@ -1146,8 +1146,8 @@ class KeyboardController(
         when (command) {
             EditCommand.TOGGLE_SELECT -> selecting = !selecting
             EditCommand.SELECT_ALL -> editor.run(EditorCommand.SELECT_ALL)
-            EditCommand.CUT -> { editor.run(EditorCommand.CUT); selecting = false }
-            EditCommand.COPY -> { editor.run(EditorCommand.COPY); selecting = false }
+            EditCommand.CUT -> { if (!editor.hasSelection()) editor.run(EditorCommand.SELECT_ALL); editor.run(EditorCommand.CUT); selecting = false }
+            EditCommand.COPY -> { if (!editor.hasSelection()) editor.run(EditorCommand.SELECT_ALL); editor.run(EditorCommand.COPY); selecting = false }
             EditCommand.PASTE -> editor.run(EditorCommand.PASTE)
             // Our own history first (works in every app); otherwise ask the app (Ctrl+Z).
             EditCommand.UNDO -> {
