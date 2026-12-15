@@ -27,15 +27,17 @@ class KeyLookTest {
     @Test fun `jolpai and ridmik put emoji before the comma`() {
         for (look in listOf(KeyLook.JOLPAI, KeyLook.RIDMIK)) {
             val b = bottom(look)
-            assertEquals(KeyAction.ShowPanel(Panel.EMOJI), b[1].action)
-            assertEquals(",", b[2].label)
+            assertEquals(KeyAction.Ctrl, b[1].action)
+            assertEquals(KeyAction.ShowPanel(Panel.EMOJI), b[2].action)
+            assertEquals(",", b[3].label)
         }
     }
 
     @Test fun `gboard puts the comma before emoji`() {
         val b = bottom(KeyLook.GBOARD)
-        assertEquals(",", b[1].label)
-        assertEquals(KeyAction.ShowPanel(Panel.EMOJI), b[2].action)
+        assertEquals(KeyAction.Ctrl, b[1].action)
+        assertEquals(",", b[2].label)
+        assertEquals(KeyAction.ShowPanel(Panel.EMOJI), b[3].action)
     }
 
     @Test fun `ridmik space bar shows arrows when there is a language to slide to`() {
@@ -56,5 +58,16 @@ class KeyLookTest {
 
     @Test fun `ridmik look keeps the copy and paste shortcuts on x c v`() {
         assertTrue(key(KeyLook.RIDMIK, "c").longPress != null)
+    }
+
+    @Test fun `globe emoji swap is off by default and swaps when on`() {
+        val off = bottom(KeyLook.JOLPAI)
+        assertTrue(off.none { it.action == KeyAction.NextLayout })
+        val on = LayoutFactory(two, false, KeyLook.JOLPAI, bottomGlobe = false, globeEmojiSwap = true)
+            .build(LayoutId.ENGLISH, KeyboardPage.LETTERS, false, FieldInfo.DEFAULT).rows.last().keys
+        // Globe takes the emoji slot (after Ctrl); emoji takes the globe slot after space.
+        assertEquals(KeyAction.NextLayout, on[2].action)
+        val space = on.indexOfFirst { it.action == KeyAction.Space }
+        assertEquals(KeyAction.ShowPanel(Panel.EMOJI), on[space + 1].action)
     }
 }
