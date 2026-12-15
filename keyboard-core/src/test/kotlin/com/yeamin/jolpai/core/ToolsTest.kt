@@ -125,6 +125,29 @@ class ToolsControllerTest {
         assertTrue(!controller.state.value.selecting) // copying ends selection mode
     }
 
+    @Test fun `ctrl c x a v run copy cut select all paste`() {
+        for ((letter, command) in listOf(
+            "c" to EditorCommand.COPY, "x" to EditorCommand.CUT,
+            "a" to EditorCommand.SELECT_ALL, "v" to EditorCommand.PASTE,
+        )) {
+            key(KeyAction.Ctrl)
+            assertTrue(controller.state.value.ctrl)
+            key(KeyAction.Text(letter))
+            assertTrue(!controller.state.value.ctrl)
+            assertEquals(command to false, editor.commands.last())
+        }
+        assertEquals("", editor.text.toString()) // letters were shortcuts, not typed
+    }
+
+    @Test fun `ctrl is one-shot and other letters still type`() {
+        key(KeyAction.Ctrl); key(KeyAction.Text("b"))
+        assertEquals("b", editor.text.toString())
+        assertTrue(!controller.state.value.ctrl)
+        key(KeyAction.Ctrl); key(KeyAction.Ctrl) // tap again to disarm
+        key(KeyAction.Text("c"))
+        assertEquals("bc", editor.text.toString())
+    }
+
     @Test fun `delete word`() {
         type("hello world")
         key(KeyAction.Edit(EditCommand.DELETE_WORD))
