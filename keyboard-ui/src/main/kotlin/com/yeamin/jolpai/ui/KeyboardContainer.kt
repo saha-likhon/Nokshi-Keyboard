@@ -1043,7 +1043,7 @@ class KeyboardContainer(
 
     fun render(state: KeyboardUiState) {
         keyboardView.showKeyHints = state.layoutId == LayoutId.NATIONAL
-        keyboardView.setKeyboard(state.layout, state.shift)
+        keyboardView.setKeyboard(state.layout, state.shift, state.ctrl)
         keyboardView.cursorSwipe = state.cursorSwipe
         keyboardView.spaceLanguageSwipe = state.spaceLanguageSwipe
         keyboardView.trackpadVertical = state.trackpadVertical
@@ -1187,8 +1187,10 @@ class KeyboardContainer(
     }
 
     /**
-     * Up to three suggestions share the width equally, centred, with thin dividers between
-     * them (like Gboard); the one that space will commit is bold. More than three (Avro
+     * Up to three suggestions share the width in proportion to their length, centred, with thin
+     * dividers between them (like Gboard); the one that space will commit is bold. Equal thirds
+     * truncated a long word even beside short ones, so a cell's weight is the width its label
+     * needs, and its text shrinks a little before it would ellipsize. More than three (Avro
      * candidates, emoji search) scroll sideways.
      */
     private fun renderStrip(items: List<StripItem>) = traced("Jolpai.strip") { buildStrip(items) }
@@ -1203,11 +1205,18 @@ class KeyboardContainer(
                 setPadding((14 * density).toInt(), 0, (14 * density).toInt(), 0)
                 minWidth = (56 * density).toInt()
                 if (item.emphasized) typeface = Typeface.DEFAULT_BOLD
+                // Shrink before truncating: a long suggestion stays whole down to 11sp.
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                    this, 11, 16, 1, TypedValue.COMPLEX_UNIT_SP,
+                )
                 contentDescription = item.label
                 setOnClickListener { onAction(item.action) }
             }
             val lp = if (fill) {
-                LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)
+                // Weight = the width this label needs, so a long suggestion gets the room
+                // short ones do not use instead of truncating at an equal third.
+                val need = cell.paint.measureText(item.label) + cell.paddingLeft + cell.paddingRight
+                LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, need)
             } else {
                 LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT)
             }
