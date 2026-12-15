@@ -181,7 +181,7 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
                 val ordered = settings.orderedEnabledLayouts()
                 ordered.forEachIndexed { index, layout ->
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(layout.displayName(), Modifier.weight(1f))
+                        Text(layout.displayName, Modifier.weight(1f))
                         TextButton(onClick = { if (index > 0) { val m = ordered.toMutableList(); val t = m[index - 1]; m[index - 1] = m[index]; m[index] = t; vm.setLanguageOrder(m + LayoutId.entries.filter { it !in m }) } }, enabled = index > 0) { Text("Up") }
                         TextButton(onClick = { if (index < ordered.lastIndex) { val m = ordered.toMutableList(); val t = m[index + 1]; m[index + 1] = m[index]; m[index] = t; vm.setLanguageOrder(m + LayoutId.entries.filter { it !in m }) } }, enabled = index < ordered.lastIndex) { Text("Down") }
                     }
