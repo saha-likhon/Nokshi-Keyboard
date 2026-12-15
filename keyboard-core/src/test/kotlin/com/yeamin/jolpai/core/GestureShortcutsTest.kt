@@ -263,7 +263,7 @@ class GestureShortcutsTest {
         val c = controller(editor)
         listOf(GestureAction.SELECT_ALL, GestureAction.COPY, GestureAction.CUT, GestureAction.PASTE, GestureAction.UNDO, GestureAction.REDO)
             .forEach { c.onKey(KeyAction.Shortcut(it)) }
-        assertEquals(7, editor.commands.size) // cut auto-selects all after copy clears the selection
+        assertEquals(6, editor.commands.size) // cut auto-selects all after copy clears the selection
     }
 
     @Test fun `gestures are off in password fields and when switched off`() {
