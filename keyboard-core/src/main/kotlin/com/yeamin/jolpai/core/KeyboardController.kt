@@ -356,7 +356,7 @@ class KeyboardController(
         // shares the National composer too.
         LayoutId.GBOARD to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }),
         // Sanskrit commits Devanagari directly; the phone's text shaper forms the conjuncts.
-        LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }),
+        LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.NEPALI to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.CHAKMA to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.SYLHETI to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.GERMAN to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.SPANISH to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.PORTUGUESE to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.CHINESE to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.JAPANESE to EnglishProcessor { settings.doubleSpacePeriod },
         LayoutId.NEPALI to EnglishProcessor { settings.doubleSpacePeriod },
         LayoutId.CHAKMA to EnglishProcessor { settings.doubleSpacePeriod },
         LayoutId.SYLHETI to EnglishProcessor { settings.doubleSpacePeriod },
