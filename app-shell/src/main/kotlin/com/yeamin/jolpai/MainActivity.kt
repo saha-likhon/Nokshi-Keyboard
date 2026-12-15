@@ -281,7 +281,7 @@ class MainActivity : ComponentActivity() {
                             onAppThemeMode = viewModel::setAppThemeMode,
                             onOpen = open,
                         )
-                        Destination.PACKS -> PacksScreen(vm); Destination.SEARCH -> SettingsSearchScreen(onOpen = open, onBack = back)
+                        Destination.PACKS -> PacksScreen(viewModel); Destination.SEARCH -> SettingsSearchScreen(onOpen = open, onBack = back)
                         Destination.LANGUAGES -> LanguagesScreen(viewModel, settings, back)
                         Destination.TYPING -> TypingScreen(viewModel, settings, back)
                         Destination.GESTURES -> GestureScreen(viewModel, settings, back)
