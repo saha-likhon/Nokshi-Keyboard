@@ -9,13 +9,12 @@ import com.yeamin.jolpai.core.model.ShiftState
 /** What TalkBack says for a key. Symbols that a screen reader can't pronounce get names. */
 object KeyAccessibility {
 
-    fun description(key: Key, shift: ShiftState, ctrl: Boolean = false): String = when (val a = key.action) {
+    fun description(key: Key, shift: ShiftState): String = when (val a = key.action) {
         KeyAction.Shift -> when (shift) {
             ShiftState.OFF -> "Shift"
             ShiftState.ON -> "Shift, on"
             ShiftState.LOCKED -> "Caps lock, on"
         }
-        KeyAction.Ctrl -> if (ctrl) "Control, on. C copy, X cut, A select all, V paste" else "Control"
         KeyAction.Delete -> "Delete"
         KeyAction.Space -> "Space, ${key.label}. Hold to move the cursor"
         is KeyAction.ShowPanel -> "Emoji"
@@ -40,6 +39,7 @@ object KeyAccessibility {
     }.let { base ->
         when {
             key.longPress == KeyAction.Edit(com.yeamin.jolpai.core.model.EditCommand.CUT) -> "$base. Hold to cut"
+                key.longPress == KeyAction.Edit(com.yeamin.jolpai.core.model.EditCommand.SELECT_ALL) -> "$base. Hold to select all"
             key.longPress == KeyAction.Edit(com.yeamin.jolpai.core.model.EditCommand.COPY) -> "$base. Hold to copy"
             key.longPress == KeyAction.Edit(com.yeamin.jolpai.core.model.EditCommand.PASTE) -> "$base. Hold to paste"
             key.longPress == KeyAction.ToggleNumberPad -> "$base. Hold for the number pad"
