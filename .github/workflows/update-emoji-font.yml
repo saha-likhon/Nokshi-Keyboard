@@ -3,6 +3,10 @@ name: Update emoji font
 on:
   workflow_dispatch:
 
+concurrency:
+  group: update-emoji-font
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -18,7 +22,12 @@ jobs:
           curl -fsSL "$base/NotoColorEmoji-Regular.ttf" -o /tmp/noto_color_emoji.ttf
           curl -fsSL "$base/OFL.txt" -o /tmp/NOTO-COLOR-EMOJI-OFL.txt
           ls -l /tmp/noto_color_emoji.ttf
+          test "$(stat -c%s /tmp/noto_color_emoji.ttf)" -gt 1000000
           sha256sum /tmp/noto_color_emoji.ttf keyboard-ui/src/main/res/font/noto_color_emoji.ttf || true
+          if cmp -s /tmp/noto_color_emoji.ttf keyboard-ui/src/main/res/font/noto_color_emoji.ttf && cmp -s /tmp/NOTO-COLOR-EMOJI-OFL.txt NOTO-COLOR-EMOJI-OFL.txt; then
+            echo 'Emoji font unchanged; skipping duplicate update commit'
+            exit 0
+          fi
           cp /tmp/noto_color_emoji.ttf keyboard-ui/src/main/res/font/noto_color_emoji.ttf
           cp /tmp/NOTO-COLOR-EMOJI-OFL.txt NOTO-COLOR-EMOJI-OFL.txt
           mkdir -p docs
@@ -39,4 +48,4 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add keyboard-ui/src/main/res/font/noto_color_emoji.ttf NOTO-COLOR-EMOJI-OFL.txt docs/emoji-font.md
-          if git diff --cached --quiet; then echo 'Emoji font already up to date'; else git commit -m 'Update Noto Color Emoji font' && git push; fi
+          if git diff --cached --quiet; then echo 'Emoji font already up to date'; else git commit -m 'Update Noto Color Emoji font' && git pull --rebase origin main && git push; fi
