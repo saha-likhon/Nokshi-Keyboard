@@ -201,20 +201,20 @@ def main():
                  "licence": spdx, "source": pack["source"], "sourceUrl": source_url}
         index.append(entry)
         print(f"{pack['id']:4} {len(words):6} words  {entry['sizeBytes']:8} bytes  {digest}")
-        (out / "packs.json").write_text(json.dumps(
-            {"version": args.version, "packs": index}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        notes = ["Real language packs built from licensed sources by "
-                 "`scripts/build_language_packs.py`. Each zip contains `manifest.json`, "
-                 "`words.txt`, `layout.json`, `NOTICE.md` and the full `LICENSE.txt`.", "",
-                 "| Pack | Words | Ranked | Licence | SHA-256 |", "|---|---:|---|---|---|"]
-        notes += [f"| {e['name']} (`{e['file']}`) | {e['words']} | {'yes' if e['ranked'] else 'no'} "
-                  f"| {e['licence']} | `{e['sha256']}` |" for e in index]
-        notes += ["", "Chakma and Sylheti packs are small because the openly licensed "
-                  "dictionary data for those languages is small; unlicensed datasets "
-                  "found during the audit were not used. See `docs/language-packs.md`."]
-        (out / "RELEASE_NOTES.md").write_text("\n".join(notes) + "\n", encoding="utf-8")
-        print(json.dumps(index, ensure_ascii=False, indent=2))
-        return 0
+    (out / "packs.json").write_text(json.dumps(
+        {"version": args.version, "packs": index}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    notes = ["Real language packs built from licensed sources by "
+             "`scripts/build_language_packs.py`. Each zip contains `manifest.json`, "
+             "`words.txt`, `layout.json`, `NOTICE.md` and the full `LICENSE.txt`.", "",
+             "| Pack | Words | Ranked | Licence | SHA-256 |", "|---|---:|---|---|---|"]
+    notes += [f"| {e['name']} (`{e['file']}`) | {e['words']} | {'yes' if e['ranked'] else 'no'} "
+              f"| {e['licence']} | `{e['sha256']}` |" for e in index]
+    notes += ["", "Chakma and Sylheti packs are small because the openly licensed "
+              "dictionary data for those languages is small; unlicensed datasets "
+              "found during the audit were not used. See `docs/language-packs.md`."]
+    (out / "RELEASE_NOTES.md").write_text("\n".join(notes) + "\n", encoding="utf-8")
+    print(json.dumps(index, ensure_ascii=False, indent=2))
+    return 0
 
 if __name__ == "__main__":
     sys.exit(main())
