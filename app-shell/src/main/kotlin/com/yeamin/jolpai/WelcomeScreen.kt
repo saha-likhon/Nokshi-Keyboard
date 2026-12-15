@@ -361,7 +361,7 @@ private fun BanglaPage(choices: WelcomeChoices, onChange: (WelcomeChoices) -> Un
         LayoutId.PROBHAT in choices.bangla,
     ) { toggle(LayoutId.PROBHAT) }
     Check(
-        tr("বাংলা (বাংলাদেশ)", "বাংলা (বাংলাদেশ)"),
+        tr("Bangla (Bangladesh)", "বাংলা (বাংলাদেশ)"),
         tr("Alphabetical Bangla rows: vowels, then ক খ গ ঘ ঙ …", "বর্ণমালার ক্রমে বাংলা সারি: স্বরবর্ণ, তারপর ক খ গ ঘ ঙ …"),
         LayoutId.GBOARD in choices.bangla,
     ) { toggle(LayoutId.GBOARD) }
