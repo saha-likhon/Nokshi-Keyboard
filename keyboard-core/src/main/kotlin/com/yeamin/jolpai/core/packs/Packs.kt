@@ -65,7 +65,7 @@ object LanguagePacks {
         LanguagePack("lang-hindi", "Hindi", "হিন্দি", listOf("hi-devanagari"), "suggest-hindi", "font-noto-devanagari"),
         LanguagePack("lang-urdu", "Urdu", "উর্দু", listOf("ur"), "suggest-urdu", "font-noto-arabic"),
         LanguagePack("lang-assamese", "Assamese", "অসমীয়া", listOf("as"), "", "font-noto-bangla"),
-        LanguagePack("lang-nepali", "Nepali", "नेपाली", listOf("ne"), "", "font-noto-devanagari"),
+        LanguagePack("lang-nepali", "Nepali", "नेपाली", listOf("ne"), "", "font-noto-devanagari"), LanguagePack("lang-sylheti", "Sylheti", "সিলেটি", listOf("syl"), "", "font-system"), LanguagePack("lang-chakma", "Chakma", "চাকমা", listOf("ccp"), "", "font-system"), LanguagePack("lang-german", "German", "Deutsch", listOf("de"), "", "font-system"), LanguagePack("lang-spanish", "Spanish", "Español", listOf("es"), "", "font-system"), LanguagePack("lang-portuguese", "Portuguese", "Português", listOf("pt"), "", "font-system"), LanguagePack("lang-chinese", "Chinese", "中文", listOf("zh"), "", "font-system"), LanguagePack("lang-japanese", "Japanese", "日本語", listOf("ja"), "", "font-system"),
         LanguagePack("lang-sanskrit", "Sanskrit", "সংস্কৃত", listOf("sa-devanagari"), "", "font-noto-devanagari")
     )
     fun byId(id: String): LanguagePack? = ALL.firstOrNull { it.id == id }
