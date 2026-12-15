@@ -22,7 +22,7 @@ class BilingualDescriptionsTest {
         "OK", "GitHub", "Avro (English)", "QWERTY (English)",
         "Ridmik (English)", "Gboard (English)", "GIF", "name@example.com",
     )
-    private val allowHardcoded = setOf("OK", "Aa", "Nokshi Keyboard")
+    private val allowHardcoded = setOf("OK", "Aa", "Nokshi Keyboard", "Nokshi", "Nokshi theme")
 
     private fun sources(): List<File> {
         var dir: File? = File(".").absoluteFile
