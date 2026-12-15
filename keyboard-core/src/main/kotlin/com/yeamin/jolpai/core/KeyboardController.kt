@@ -526,7 +526,8 @@ class KeyboardController(
     fun onKey(action: KeyAction) {
         // Ctrl+C/X/A/V: the sticky Ctrl key turns the next letter into copy/cut/select-all/paste,
         // run as a normal edit command so undo history and stats see it like any other edit.
-        val ctrlCommand = if (ctrl && action is KeyAction.Text) {
+        // With text selected the same letters are shortcuts even without Ctrl.
+        val ctrlCommand = if ((ctrl || editor.hasSelection()) && action is KeyAction.Text) {
             when (action.text.lowercase()) {
                 "c" -> EditCommand.COPY
                 "x" -> EditCommand.CUT
