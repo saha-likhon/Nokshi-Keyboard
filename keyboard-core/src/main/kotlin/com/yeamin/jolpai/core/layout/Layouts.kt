@@ -28,6 +28,8 @@ class LayoutFactory(
     private val numberRow: Boolean = false,
     /** Bottom row, space bar and letter hints like Jolpai, Ridmik or Gboard. */
     private val look: com.yeamin.jolpai.core.settings.KeyLook = com.yeamin.jolpai.core.settings.KeyLook.JOLPAI, private val bottomGlobe: Boolean = false,
+    /** Swap globe/emoji bottom-row positions; also shows the globe. Off by default. */
+    private val globeEmojiSwap: Boolean = false,
 ) {
 
     private data class CacheKey(val id: LayoutId, val page: KeyboardPage, val shifted: Boolean, val bottom: BottomVariant)
@@ -444,15 +446,15 @@ class LayoutFactory(
                 pageSwitch,
                 *if (ctrlKey) arrayOf(Key("Ctrl", KeyAction.Ctrl, width = 1f, style = KeyStyle.FUNCTION)) else emptyArray(),
                 *when {
-                    field.isPassword -> arrayOf(comma.copy(zone = GestureZone.COMMA), spaceKey(id, 5f + extraSpace - if (bottomGlobe) 1f else 0f - if (ctrlKey) 1f else 0f))
+                    field.isPassword -> arrayOf(comma.copy(zone = GestureZone.COMMA), spaceKey(id, 5f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f))
                     // The বাংলা (বাংলাদেশ) layout matches Gboard's bottom row: comma, emoji,
                     // space, cursor-move, then । and enter. Tap moves right, hold moves left.
-                    id == LayoutId.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 3f + extraSpace - if (bottomGlobe) 1f else 0f - if (ctrlKey) 1f else 0f), cursorKey())
+                    id == LayoutId.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiSlotKey(), spaceKey(id, 3f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f), cursorKey())
                     // Gboard puts the comma before the emoji key.
-                    look == com.yeamin.jolpai.core.settings.KeyLook.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 4f + extraSpace - if (bottomGlobe) 1f else 0f - if (ctrlKey) 1f else 0f))
-                    else -> arrayOf(emojiKey(), comma.copy(zone = GestureZone.COMMA), spaceKey(id, 4f + extraSpace - if (bottomGlobe) 1f else 0f - if (ctrlKey) 1f else 0f))
+                    look == com.yeamin.jolpai.core.settings.KeyLook.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiSlotKey(), spaceKey(id, 4f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f))
+                    else -> arrayOf(emojiSlotKey(), comma.copy(zone = GestureZone.COMMA), spaceKey(id, 4f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f))
                 },
-                *globeKey(), period.copy(zone = GestureZone.PERIOD),
+                *globeKey(field.isPassword), period.copy(zone = GestureZone.PERIOD),
                 enter,
             ),
         )
@@ -464,7 +466,21 @@ class LayoutFactory(
         longPress = KeyAction.MoveCursor(-1),
     )
 
-    private fun globeKey(): Array<Key> = if (bottomGlobe) arrayOf(Key("", KeyAction.NextLayout, style = KeyStyle.FUNCTION, icon = KeyIcon.LANGUAGE)) else emptyArray(); private fun emojiKey(): Key =
+    private fun globeButton(): Key =
+        Key("", KeyAction.NextLayout, style = KeyStyle.FUNCTION, icon = KeyIcon.LANGUAGE)
+
+    /** Left bottom-row slot: the emoji key, or the globe when swapped. */
+    private fun emojiSlotKey(): Key = if (globeEmojiSwap) globeButton() else emojiKey()
+
+    /**
+     * Right bottom-row slot (after space): the globe when shown, or the emoji when swapped.
+     * Password fields keep the emoji hidden, so there the slot stays the globe.
+     */
+    private fun globeKey(password: Boolean): Array<Key> = when {
+        globeEmojiSwap && !password -> arrayOf(emojiKey())
+        bottomGlobe || globeEmojiSwap -> arrayOf(globeButton())
+        else -> emptyArray()
+    } private fun emojiKey(): Key =
         Key("😊", KeyAction.ShowPanel(Panel.EMOJI), style = KeyStyle.FUNCTION, icon = KeyIcon.EMOJI)
 
     /** A symbol with Ridmik's corner hint (if it has one) as its first long-press choice. */
