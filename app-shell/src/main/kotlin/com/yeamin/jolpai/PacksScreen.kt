@@ -324,4 +324,3 @@ private fun fontPackFamily(family: String): FontFamily = when {
         !family.contains("arabic") && !family.contains("emoji") -> FontFamily.SansSerif
     else -> NokshiBody
 }
-}
