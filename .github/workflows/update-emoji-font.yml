@@ -15,7 +15,7 @@ jobs:
         run: |
           set -euo pipefail
           base=https://raw.githubusercontent.com/google/fonts/main/ofl/notocoloremoji
-          curl -fsSL "$base/NotoColorEmoji%5Bwght%5D.ttf" -o /tmp/noto_color_emoji.ttf
+          curl -fsSL "$base/NotoColorEmoji-Regular.ttf" -o /tmp/noto_color_emoji.ttf
           curl -fsSL "$base/OFL.txt" -o /tmp/NOTO-COLOR-EMOJI-OFL.txt
           ls -l /tmp/noto_color_emoji.ttf
           sha256sum /tmp/noto_color_emoji.ttf keyboard-ui/src/main/res/font/noto_color_emoji.ttf || true
@@ -25,9 +25,9 @@ jobs:
           {
             echo '# Emoji font'
             echo
-            echo 'Bundled font: Noto Color Emoji (COLRv1 variable font) from google/fonts.'
+            echo 'Bundled font: Noto Color Emoji from google/fonts (Emoji 18).'
             echo
-            echo "- Source: $base/NotoColorEmoji%5Bwght%5D.ttf"
+            echo "- Source: $base/NotoColorEmoji-Regular.ttf"
             echo '- Licence: SIL Open Font License 1.1 (see NOTO-COLOR-EMOJI-OFL.txt)'
             echo "- Updated: $(date -u +%F)"
             echo "- Size bytes: $(stat -c%s keyboard-ui/src/main/res/font/noto_color_emoji.ttf)"
