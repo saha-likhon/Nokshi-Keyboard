@@ -1043,7 +1043,7 @@ class KeyboardContainer(
 
     fun render(state: KeyboardUiState) {
         keyboardView.showKeyHints = state.layoutId == LayoutId.NATIONAL
-        keyboardView.setKeyboard(state.layout, state.shift, state.ctrl)
+        keyboardView.setKeyboard(state.layout, state.shift)
         keyboardView.cursorSwipe = state.cursorSwipe
         keyboardView.spaceLanguageSwipe = state.spaceLanguageSwipe
         keyboardView.trackpadVertical = state.trackpadVertical
