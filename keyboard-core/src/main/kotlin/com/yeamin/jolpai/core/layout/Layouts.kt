@@ -463,7 +463,7 @@ class LayoutFactory(
         longPress = KeyAction.MoveCursor(-1),
     )
 
-    private fun globeKey(): Array<Key> = if (bottomGlobe) arrayOf(Key("", KeyAction.NextLayout, style = KeyStyle.FUNCTION, icon = KeyIcon.LANGUAGE)) else emptyArray() private fun emojiKey(): Key =
+    private fun globeKey(): Array<Key> = if (bottomGlobe) arrayOf(Key("", KeyAction.NextLayout, style = KeyStyle.FUNCTION, icon = KeyIcon.LANGUAGE)) else emptyArray(); private fun emojiKey(): Key =
         Key("😊", KeyAction.ShowPanel(Panel.EMOJI), style = KeyStyle.FUNCTION, icon = KeyIcon.EMOJI)
 
     /** A symbol with Ridmik's corner hint (if it has one) as its first long-press choice. */
