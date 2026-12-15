@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-fun PacksScreen() {
+fun PacksScreen(vm: MainViewModel) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("nokshi_packs", Context.MODE_PRIVATE) }
     var emojiSize by remember { mutableStateOf(prefs.getString("emoji_size", "medium") ?: "medium") }
@@ -107,7 +107,7 @@ fun PacksScreen() {
                 Text(pack.title, style = MaterialTheme.typography.titleMedium)
                 Text(pack.family)
                 if (fontPack == pack.id) Button(onClick = {}) { Text("Active") }
-                else OutlinedButton(enabled = busy == null, onClick = { busy = pack.id; status = "Downloading " + pack.title; scope.launch { val ok = FontPackInstaller.downloadAndApply(context, pack.id, pack.title); if (ok) { fontPack = pack.id; prefs.edit().putString("font_pack", pack.id).apply(); status = pack.title + " applied" } else status = "Font download failed"; busy = null } }) { Text(if (busy == pack.id) "Downloading" else "Download & use") }
+                else OutlinedButton(enabled = busy == null, onClick = { busy = pack.id; status = "Downloading " + pack.title; scope.launch { val ok = FontPackInstaller.downloadAndApply(context, pack.id, pack.title); if (ok) { vm.applyFontPack(pack.title); fontPack = pack.id; prefs.edit().putString("font_pack", pack.id).apply(); status = pack.title + " applied" } else status = "Font download failed"; busy = null } }) { Text(if (busy == pack.id) "Downloading" else "Download & use") }
             } }
         }
         Text("Language packs", style = MaterialTheme.typography.titleMedium)
