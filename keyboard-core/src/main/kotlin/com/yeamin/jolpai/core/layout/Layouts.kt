@@ -96,7 +96,7 @@ class LayoutFactory(
         val row2 = "asdfghjkl".map { letter(it) }
         val row3 = listOf(shiftKey()) + "zxcvbnm".map { letter(it) } + deleteKey()
         val digits = if (numberRow) listOf(KeyRow(DIGITS.map { textKey(it.toString(), SYMBOL_EXTRAS[it.toString()].orEmpty()) })) else emptyList()
-        return KeyboardLayout(digits + listOf(KeyRow(row1), KeyRow(row2), KeyRow(row3), bottomRow(id, field, enter, "?123", KeyboardPage.SYMBOLS, ctrlKey = true)))
+        return KeyboardLayout(digits + listOf(KeyRow(row1), KeyRow(row2), KeyRow(row3), bottomRow(id, field, enter, "?123", KeyboardPage.SYMBOLS)))
     }
 
     // ---------------------------------------------------------------- National (জাতীয়)
@@ -408,7 +408,7 @@ class LayoutFactory(
      * `?123 😊 , [space] . ↵` (the language button is in the top bar). The National letters page has `,` and `।` like Ridmik's; the
      * comma key changes to @ or / in email and URL fields. Password fields have no emoji key.
      */
-    private fun bottomRow(id: LayoutId, field: FieldInfo, enter: Key, label: String, target: KeyboardPage, extraSpace: Float = 0f, ctrlKey: Boolean = false): KeyRow {
+    private fun bottomRow(id: LayoutId, field: FieldInfo, enter: Key, label: String, target: KeyboardPage, extraSpace: Float = 0f): KeyRow {
         // In number and phone fields, the letters' ?123 key goes back to the number / dial pad.
         val padPage = when (field.kind) {
             FieldKind.NUMBER, FieldKind.DATETIME -> KeyboardPage.NUMBER
@@ -444,15 +444,14 @@ class LayoutFactory(
         return KeyRow(
             listOf(
                 pageSwitch,
-                *if (ctrlKey) arrayOf(Key("Ctrl", KeyAction.Ctrl, width = 1f, style = KeyStyle.FUNCTION)) else emptyArray(),
                 *when {
-                    field.isPassword -> arrayOf(comma.copy(zone = GestureZone.COMMA), spaceKey(id, 5f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f))
+                    field.isPassword -> arrayOf(comma.copy(zone = GestureZone.COMMA), spaceKey(id, 5f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f))
                     // The বাংলা (বাংলাদেশ) layout matches Gboard's bottom row: comma, emoji,
                     // space, cursor-move, then । and enter. Tap moves right, hold moves left.
-                    id == LayoutId.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiSlotKey(), spaceKey(id, 3f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f), cursorKey())
+                    id == LayoutId.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiSlotKey(), spaceKey(id, 3f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f), cursorKey())
                     // Gboard puts the comma before the emoji key.
-                    look == com.yeamin.jolpai.core.settings.KeyLook.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiSlotKey(), spaceKey(id, 4f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f))
-                    else -> arrayOf(emojiSlotKey(), comma.copy(zone = GestureZone.COMMA), spaceKey(id, 4f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f - if (ctrlKey) 1f else 0f))
+                    look == com.yeamin.jolpai.core.settings.KeyLook.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiSlotKey(), spaceKey(id, 4f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f))
+                    else -> arrayOf(emojiSlotKey(), comma.copy(zone = GestureZone.COMMA), spaceKey(id, 4f + extraSpace - if (bottomGlobe || globeEmojiSwap) 1f else 0f))
                 },
                 *globeKey(field.isPassword), period.copy(zone = GestureZone.PERIOD),
                 enter,
