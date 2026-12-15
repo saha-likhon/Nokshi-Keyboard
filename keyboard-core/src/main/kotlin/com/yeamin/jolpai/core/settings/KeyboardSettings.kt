@@ -456,7 +456,7 @@ class KeyboardSettingsRepository @Inject constructor(
     suspend fun setClipboardRetention(value: ClipRetention) = dataStore.edit { it[CLIPBOARD_RETENTION] = value.storageKey }
     suspend fun setCursorSwipe(value: Boolean) = dataStore.edit { it[CURSOR_SWIPE] = value }
     suspend fun setCursorPad(v: Boolean) = dataStore.edit { it[CURSOR_PAD] = v }
-    suspend fun setGlobeAction(v: GlobeAction) = dataStore.edit { it[GLOBE_ACTION] = v.storageKey } suspend fun setBottomGlobe(v: Boolean) = dataStore.edit { it[BOTTOM_GLOBE] = v }
+    suspend fun setGlobeAction(v: GlobeAction) = dataStore.edit { it[GLOBE_ACTION] = v.storageKey }; suspend fun setBottomGlobe(v: Boolean) = dataStore.edit { it[BOTTOM_GLOBE] = v }
     suspend fun setLanguageOrder(v: List<LayoutId>) = dataStore.edit { it[LANGUAGE_ORDER] = v.distinct().map { id -> id.name }.joinToString() }
     suspend fun setTrackpadVertical(value: Boolean) = dataStore.edit { it[TRACKPAD_VERTICAL] = value }
     suspend fun setEnterHoldEmoji(value: Boolean) = dataStore.edit { it[ENTER_HOLD_EMOJI] = value }
