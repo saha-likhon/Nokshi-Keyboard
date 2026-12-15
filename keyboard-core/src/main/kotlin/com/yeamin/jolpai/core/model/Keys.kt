@@ -8,8 +8,6 @@ sealed interface KeyAction {
     data object Space : KeyAction
     data object Shift : KeyAction
 
-    /** Sticky Ctrl modifier: the next C/X/A/V key runs copy/cut/select-all/paste. */
-    data object Ctrl : KeyAction
     data class SwitchPage(val page: KeyboardPage) : KeyAction
 
     /** Open the number pad in any field (closing a panel), or go back to the letters if it is open. */
