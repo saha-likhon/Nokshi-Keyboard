@@ -148,7 +148,7 @@ object AppUpdater {
             val found = runCatching { AppUpdates.lookupLatest(installedVersion) }
                 .getOrElse { LatestLookup.Unavailable }
             if (found !is LatestLookup.Found) return@launch
-            if (!AppUpdates.isNewer(found.release.version, installedVersion)) {
+            if (!AppUpdates.isNewer(found.release.version, installedVersion)) { UpdateNotifier.cancelUpdateNotification(app);
                 if (_state.value is UpdateState.Idle) _state.value = UpdateState.UpToDate(found.release.version)
                 return@launch
             }
@@ -156,8 +156,7 @@ object AppUpdater {
                 _state.value = UpdateState.Available(found.release)
             }
             if (prefs.getString(KEY_NOTIFIED_VERSION, null) != found.release.version) {
-                prefs.edit().putString(KEY_NOTIFIED_VERSION, found.release.version).apply()
-                UpdateNotifier.postUpdateNotification(app, found.release)
+                if (UpdateNotifier.postUpdateNotification(app, found.release)) prefs.edit().putString(KEY_NOTIFIED_VERSION, found.release.version).apply()
             }
         }
     }
