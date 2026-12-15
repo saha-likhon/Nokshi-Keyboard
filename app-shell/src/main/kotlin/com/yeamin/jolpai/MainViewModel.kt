@@ -557,7 +557,7 @@ class MainViewModel @Inject constructor(
     fun setLayoutEnabled(layout: LayoutId, enabled: Boolean) {
         viewModelScope.launch { repository.setLayoutEnabled(layout, enabled) }
     }
-    fun setCursorPad(v: Boolean) = viewModelScope.launch { repository.setCursorPad(v) }; fun setBottomGlobe(v: Boolean) = viewModelScope.launch { repository.setBottomGlobe(v) }; fun setGlobeEmojiSwap(v: Boolean) = viewModelScope.launch { repository.setGlobeEmojiSwap(v) }; fun applyFontPack(name: String) = viewModelScope.launch { repository.setCustomKeyFont(name) }
+    fun setCursorPad(v: Boolean) = viewModelScope.launch { repository.setCursorPad(v) }; fun setBottomGlobe(v: Boolean) = viewModelScope.launch { repository.setBottomGlobe(v) }; fun setGlobeEmojiSwap(v: Boolean) = viewModelScope.launch { repository.setGlobeEmojiSwap(v) }; fun applyFontPack(name: String) { viewModelScope.launch { repository.setCustomKeyFont(name) } }
     fun setGlobeAction(v: com.yeamin.jolpai.core.settings.GlobeAction) = viewModelScope.launch { repository.setGlobeAction(v) }
     fun setLanguageOrder(v: List<LayoutId>) = viewModelScope.launch { repository.setLanguageOrder(v) }
     fun setShowSuggestions(v: Boolean) {
