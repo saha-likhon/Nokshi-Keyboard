@@ -356,7 +356,15 @@ class KeyboardController(
         // shares the National composer too.
         LayoutId.GBOARD to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }),
         // Sanskrit commits Devanagari directly; the phone's text shaper forms the conjuncts.
-        LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.BORNOKROMIK to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }), LayoutId.NATIONAL_2018 to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }), LayoutId.HINDI to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.ARABIC_HARAKAT to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.URDU to SanskritProcessor({ settings.doubleSpacePeriod }),
+        LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }),
+        LayoutId.NEPALI to EnglishProcessor { settings.doubleSpacePeriod },
+        LayoutId.CHAKMA to EnglishProcessor { settings.doubleSpacePeriod },
+        LayoutId.SYLHETI to EnglishProcessor { settings.doubleSpacePeriod },
+        LayoutId.GERMAN to EnglishProcessor { settings.doubleSpacePeriod },
+        LayoutId.SPANISH to EnglishProcessor { settings.doubleSpacePeriod },
+        LayoutId.PORTUGUESE to EnglishProcessor { settings.doubleSpacePeriod },
+        LayoutId.CHINESE to EnglishProcessor { settings.doubleSpacePeriod },
+        LayoutId.JAPANESE to EnglishProcessor { settings.doubleSpacePeriod }, LayoutId.BORNOKROMIK to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }), LayoutId.NATIONAL_2018 to NationalProcessor({ settings.doubleSpacePeriod }, { settings.banglaAutoVowels }), LayoutId.HINDI to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.ARABIC_HARAKAT to SanskritProcessor({ settings.doubleSpacePeriod }), LayoutId.URDU to SanskritProcessor({ settings.doubleSpacePeriod }),
     )
 
     private val processor: InputProcessor get() = processors.getValue(activeLayout)
@@ -1250,7 +1258,7 @@ class KeyboardController(
     // ------------------------------------------------------------------ words, autocorrect, learning
 
     private val language: Language
-        get() = if (activeLayout == LayoutId.ENGLISH) Language.ENGLISH else Language.BANGLA
+        get() = if (activeLayout in setOf(LayoutId.ENGLISH, LayoutId.GERMAN, LayoutId.SPANISH, LayoutId.PORTUGUESE, LayoutId.CHINESE)) Language.ENGLISH else Language.BANGLA
 
     /** Whether the strip offers words: the field's [policy] and the user's setting. */
     private val suggestionsEnabled: Boolean
@@ -1259,7 +1267,7 @@ class KeyboardController(
             searchPanel == null && suggester != null && !editorField.isPassword
         } else {
             !typingInBox && suggester != null && settings.showSuggestions && policy.words &&
-                activeLayout != LayoutId.SANSKRIT // no Devanagari suggestion model
+                activeLayout !in setOf(LayoutId.SANSKRIT, LayoutId.NEPALI, LayoutId.CHAKMA, LayoutId.SYLHETI, LayoutId.JAPANESE)
         }
 
     /** Learning never happens in password, private (incognito), address or no-suggestion fields. */
@@ -1683,7 +1691,7 @@ class KeyboardController(
                 prefix = WordContext.bangla(editor.textBeforeCursor(CONTEXT_CHARS)).current
             }
             // Sanskrit has no prediction model: predictive touch stays off (see [allowed]).
-            LayoutId.SANSKRIT, LayoutId.HINDI, LayoutId.ARABIC_HARAKAT, LayoutId.URDU -> {
+            LayoutId.SANSKRIT, LayoutId.HINDI, LayoutId.ARABIC_HARAKAT, LayoutId.URDU, LayoutId.NEPALI, LayoutId.CHAKMA, LayoutId.SYLHETI, LayoutId.GERMAN, LayoutId.SPANISH, LayoutId.PORTUGUESE, LayoutId.CHINESE, LayoutId.JAPANESE -> {
                 script = TypingScript.NATIONAL
                 prefix = ""
             }
