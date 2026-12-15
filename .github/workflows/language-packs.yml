@@ -1,0 +1,45 @@
+name: Build language packs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_language_packs.py
+      - .github/workflows/language-packs.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: language-packs
+  cancel-in-progress: false
+
+jobs:
+  build-packs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build packs from licensed sources
+        run: |
+          python3 -m py_compile scripts/build_language_packs.py
+          python3 scripts/build_language_packs.py --out dist/packs
+          ls -lh dist/packs
+          cat dist/packs/RELEASE_NOTES.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: language-packs
+          path: dist/packs
+      - name: Publish packs-v4 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view packs-v4 >/dev/null 2>&1; then
+            gh release edit packs-v4 --title "Language packs v4" --notes-file dist/packs/RELEASE_NOTES.md
+          else
+            gh release create packs-v4 --title "Language packs v4" --notes-file dist/packs/RELEASE_NOTES.md
+          fi
+          gh release upload packs-v4 dist/packs/ne.zip dist/packs/ccp.zip dist/packs/syl.zip dist/packs/de.zip dist/packs/es.zip dist/packs/pt.zip dist/packs/zh.zip dist/packs/ja.zip dist/packs/packs.json --clobber
