@@ -480,7 +480,9 @@ class LayoutFactory(
         globeEmojiSwap && !password -> arrayOf(emojiKey())
         bottomGlobe || globeEmojiSwap -> arrayOf(globeButton())
         else -> emptyArray()
-    } private fun emojiKey(): Key =
+    }
+
+    private fun emojiKey(): Key =
         Key("😊", KeyAction.ShowPanel(Panel.EMOJI), style = KeyStyle.FUNCTION, icon = KeyIcon.EMOJI)
 
     /** A symbol with Ridmik's corner hint (if it has one) as its first long-press choice. */
