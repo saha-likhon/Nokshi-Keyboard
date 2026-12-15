@@ -239,7 +239,7 @@ private fun detailOf(state: UpdateState): String = when (state) {
         if (state.total > 0) {
             val done = megabytes(state.downloaded, short = true)
             val total = megabytes(state.total)
-            append(tr("$done of $total", "$done / $total"))
+            append(tr("$done of $total", "মোট $total-এর মধ্যে $done"))
         } else {
             append(megabytes(state.downloaded))
         }
