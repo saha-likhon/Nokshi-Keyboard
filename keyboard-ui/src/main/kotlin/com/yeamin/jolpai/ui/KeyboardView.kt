@@ -96,6 +96,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
 
     private var layout = KeyboardLayout(emptyList())
     private var shift = ShiftState.OFF
+    private var ctrl = false
     private var cells: List<Cell> = emptyList()
     private var targets: List<TouchTarget> = emptyList()
 
@@ -369,7 +370,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
                 node.setBoundsInParent(Rect(0, 0, 1, 1))
                 return
             }
-            node.contentDescription = KeyAccessibility.description(cell.key, shift)
+            node.contentDescription = KeyAccessibility.description(cell.key, shift, ctrl)
             node.setBoundsInParent(Rect().also { cell.draw.roundOut(it) })
             node.className = "android.widget.Button"
             node.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK)
@@ -399,8 +400,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         return accessibility.dispatchHoverEvent(event) || super.dispatchHoverEvent(event)
     }
 
-    fun setKeyboard(newLayout: KeyboardLayout, newShift: ShiftState) {
-        val changed = newLayout !== layout || newShift != shift
+    fun setKeyboard(newLayout: KeyboardLayout, newShift: ShiftState, newCtrl: Boolean = false) {
+        val changed = newLayout !== layout || newShift != shift || newCtrl != ctrl
         if (newLayout !== layout) {
             val rowsChanged = newLayout.rows.size != layout.rows.size
             layout = newLayout
@@ -408,6 +409,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (rowsChanged) requestLayout()
         }
         shift = newShift
+        ctrl = newCtrl
         invalidate()
         if (changed) accessibility.invalidateRoot()
     }
@@ -565,9 +567,10 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     private fun drawKey(canvas: Canvas, cell: Cell, pressAmount: Float) {
         val key = cell.key
         val pressed = pressAmount > 0f
-        // Enter is always the accent key (the one action you look for); caps lock lights up too.
+        // Enter is always the accent key (the one action you look for); caps lock and armed Ctrl light up too.
         val enter = key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION
-        val accentBg = enter || (key.style == KeyStyle.SHIFT && shift == ShiftState.LOCKED)
+        val accentBg = enter || (key.style == KeyStyle.SHIFT && shift == ShiftState.LOCKED) ||
+            (key.action == KeyAction.Ctrl && ctrl)
         val blockColour = if (palette.colorBlock) when {
             key.style == KeyStyle.SPACE -> com.yeamin.jolpai.theme.ColorBlock.BLACK
             key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION -> com.yeamin.jolpai.theme.ColorBlock.RED
