@@ -252,7 +252,15 @@ enum class LayoutId(
     GBOARD("bn-gboard", "বাংলা (বাংলাদেশ)", "বাংলা"),
 
     BORNOKROMIK("bn-bornokromik", "বাংলা (বর্ণক্রমিক)", "বর্ণক্রমিক"), NATIONAL_2018("bn-national-2018", "বাংলা (জাতীয় ২০১৮)", "জাতীয় ২০১৮"), ARABIC_HARAKAT("ar-harakat", "আরবি (হরকত)", "আরবি"), HINDI("hi-devanagari", "हिन्दी", "हिन्दी"), URDU("ur", "اردو", "اردو"), /** Sanskrit (সংস্কৃত) in Devanagari: a fixed layout like জাতীয়, with its own key map. */
-    SANSKRIT("sa-devanagari", "সংস্কৃত", "সংস্কৃত");
+    SANSKRIT("sa-devanagari", "সংস্কৃত", "সংস্কৃত"),
+    NEPALI("ne", "नेपाली", "ने"),
+    CHAKMA("ccp", "𑄌𑄋𑄟", "𑄌"),
+    SYLHETI("syl", "ꠍꠤꠟꠐꠤ", "ꠍ"),
+    GERMAN("de", "Deutsch", "DE"),
+    SPANISH("es", "Español", "ES"),
+    PORTUGUESE("pt", "Português", "PT"),
+    CHINESE("zh", "中文", "中"),
+    JAPANESE("ja", "日本語", "日");
 
     /** Shown faintly on the space bar, like Ridmik: "English", "অভ্র", "জাতীয়". */
     val spaceLabel: String get() = if (this == ENGLISH) displayName else shortLabel

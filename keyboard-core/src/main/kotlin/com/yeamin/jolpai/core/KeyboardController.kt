@@ -1740,6 +1740,12 @@ class KeyboardController(
             VoiceLanguage.AUTO -> when (activeLayout) {
                 LayoutId.ENGLISH -> "en-US"
                 LayoutId.SANSKRIT -> "hi-IN"
+                    LayoutId.NEPALI -> "ne-NP"
+                    LayoutId.GERMAN -> "de-DE"
+                    LayoutId.SPANISH -> "es-ES"
+                    LayoutId.PORTUGUESE -> "pt-PT"
+                    LayoutId.CHINESE -> "zh-CN"
+                    LayoutId.JAPANESE -> "ja-JP"
                 else -> "bn-BD"
             }
             else -> settings.voiceLanguage.storageKey

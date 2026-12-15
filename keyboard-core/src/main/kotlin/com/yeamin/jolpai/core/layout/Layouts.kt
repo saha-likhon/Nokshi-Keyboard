@@ -53,7 +53,7 @@ class LayoutFactory(
                 LayoutId.NATIONAL -> national(shifted, field, enter)
                 LayoutId.PROBHAT -> probhat(shifted, field, enter)
                 LayoutId.GBOARD -> gboard(shifted, field, enter)
-                LayoutId.SANSKRIT -> sanskrit(shifted, field, enter); LayoutId.BORNOKROMIK -> gboard(shifted, field, enter); LayoutId.NATIONAL_2018 -> national(shifted, field, enter); LayoutId.HINDI -> sanskrit(shifted, field, enter); LayoutId.ARABIC_HARAKAT -> arabicHarakat(shifted, field, enter); LayoutId.URDU -> urdu(shifted, field, enter)
+                LayoutId.SANSKRIT -> sanskrit(shifted, field, enter); LayoutId.NEPALI, LayoutId.CHAKMA, LayoutId.SYLHETI, LayoutId.GERMAN, LayoutId.SPANISH, LayoutId.PORTUGUESE, LayoutId.CHINESE, LayoutId.JAPANESE -> PackLayouts.build(id, shifted, enter); LayoutId.BORNOKROMIK -> gboard(shifted, field, enter); LayoutId.NATIONAL_2018 -> national(shifted, field, enter); LayoutId.HINDI -> sanskrit(shifted, field, enter); LayoutId.ARABIC_HARAKAT -> arabicHarakat(shifted, field, enter); LayoutId.URDU -> urdu(shifted, field, enter)
             }
             KeyboardPage.SYMBOLS -> symbols(id, field, enter)
             KeyboardPage.SYMBOLS_MORE -> moreSymbols(id, field, enter)
