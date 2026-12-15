@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.3 — 15 Dec 2026
+
+- Fix: emoji font update workflow no longer creates duplicate update commits when the bundled Noto Color Emoji font is unchanged.
+- Fix: app update notification no longer re-alerts when re-posted (setOnlyAlertOnce).
+- versionName 4.0.3, versionCode 15.
+
 ## 4.0.2 — 15 Dec 2026
 
 - Language packs: real downloadable Nepali, Chakma, Sylheti, German, Spanish, Portuguese, Chinese and Japanese packs (packs-v4), built from openly licensed sources; see docs/language-packs.md.
