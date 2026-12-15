@@ -94,7 +94,7 @@ fun PacksScreen(vm: MainViewModel) {
                     EmojiSize.entries.forEach { size ->
                         val label = emojiSizeLabel(size.name)
                         if (emojiSize == size.name.lowercase()) {
-                            Button(modifier = Modifier.align(Alignment.End), onClick = {}) { Text(label, fontFamily = NokshiBody) }
+                            Button(modifier = Modifier.weight(1f), onClick = {}) { Text(label, fontFamily = NokshiBody) }
                         } else {
                             OutlinedButton(modifier = Modifier.weight(1f), onClick = {
                                 emojiSize = size.name.lowercase()
@@ -125,7 +125,7 @@ fun PacksScreen(vm: MainViewModel) {
             }
         }
 
-        SectionTitle(
+        if (DownloadablePacks.ALL.any { matches(it.id + downloadablePackName(it.id)) }) SectionTitle(
             tr("Downloadable language packs", "ডাউনলোডযোগ্য ভাষা প্যাক"),
             tr("Word lists for suggestions and autocorrect, checked with SHA-256.", "সাজেশন ও অটোকারেক্টের শব্দতালিকা, SHA-256 দিয়ে যাচাই করা।"),
         )
@@ -166,7 +166,7 @@ fun PacksScreen(vm: MainViewModel) {
             }
         }
 
-        SectionTitle(
+        if ((EmojiPacks.ALL + SuggestionPacks.ALL).any { matches(it.id + it.title) }) SectionTitle(
             tr("Bundled packs", "বিল্ট-ইন প্যাক"),
             tr("Already in the app, nothing to download.", "অ্যাপেই আছে, ডাউনলোড লাগবে না।"),
         )
@@ -179,7 +179,7 @@ fun PacksScreen(vm: MainViewModel) {
             }
         }
 
-        SectionTitle(
+        if (FontPacks.ALL.any { matches(it.id + it.title) }) SectionTitle(
             tr("Font packs", "ফন্ট প্যাক"),
             tr("The font the keys and suggestions are drawn in.", "কি আর সাজেশন যে ফন্টে দেখাবে।"),
         )
@@ -190,7 +190,7 @@ fun PacksScreen(vm: MainViewModel) {
                     Text(pack.title, style = MaterialTheme.typography.titleMedium, fontFamily = NokshiBody, fontWeight = FontWeight.SemiBold)
                     Text(fontPackDescription(pack.id), style = MaterialTheme.typography.bodyMedium, fontFamily = NokshiBody, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (fontPack == pack.id) {
-                        Button(modifier = Modifier.align(Alignment.End), onClick = {}) { Text(tr("Active", "চালু আছে"), fontFamily = NokshiBody) }
+                        Button(modifier = Modifier.weight(1f), onClick = {}) { Text(tr("Active", "চালু আছে"), fontFamily = NokshiBody) }
                     } else {
                         OutlinedButton(enabled = busy == null, onClick = {
                             busy = pack.id; status = tr("Downloading ${pack.title}…", "${pack.title} ডাউনলোড হচ্ছে…")
@@ -211,7 +211,7 @@ fun PacksScreen(vm: MainViewModel) {
             }
         }
 
-        SectionTitle(
+        if (LanguagePacks.ALL.any { matches(it.id + it.title) }) SectionTitle(
             tr("Language packs", "ভাষা প্যাক"),
             tr("The keyboard layouts each language brings.", "প্রতিটি ভাষায় যেসব কিবোর্ড লেআউট পাবেন।"),
         )
