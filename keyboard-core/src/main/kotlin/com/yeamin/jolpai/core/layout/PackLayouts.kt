@@ -1,8 +1,8 @@
 package com.yeamin.jolpai.core.layout
 
-import com.yeamin.jolpai.core.model.EnterAction
 import com.yeamin.jolpai.core.model.Key
 import com.yeamin.jolpai.core.model.KeyAction
+import com.yeamin.jolpai.core.model.KeyRow
 import com.yeamin.jolpai.core.model.KeyStyle
 import com.yeamin.jolpai.core.model.KeyboardLayout
 import com.yeamin.jolpai.core.model.KeyboardPage
@@ -10,7 +10,7 @@ import com.yeamin.jolpai.core.model.LayoutId
 
 /** Layouts for the downloadable language packs (packs-v4). Dictionary words come from the pack. */
 object PackLayouts {
-    fun build(id: LayoutId, shifted: Boolean, enter: EnterAction): KeyboardLayout {
+    fun build(id: LayoutId, shifted: Boolean, enter: Key): KeyboardLayout {
         val rows = when (id) {
             LayoutId.GERMAN -> listOf("qwertzuiopü", "asdfghjklöä", "yxcvbnmß")
             LayoutId.SPANISH -> listOf("qwertyuiop", "asdfghjklñ", "zxcvbnmáé")
@@ -24,22 +24,22 @@ object PackLayouts {
         }
         fun graphemes(row: String): List<String> { val out = mutableListOf<String>(); var i = 0; while (i < row.length) { val cp = Character.codePointAt(row, i); out.add(String(Character.toChars(cp))); i += Character.charCount(cp) }; return out }
         fun key(s: String): Key { val label = if (shifted) s.uppercase() else s; return Key(label, KeyAction.Text(label)) }
-        val out = mutableListOf<List<Key>>()
+        val out = mutableListOf<KeyRow>()
         rows.forEachIndexed { index, row ->
             val keys = graphemes(row).map { key(it) }.toMutableList()
             if (index == rows.lastIndex) {
-                keys.add(0, Key("⇧", KeyAction.Shift, weight = 1.5f, style = if (shifted) KeyStyle.ACTIVE else KeyStyle.FUNCTION))
-                keys.add(Key("⌫", KeyAction.Delete, weight = 1.5f, style = KeyStyle.FUNCTION))
+                keys.add(0, Key("⇧", KeyAction.Shift, width = 1.5f, style = KeyStyle.FUNCTION))
+                keys.add(Key("⌫", KeyAction.Delete, width = 1.5f, style = KeyStyle.FUNCTION))
             }
-            out.add(keys)
+            out.add(KeyRow(keys))
         }
-        out.add(listOf(
-            Key("?123", KeyAction.SwitchPage(KeyboardPage.SYMBOLS), weight = 1.5f, style = KeyStyle.FUNCTION),
+        out.add(KeyRow(listOf(
+            Key("?123", KeyAction.SwitchPage(KeyboardPage.SYMBOLS), width = 1.5f, style = KeyStyle.FUNCTION),
             Key(",", KeyAction.Text(",")),
-            Key(id.title, KeyAction.Space, weight = 4f),
+            Key(id.displayName, KeyAction.Space, width = 4f, style = KeyStyle.SPACE),
             Key(".", KeyAction.Text(".")),
-            Key(enter.label, KeyAction.Enter, weight = 1.5f, style = KeyStyle.FUNCTION)
-        ))
+            enter
+        )))
         return KeyboardLayout(out)
     }
 }
