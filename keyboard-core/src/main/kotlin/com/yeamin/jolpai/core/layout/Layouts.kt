@@ -27,7 +27,7 @@ class LayoutFactory(
     /** Show a row of digits above the letters (then digits leave the top row's long-press). */
     private val numberRow: Boolean = false,
     /** Bottom row, space bar and letter hints like Jolpai, Ridmik or Gboard. */
-    private val look: com.yeamin.jolpai.core.settings.KeyLook = com.yeamin.jolpai.core.settings.KeyLook.JOLPAI,
+    private val look: com.yeamin.jolpai.core.settings.KeyLook = com.yeamin.jolpai.core.settings.KeyLook.JOLPAI, private val bottomGlobe: Boolean = false,
 ) {
 
     private data class CacheKey(val id: LayoutId, val page: KeyboardPage, val shifted: Boolean, val bottom: BottomVariant)
@@ -443,15 +443,15 @@ class LayoutFactory(
             listOf(
                 pageSwitch,
                 *when {
-                    field.isPassword -> arrayOf(comma.copy(zone = GestureZone.COMMA), spaceKey(id, 5f + extraSpace))
+                    field.isPassword -> arrayOf(comma.copy(zone = GestureZone.COMMA), spaceKey(id, 5f + extraSpace - if (bottomGlobe) 1f else 0f))
                     // The বাংলা (বাংলাদেশ) layout matches Gboard's bottom row: comma, emoji,
                     // space, cursor-move, then । and enter. Tap moves right, hold moves left.
-                    id == LayoutId.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 3f + extraSpace), cursorKey())
+                    id == LayoutId.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 3f + extraSpace - if (bottomGlobe) 1f else 0f), cursorKey())
                     // Gboard puts the comma before the emoji key.
-                    look == com.yeamin.jolpai.core.settings.KeyLook.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 4f + extraSpace))
-                    else -> arrayOf(emojiKey(), comma.copy(zone = GestureZone.COMMA), spaceKey(id, 4f + extraSpace))
+                    look == com.yeamin.jolpai.core.settings.KeyLook.GBOARD -> arrayOf(comma.copy(zone = GestureZone.COMMA), emojiKey(), spaceKey(id, 4f + extraSpace - if (bottomGlobe) 1f else 0f))
+                    else -> arrayOf(emojiKey(), comma.copy(zone = GestureZone.COMMA), spaceKey(id, 4f + extraSpace - if (bottomGlobe) 1f else 0f))
                 },
-                period.copy(zone = GestureZone.PERIOD),
+                *globeKey(), period.copy(zone = GestureZone.PERIOD),
                 enter,
             ),
         )
@@ -463,7 +463,7 @@ class LayoutFactory(
         longPress = KeyAction.MoveCursor(-1),
     )
 
-    private fun emojiKey(): Key =
+    private fun globeKey(): Array<Key> = if (bottomGlobe) arrayOf(Key("", KeyAction.NextLayout, style = KeyStyle.FUNCTION, icon = KeyIcon.LANGUAGE)) else emptyArray() private fun emojiKey(): Key =
         Key("😊", KeyAction.ShowPanel(Panel.EMOJI), style = KeyStyle.FUNCTION, icon = KeyIcon.EMOJI)
 
     /** A symbol with Ridmik's corner hint (if it has one) as its first long-press choice. */
