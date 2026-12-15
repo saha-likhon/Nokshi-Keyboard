@@ -26,6 +26,7 @@ jobs:
       - name: Build packs from licensed sources
         run: |
           python3 -m py_compile scripts/build_language_packs.py
+          grep -n PACKS scripts/build_language_packs.py
           python3 scripts/build_language_packs.py --out dist/packs
           ls -lh dist/packs
           cat dist/packs/RELEASE_NOTES.md >> "$GITHUB_STEP_SUMMARY"
