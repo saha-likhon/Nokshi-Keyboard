@@ -401,7 +401,7 @@ class KeyboardController(
     fun updateSettings(newSettings: KeyboardSettings) {
         val first = !settingsLoaded
         val layoutsChanged = newSettings.enabledLayouts != settings.enabledLayouts || newSettings.numberRow != settings.numberRow ||
-            newSettings.keyLook != settings.keyLook
+            newSettings.keyLook != settings.keyLook || newSettings.bottomGlobe != settings.bottomGlobe
         settings = newSettings
         settingsLoaded = true
         if (layoutsChanged) layouts = layoutFactory(newSettings)
@@ -1716,7 +1716,7 @@ class KeyboardController(
         }
     }
 
-    private fun layoutFactory(s: KeyboardSettings) = LayoutFactory(s.enabledLayouts, s.numberRow, s.keyLook)
+    private fun layoutFactory(s: KeyboardSettings) = LayoutFactory(s.enabledLayouts, s.numberRow, s.keyLook, s.bottomGlobe)
 
     private fun buildState() = KeyboardUiState(
         layout = layouts.build(activeLayout, page, shift != ShiftState.OFF, editorField),
