@@ -18,9 +18,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -31,79 +33,89 @@ import com.yeamin.jolpai.core.packs.FontPacks
 import com.yeamin.jolpai.core.packs.LanguagePacks
 import com.yeamin.jolpai.core.packs.SuggestionPacks
 import com.yeamin.jolpai.core.smart.EmojiSize
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-/** v4 packs: searchable cards, persisted emoji size, font pack, smart toggle and install state. */
 @Composable
 fun PacksScreen() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("nokshi_packs", Context.MODE_PRIVATE) }
     var emojiSize by remember { mutableStateOf(prefs.getString("emoji_size", "medium") ?: "medium") }
     var fontPack by remember { mutableStateOf(prefs.getString("font_pack", "font-system") ?: "font-system") }
-    var smart by remember { mutableStateOf(prefs.getBoolean("smart_typing", true)) }
-    var installed by remember { mutableStateOf(prefs.getStringSet("installed_packs", emptySet()) ?: emptySet()) }
+    var smart by remember { mutableStateOf(prefs.getBoolean("smart_suggestions", true)) }
     var query by remember { mutableStateOf("") }
-    val q = query.trim().lowercase()
-    fun match(vararg values: String) = q.isEmpty() || values.any { it.lowercase().contains(q) }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    var installed by remember { mutableStateOf(DownloadablePacks.ALL.filter { PackInstaller.isInstalled(context, it.id) }.map { it.id }.toSet()) }
+    var busy by remember { mutableStateOf<String?>(null) }
+    var status by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { PackInstaller.loadInstalled(context) } }
+    fun matches(text: String) = query.isBlank() || text.contains(query, ignoreCase = true)
+    Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Packs", style = MaterialTheme.typography.headlineSmall)
-        Text("Language, emoji, font and suggestion packs. Free, offline, no ads.", style = MaterialTheme.typography.bodyMedium)
-        OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text("Search packs") }, singleLine = true)
+        OutlinedTextField(query, { query = it }, label = { Text("Search packs") }, modifier = Modifier.fillMaxWidth())
+        if (status.isNotEmpty()) Text(status)
         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
-            Text("OTP", style = MaterialTheme.typography.titleMedium)
-            Text("Verification codes from messages and clipboard are suggested above the keyboard. Normal pasted text is never shortened to a number.")
+            Text("Emoji size", style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { EmojiSize.entries.forEach { size ->
+                if (emojiSize == size.name.lowercase()) Button(onClick = {}) { Text(size.name) }
+                else OutlinedButton(onClick = { emojiSize = size.name.lowercase(); prefs.edit().putString("emoji_size", emojiSize).apply() }) { Text(size.name) }
+            } }
         } }
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Language packs", style = MaterialTheme.typography.titleMedium)
-            LanguagePacks.ALL.filter { match(it.title, it.titleBn) }.forEach { pack ->
-                Text(pack.title + " · " + pack.titleBn + " · " + pack.layouts.joinToString(", "))
-            }
-        } }
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Downloadable language packs", style = MaterialTheme.typography.titleMedium)
-            DownloadablePacks.ALL.filter { match(it.packId) }.forEach { pack ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(pack.packId.removePrefix("lang-").replaceFirstChar { it.uppercase() } + " v" + pack.version)
-                    if (pack.packId in installed) {
-                        OutlinedButton(onClick = { installed = installed - pack.packId; prefs.edit().putStringSet("installed_packs", installed).apply() }) { Text("Remove") }
-                    } else {
-                        Button(onClick = { installed = installed + pack.packId; prefs.edit().putStringSet("installed_packs", installed).apply() }) { Text("Install") }
-                    }
-                }
-            }
-        } }
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Emoji packs", style = MaterialTheme.typography.titleMedium)
-            EmojiPacks.ALL.filter { match(it.title, it.titleBn) }.forEach { pack -> Text(pack.title + " · " + pack.titleBn + "  " + pack.items.joinToString(" ")) }
-            Spacer(Modifier.height(4.dp))
-            Text("Emoji size", style = MaterialTheme.typography.titleSmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                EmojiSize.entries.forEach { size ->
-                    if (emojiSize == size.id) Button(onClick = {}) { Text(size.id) }
-                    else OutlinedButton(onClick = { emojiSize = size.id; prefs.edit().putString("emoji_size", size.id).apply() }) { Text(size.id) }
-                }
-            }
-        } }
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Font packs", style = MaterialTheme.typography.titleMedium)
-            FontPacks.ALL.filter { match(it.title) }.forEach { pack ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(pack.title)
-                    if (fontPack == pack.id) Button(onClick = {}) { Text("Selected") }
-                    else OutlinedButton(onClick = { fontPack = pack.id; prefs.edit().putString("font_pack", pack.id).apply() }) { Text("Select") }
-                }
-            }
-            Text("Custom font: add a .ttf, .otf or .ttc file from font settings.")
-        } }
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Suggestion packs", style = MaterialTheme.typography.titleMedium)
-            SuggestionPacks.ALL.filter { match(it.title, it.titleBn) }.forEach { pack -> Text(pack.title + " · " + pack.titleBn + " · " + pack.items.take(8).joinToString(", ")) }
-        } }
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("Smart typing", style = MaterialTheme.typography.titleMedium)
-                Switch(smart, { smart = it; prefs.edit().putBoolean("smart_typing", it).apply() })
+                Text("Smart suggestions")
+                Switch(smart, { smart = it; prefs.edit().putBoolean("smart_suggestions", it).apply() })
             }
-            Text("Spelling, prefix matching, smart ranking and smart punctuation.")
         } }
+        Text("Downloadable language packs", style = MaterialTheme.typography.titleMedium)
+        DownloadablePacks.ALL.filter { matches(it.id) }.forEach { pack ->
+            Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
+                Text(pack.id.removePrefix("lang-").replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.titleMedium)
+                Text("Version " + pack.version + " packs-v4 SHA-256 verified")
+                Spacer(Modifier.height(8.dp))
+                if (pack.id in installed) OutlinedButton(enabled = busy == null, onClick = {
+                    busy = pack.id
+                    scope.launch(Dispatchers.IO) {
+                        PackInstaller.remove(context, pack.id)
+                        withContext(Dispatchers.Main) { installed = installed - pack.id; busy = null; status = pack.id + " removed" }
+                    }
+                }) { Text(if (busy == pack.id) "Working" else "Remove") }
+                else Button(enabled = busy == null, onClick = {
+                    busy = pack.id; status = "Downloading " + pack.id
+                    scope.launch(Dispatchers.IO) {
+                        try {
+                            val count = PackInstaller.install(context, pack)
+                            withContext(Dispatchers.Main) { installed = installed + pack.id; busy = null; status = pack.id + " installed: " + count + " words" }
+                        } catch (e: Exception) {
+                            withContext(Dispatchers.Main) { busy = null; status = "Failed: " + (e.message ?: e.javaClass.simpleName) }
+                        }
+                    }
+                }) { Text(if (busy == pack.id) "Downloading" else "Download") }
+            } }
+        }
+        Text("Bundled packs", style = MaterialTheme.typography.titleMedium)
+        (EmojiPacks.ALL + SuggestionPacks.ALL).filter { matches(it.title + it.titleBn) }.forEach { pack ->
+            Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
+                Text(pack.title, style = MaterialTheme.typography.titleMedium)
+                Text(pack.items.joinToString(" "))
+            } }
+        }
+        Text("Font packs", style = MaterialTheme.typography.titleMedium)
+        FontPacks.ALL.filter { matches(it.title) }.forEach { pack ->
+            Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
+                Text(pack.title, style = MaterialTheme.typography.titleMedium)
+                Text(pack.family)
+                if (fontPack == pack.id) Button(onClick = {}) { Text("Active") }
+                else OutlinedButton(onClick = { fontPack = pack.id; prefs.edit().putString("font_pack", pack.id).apply() }) { Text("Use") }
+            } }
+        }
+        Text("Language packs", style = MaterialTheme.typography.titleMedium)
+        LanguagePacks.ALL.filter { matches(it.title + it.titleBn) }.forEach { pack ->
+            Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
+                Text(pack.title, style = MaterialTheme.typography.titleMedium)
+                Text(pack.layouts.joinToString())
+            } }
+        }
     }
 }
