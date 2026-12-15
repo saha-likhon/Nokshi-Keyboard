@@ -171,7 +171,7 @@ private enum class Mode(val icon: String, val label: String) {
 private var lastMode = Mode.EMOJI
 
 /** A section of the emoji list: its category icon, title and emoji. */
-private fun emojiScale(context: android.content.Context): Float = when (context.getSharedPreferences("nokshi_packs", android.content.Context.MODE_PRIVATE).getString("emoji_size", "medium")) { "small" -> 0.85f; "large" -> 1.2f; else -> 1f }; private class EmojiSection(val key: String, val icon: String, val title: String, val emoji: List<String>)
+private fun emojiScale(context: android.content.Context): Float = when (context.getSharedPreferences("nokshi_packs", android.content.Context.MODE_PRIVATE).getString("emoji_size", "medium")) { "small" -> 0.85f; "large" -> 1.2f; "xlarge" -> 1.5f; else -> 1f }; private class EmojiSection(val key: String, val icon: String, val title: String, val emoji: List<String>)
 
 /**
  * Emoji (with skin tones, recents, favourites and search in English and Bangla), GIFs, the
@@ -343,6 +343,8 @@ private fun ModeButton(mode: Mode, selected: Boolean, colors: PanelColors, modif
 @Composable
 private fun EmojiPages(data: EmojiPanelData, query: String, colors: PanelColors, actions: EmojiPanelActions, onLongPress: (Emoji?) -> Unit) {
     val emoji = data.emoji
+    // Cell grows with the emoji so xlarge is bigger, not just clipped in a 44dp cell.
+    val cellSize = (44 * emojiScale(androidx.compose.ui.platform.LocalContext.current)).dp
     if (emoji == null) {
         Empty("Loading emoji…", colors)
         return
@@ -356,7 +358,7 @@ private fun EmojiPages(data: EmojiPanelData, query: String, colors: PanelColors,
         } else {
             Column(Modifier.fillMaxSize()) {
                 SectionTitle("Results for “$query”", colors)
-                LazyVerticalGrid(columns = GridCells.Adaptive(44.dp), modifier = Modifier.fillMaxSize()) {
+                LazyVerticalGrid(columns = GridCells.Adaptive(cellSize), modifier = Modifier.fillMaxSize()) {
                     items(found) { e -> EmojiCell(e, onClick = { actions.insert(e) }, onLongClick = { onLongPress(emoji.find(e)) }) }
                 }
             }
@@ -402,7 +404,7 @@ private fun EmojiPages(data: EmojiPanelData, query: String, colors: PanelColors,
             }
         }
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(44.dp),
+            columns = GridCells.Adaptive(cellSize),
             state = grid,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 4.dp),
