@@ -1,7 +1,7 @@
 package com.yeamin.jolpai
 
 import android.content.Context
-import com.yeamin.jolpai.core.settings.KeyboardSettingsRepository
+
 import com.yeamin.jolpai.ui.CustomKeyFont
 import java.io.File
 import java.net.HttpURLConnection
@@ -36,7 +36,7 @@ object FontPackInstaller {
                     if (target.exists()) target.delete()
                     check(tmp.renameTo(target)) { "Could not save font" }
                 }
-                KeyboardSettingsRepository(context).setCustomKeyFont(title)
+                true
                 true
             }.getOrDefault(false)
         }
