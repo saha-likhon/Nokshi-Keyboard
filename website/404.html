@@ -7,11 +7,60 @@
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#B23A22">
 <link rel="icon" type="image/png" href="/assets/icon.png">
-<style>body{font-family:system-ui,sans-serif;background:#FBF3E4;color:#15172A;margin:0}main{max-width:640px;margin:0 auto;padding:72px 22px;text-align:center}h1{color:#B23A22}a{color:#8A2A17;font-weight:700}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B23A22;--deep:#8A2A17;--ink:#15172A;--gold:#F2B134;--ivory:#FBF3E4;--paper:#F5EDDC;--card:#FFF9EC;--on-paper:#15172A;--muted:#58564f;--line:rgba(21,23,42,.25);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--paper:#10111d;--card:#1a1c2d;--on-paper:#F5EDDC;--muted:#AAA9B8;--line:rgba(245,237,220,.25)}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--on-paper);font:400 17px/1.75 "Hind Siliguri",system-ui,sans-serif}
+a{color:var(--red)}@media (prefers-color-scheme:dark){a{color:var(--gold)}}
+h1,h2,h3{font-family:"Anek Bangla","Hind Siliguri",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header{background:var(--red);color:var(--ivory);position:relative;overflow:hidden}
+nav{display:flex;align-items:center;gap:26px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px "Anek Bangla";color:var(--ivory)}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85;color:var(--ivory)}nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;background:var(--gold);color:var(--ink)!important;font:800 17px "Anek Bangla";text-decoration:none;padding:14px 28px;border-radius:12px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s;margin:10px 10px 10px 0}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.btn.sm{padding:8px 18px;font-size:15px;box-shadow:3px 3px 0 var(--ink);margin:0}
+.btn.line{background:transparent;color:inherit!important;box-shadow:none;border:2px solid currentColor}
+main{padding:56px 0 72px}
+.article{max-width:820px}
+.kick{font:800 15px "Anek Bangla";letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.15;font-weight:800;margin:0 0 16px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.25;font-weight:800;margin:42px 0 12px;color:var(--deep)}
+@media (prefers-color-scheme:dark){h2{color:var(--gold)}}
+h3{font-size:22px;margin:28px 0 8px}
+p{margin:0 0 16px}.lede{font-size:19px;color:var(--muted)}.muted{color:var(--muted)}
+ul,ol{padding-left:22px}li{margin:6px 0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);padding:2px 8px;border-radius:6px;word-break:break-all}
+table{border-collapse:collapse;width:100%;margin:18px 0;background:var(--card)}
+td,th{border:1px solid var(--line);padding:10px 14px;text-align:left}
+.card{background:var(--card);border:2px solid var(--on-paper);border-radius:22px;padding:24px 26px;margin:20px 0}
+details{border-top:2px solid var(--on-paper);padding:18px 0}details:last-of-type{border-bottom:2px solid var(--on-paper)}
+summary{cursor:pointer;font:800 21px "Anek Bangla","Hind Siliguri",sans-serif}
+footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15px}
+footer a{color:var(--ivory)}
+.foot{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}.foot a{margin-right:22px}
+.mid{font:800 clamp(26px,5vw,46px) "Anek Bangla";color:var(--gold);margin:0 0 26px}
+@media (max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}main{padding:40px 0 56px}}
+[lang="bn"],[lang="bn"] *{letter-spacing:0!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body><main>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="brand" href="/" aria-label="Nokshi Keyboard home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#15172A"/><path d="M28 8 13 31" stroke="#FBF3E4" stroke-width="2.6" stroke-linecap="round"/><path d="M28 8c8 4 3 13-5 13s-9 7-4 12" fill="none" stroke="#F2B134" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/></svg><span>নকশী</span></a>
+<ul><li><a href="/#whats-new">What’s new</a></li><li><a href="/#features">Features</a></li><li><a href="/#install">Install</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/#bangla" lang="bn">বাংলা</a></li></ul>
+<a class="btn sm" href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.2">Download</a>
+</nav></div></header><main><div class="wrap article">
 <h1>পেজটি পাওয়া যায়নি</h1>
 <p>দুঃখিত, এই ঠিকানায় কোনো পেজ নেই। নকশী কিবোর্ডের হোমপেজ থেকে শুরু করুন।</p>
 <p><a href="/">হোমপেজ</a> · <a href="/blog/best-bangla-keyboard.html">বাংলা কিবোর্ড গাইড</a> · <a href="/privacy.html">Privacy Policy</a></p>
-</main></body>
+</div></main><footer><div class="wrap"><p class="mid">Made in Bangladesh <span lang="bn">· বাংলাদেশে তৈরি</span></p><div class="foot"><div><a href="https://github.com/saha-likhon/Nokshi-Keyboard">GitHub</a><a href="https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd">BengalLaunch</a><a href="https://rakeshsahalikhon.itch.io/nokshi-keyboard">itch.io</a><a href="https://sourceforge.net/projects/nokshi-keyboard/">SourceForge</a><a href="https://www.facebook.com/profile.php?id=61597336420119">Facebook Page</a><a href="https://www.facebook.com/groups/3657172294461142">Facebook Group</a><a href="https://t.me/nokshikeyboard">Telegram</a><a href="mailto:sahalikhon.official@gmail.com">sahalikhon.official@gmail.com</a></div><div>Free · No ads · Offline</div></div><div style="margin-top:14px"><a href="/blog/best-bangla-keyboard.html">সেরা বাংলা কিবোর্ড কোনটি? ফ্রি বাংলা কিবোর্ড ডাউনলোড গাইড</a> · <a href="/blog/avro-bangla-typing-guide.html">অভ্র দিয়ে বাংলা লেখার গাইড</a> · <a href="/blog/bangla-juktakkhor-guide.html">বাংলা যুক্তাক্ষর লেখার গাইড</a> · <a href="/blog/nokshi-faq.html">FAQ ও সমস্যার সমাধান</a> · <a href="/privacy.html">Privacy Policy</a></div></div></footer>
+</body>
 </html>
