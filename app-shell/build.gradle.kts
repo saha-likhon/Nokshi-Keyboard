@@ -20,7 +20,7 @@ android {
     compileSdk = 36
     buildToolsVersion = "36.1.0"
 
-    defaultConfig {
+    testOptions { unitTests.all { it.testLogging { showStandardStreams = true; exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } } }    defaultConfig {
         applicationId = "com.likhon.nokshikeyboard"
         minSdk = 26
         targetSdk = 36
