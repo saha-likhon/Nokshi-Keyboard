@@ -44,12 +44,12 @@ object UpdateNotifier {
      * calls this once per version. Android 13+ needs the notification permission: without
      * it nothing is posted (and nothing crashes); the in-app update card still shows.
      */
-    fun postUpdateNotification(context: Context, release: LatestRelease) {
+    fun postUpdateNotification(context: Context, release: LatestRelease): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) return
+        ) return false
         val app = context.applicationContext
-        val manager = app.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        val manager = app.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
                 NotificationChannel(
@@ -76,6 +76,6 @@ object UpdateNotifier {
             .setAutoCancel(true)            .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
-        runCatching { manager.notify(NOTIFICATION_ID, notification) }
+        return runCatching { manager.notify(NOTIFICATION_ID, notification) }.isSuccess } fun cancelUpdateNotification(context: Context) { val manager = context.applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager; manager?.cancel(NOTIFICATION_ID)
     }
 }
