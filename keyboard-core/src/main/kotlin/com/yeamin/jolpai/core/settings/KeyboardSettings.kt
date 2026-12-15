@@ -60,7 +60,7 @@ data class KeyboardSettings(
     /** Swipe along the space bar to move the cursor; swipe left from backspace to delete words. */
     val cursorSwipe: Boolean = true,
     val cursorPad: Boolean = false,
-    val globeAction: GlobeAction = GlobeAction.CYCLE_LAYOUTS,
+    val globeAction: GlobeAction = GlobeAction.CYCLE_LAYOUTS, val bottomGlobe: Boolean = false,
     val languageOrder: List<LayoutId> = (LayoutId.DEFAULT_ENABLED + LayoutId.entries.filter { it !in LayoutId.DEFAULT_ENABLED }),
     /** In space-bar trackpad mode (hold space), moving up or down moves the cursor between lines. */
     val trackpadVertical: Boolean = true,
@@ -368,7 +368,7 @@ class KeyboardSettingsRepository @Inject constructor(
                 clipboardRetention = ClipRetention.fromStorageKey(p[CLIPBOARD_RETENTION]),
                 cursorSwipe = p[CURSOR_SWIPE] ?: true,
                 cursorPad = p[CURSOR_PAD] ?: false,
-                globeAction = GlobeAction.fromStorage(p[GLOBE_ACTION]),
+                globeAction = GlobeAction.fromStorage(p[GLOBE_ACTION]), bottomGlobe = p[BOTTOM_GLOBE] ?: false,
                 languageOrder = p[LANGUAGE_ORDER]?.split(',')?.mapNotNull { runCatching { LayoutId.valueOf(it.trim()) }.getOrNull() }?.distinct()?.takeIf { it.isNotEmpty() } ?: (LayoutId.DEFAULT_ENABLED + LayoutId.entries.filter { it !in LayoutId.DEFAULT_ENABLED }),
                 trackpadVertical = p[TRACKPAD_VERTICAL] ?: true,
                 enterHoldEmoji = p[ENTER_HOLD_EMOJI] ?: false,
@@ -456,7 +456,7 @@ class KeyboardSettingsRepository @Inject constructor(
     suspend fun setClipboardRetention(value: ClipRetention) = dataStore.edit { it[CLIPBOARD_RETENTION] = value.storageKey }
     suspend fun setCursorSwipe(value: Boolean) = dataStore.edit { it[CURSOR_SWIPE] = value }
     suspend fun setCursorPad(v: Boolean) = dataStore.edit { it[CURSOR_PAD] = v }
-    suspend fun setGlobeAction(v: GlobeAction) = dataStore.edit { it[GLOBE_ACTION] = v.storageKey }
+    suspend fun setGlobeAction(v: GlobeAction) = dataStore.edit { it[GLOBE_ACTION] = v.storageKey } suspend fun setBottomGlobe(v: Boolean) = dataStore.edit { it[BOTTOM_GLOBE] = v }
     suspend fun setLanguageOrder(v: List<LayoutId>) = dataStore.edit { it[LANGUAGE_ORDER] = v.distinct().map { id -> id.name }.joinToString() }
     suspend fun setTrackpadVertical(value: Boolean) = dataStore.edit { it[TRACKPAD_VERTICAL] = value }
     suspend fun setEnterHoldEmoji(value: Boolean) = dataStore.edit { it[ENTER_HOLD_EMOJI] = value }
@@ -625,7 +625,7 @@ class KeyboardSettingsRepository @Inject constructor(
         val CLIPBOARD_RETENTION = stringPreferencesKey("clipboard_retention")
         val CURSOR_SWIPE = booleanPreferencesKey("cursor_swipe")
         val CURSOR_PAD = booleanPreferencesKey("cursor_pad")
-        val GLOBE_ACTION = stringPreferencesKey("globe_action")
+        val GLOBE_ACTION = stringPreferencesKey("globe_action"); val BOTTOM_GLOBE = booleanPreferencesKey("bottom_globe")
         val LANGUAGE_ORDER = stringPreferencesKey("language_order")
         val TRACKPAD_VERTICAL = booleanPreferencesKey("trackpad_vertical")
         val ENTER_HOLD_EMOJI = booleanPreferencesKey("enter_hold_emoji")
@@ -685,7 +685,7 @@ class KeyboardSettingsRepository @Inject constructor(
         val BACKUP_KEYS: Set<String> = listOf(
             AUTO_CAPITALIZE, DOUBLE_SPACE_PERIOD, BANGLA_AUTO_VOWELS, REMEMBER_LAST_LAYOUT, DEFAULT_LAYOUT, LAST_LAYOUT, ENABLED_LAYOUTS,
             SHOW_SUGGESTIONS, AUTO_CORRECT, NEXT_WORD, LEARNING, BLOCK_OFFENSIVE, CLIPBOARD_HISTORY, CLIPBOARD_IMAGES,
-            CLIPBOARD_RETENTION, CURSOR_SWIPE, CURSOR_PAD, GLOBE_ACTION, LANGUAGE_ORDER, TRACKPAD_VERTICAL, ENTER_HOLD_EMOJI, ENTER_HOLD_SELECT, LONG_PRESS, PREDICTIVE_TOUCH, TOUCH_CALIBRATION, GESTURES, TOOLBAR, TOOLBAR_SEEN, LAYOUTS_SEEN, PANEL_PLACEMENT, APP_THEME_MODE, KEY_LOOK, EMOJI_TONE, EMOJI_SUGGESTIONS, SMART_PREDICTIONS, ENGLISH_MODEL, BANGLA_MODEL, BANGLISH_MODEL, BANGLISH_SUGGESTIONS, VOICE_LANGUAGE, THEME_ID,
+            CLIPBOARD_RETENTION, CURSOR_SWIPE, CURSOR_PAD, GLOBE_ACTION, BOTTOM_GLOBE, LANGUAGE_ORDER, TRACKPAD_VERTICAL, ENTER_HOLD_EMOJI, ENTER_HOLD_SELECT, LONG_PRESS, PREDICTIVE_TOUCH, TOUCH_CALIBRATION, GESTURES, TOOLBAR, TOOLBAR_SEEN, LAYOUTS_SEEN, PANEL_PLACEMENT, APP_THEME_MODE, KEY_LOOK, EMOJI_TONE, EMOJI_SUGGESTIONS, SMART_PREDICTIONS, ENGLISH_MODEL, BANGLA_MODEL, BANGLISH_MODEL, BANGLISH_SUGGESTIONS, VOICE_LANGUAGE, THEME_ID,
             HEIGHT_PORTRAIT, HEIGHT_LANDSCAPE, NUMBER_ROW, ONE_HANDED, FLOATING, FLOAT_X, FLOAT_Y, HAPTICS, KEY_SOUND, SOUND_VOLUME,
             KEY_FONT, BANGLA_KEY_FONT, SOUND_PACK, SPLIT_KEYS, FESTIVAL_THEMES, GIF_SEARCH,
         ).map { it.name }.toSet()
