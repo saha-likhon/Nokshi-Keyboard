@@ -159,7 +159,7 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
             ),
         )
 
-        SettingsGroup(tr("Starting layout", "শুরুর লেআউট")) {
+        SettingsGroup(tr("Starting layout & language switching", "শুরুর লেআউট ও ভাষা বদল")) {
             SettingsSwitch(
                 tr("Remember last layout", "শেষ লেআউট মনে রাখুন"),
                 tr("Start with the layout you used last", "শেষবার যে লেআউটে ছিলেন, সেটিতেই শুরু"),
@@ -175,10 +175,10 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
                 vm::setDefaultLayout,
                 UiR.drawable.ms_keyboard,
             )
-            SettingsChoice(tr("Globe key", "Globe key"), tr("Tap action for the globe key", "Globe key tap action"), GlobeAction.entries.map { it to if (it == GlobeAction.SYSTEM_SWITCHER) tr("System keyboard switcher", "System keyboard switcher") else tr("Cycle languages", "Cycle languages") }, settings.globeAction, vm::setGlobeAction, UiR.drawable.ms_keyboard)
-            SettingsSwitch(tr("Cursor pad (Ridmik style)", "Cursor pad"), tr("Show a cursor pad above the keyboard", "Show cursor pad above keyboard"), settings.cursorPad, vm::setCursorPad, UiR.drawable.ms_keyboard)
-            SettingsSwitch(tr("Bottom globe button", "Bottom globe button"), tr("Show a globe button in the bottom row", "Show a globe button in the bottom row"), settings.bottomGlobe, vm::setBottomGlobe, UiR.drawable.ms_keyboard); SettingsGroup(tr("Language order", "Language order")) {
-                val ordered = settings.orderedEnabledLayouts()
+            SettingsChoice(tr("Globe key", "গ্লোব কী"), tr("Tap action for the globe key", "গ্লোব কী চাপলে যা হবে"), GlobeAction.entries.map { it to if (it == GlobeAction.SYSTEM_SWITCHER) tr("System keyboard switcher", "System keyboard switcher") else tr("Cycle languages", "Cycle languages") }, settings.globeAction, vm::setGlobeAction, UiR.drawable.ms_keyboard)
+            SettingsSwitch(tr("Cursor pad (Ridmik style)", "কার্সর প্যাড (রিদমিক ধাঁচের)"), tr("Show a cursor pad above the keyboard", "কীবোর্ডের ওপরে কার্সর প্যাড দেখান"), settings.cursorPad, vm::setCursorPad, UiR.drawable.ms_keyboard)
+            SettingsSwitch(tr("Bottom globe button", "নিচের গ্লোব বোতাম"), tr("Show a globe button in the bottom row", "নিচের সারিতে গ্লোব বোতাম দেখান"), settings.bottomGlobe, vm::setBottomGlobe, UiR.drawable.ms_keyboard); SettingsGroup(tr("Language order", "Language order")) {
+                SettingsNote(tr("Language order", "ভাষার ক্রম")); val ordered = settings.orderedEnabledLayouts()
                 ordered.forEachIndexed { index, layout ->
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(layout.displayName, Modifier.weight(1f))
