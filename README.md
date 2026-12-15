@@ -9,7 +9,7 @@ A free, ad-free Bangla keyboard for Android. No account. Your typing stays on yo
 
 <p align="center">
   <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.1"><img src="https://img.shields.io/badge/Download-APK%20v4.0.1-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download APK v4.0.1"></a>
-  <a href="https://nokshikeyboard.asf.sale/"><img src="https://img.shields.io/badge/Website-nokshikeyboard.asf.sale-174B36?style=for-the-badge" alt="Website"></a>
+  <a href="https://getnokshi.asf.run/"><img src="https://img.shields.io/badge/Website-getnokshi.asf.run-174B36?style=for-the-badge" alt="Website"></a>
 </p>
 
 <p align="center">
@@ -749,6 +749,6 @@ Android 8.0 (Oreo) বা তার উপরের যেকোনো ভার
 
 </details>
 
-ডাউনলোড: [সর্বশেষ রিলিজ](https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest) · ওয়েবসাইট: [nokshikeyboard.asf.sale](https://nokshikeyboard.asf.sale/) · টেলিগ্রাম: [t.me/nokshikeyboard](https://t.me/nokshikeyboard)
+ডাউনলোড: [সর্বশেষ রিলিজ](https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest) · ওয়েবসাইট: [getnokshi.asf.run](https://getnokshi.asf.run/) · টেলিগ্রাম: [t.me/nokshikeyboard](https://t.me/nokshikeyboard)
 
 <p align="center"><sub>Made in Bangladesh 🇧🇩 · লিখুন নিজের মতো, বাংলার টানে</sub></p>

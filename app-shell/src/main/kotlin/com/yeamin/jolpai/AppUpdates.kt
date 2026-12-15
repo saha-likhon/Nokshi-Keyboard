@@ -25,7 +25,7 @@ object NokshiLinks {
     const val RELEASES = "https://github.com/saha-likhon/Nokshi-Keyboard/releases"
     const val LATEST_RELEASE = "https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest"
     const val NEW_ISSUE = "https://github.com/saha-likhon/Nokshi-Keyboard/issues/new"
-    const val LATEST_RELEASE_API = "https://api.github.com/repos/saha-likhon/Nokshi-Keyboard/releases/latest"; const val FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61597336420119"; const val FACEBOOK_GROUP = "https://www.facebook.com/groups/3657172294461142"; const val TELEGRAM = "https://t.me/nokshikeyboard"; const val WEBSITE = "https://nokshikeyboard.asf.sale/"
+    const val LATEST_RELEASE_API = "https://api.github.com/repos/saha-likhon/Nokshi-Keyboard/releases/latest"; const val FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61597336420119"; const val FACEBOOK_GROUP = "https://www.facebook.com/groups/3657172294461142"; const val TELEGRAM = "https://t.me/nokshikeyboard"; const val WEBSITE = "https://getnokshi.asf.run/"
 }
 
 /**
@@ -419,11 +419,11 @@ fun shareText(): String = tr(
     "Hey! If you ever struggle typing Bangla on your phone, try Nokshi Keyboard. It’s free, has no ads, " +
         "needs no account and works without internet. A student developer in Bangladesh made it. " +
         "The keys are big and easy, the themes are lovely, and typing Bangla finally feels nice. Thought of you 🙂\n" +
-        "https://nokshikeyboard.asf.sale/",
+        "https://getnokshi.asf.run/",
     "নিজের ভাষায় লিখতে পারাটাই তো আসল আনন্দ। 🇧🇩 বাংলাদেশে বানানো ফ্রি বাংলা কিবোর্ড " +
         "\"নকশী কিবোর্ড\" ব্যবহার করে দেখো। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না, নেট ছাড়াই চলে। " +
         "অভ্র, জাতীয়, প্রভাত, সব লেআউটই আছে, সঙ্গে সুন্দর থিম। আমাদের ভাষা, আমাদের কিবোর্ড।\n" +
-        "https://nokshikeyboard.asf.sale/",
+        "https://getnokshi.asf.run/",
 )
 
 /** Android's share sheet with a short pitch, in the app's language, with the download link. */

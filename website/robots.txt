@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nokshikeyboard.asf.sale/sitemap.xml
+Sitemap: https://getnokshi.asf.run/sitemap.xml
