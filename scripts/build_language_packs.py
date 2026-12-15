@@ -158,7 +158,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     licence_cache, index = {}, []
-      assert len(PACKS) == 8, PACKS
+    assert len(PACKS) == 8, PACKS
     for pack in PACKS:
         source_url, words = LOADERS[pack["kind"]](pack)
         if len(words) < pack["min_words"]:
