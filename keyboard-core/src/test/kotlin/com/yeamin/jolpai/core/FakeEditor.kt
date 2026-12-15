@@ -35,6 +35,7 @@ class FakeEditor(initial: String = "") : TextEditor {
 
     override fun run(command: EditorCommand, extendSelection: Boolean) {
         commands += command to extendSelection
+        if (command == EditorCommand.SELECT_ALL) selection = 0 to text.length
     }
 
     override fun commit(text: CharSequence) {
