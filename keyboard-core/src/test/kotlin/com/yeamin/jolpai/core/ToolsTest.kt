@@ -125,35 +125,32 @@ class ToolsControllerTest {
         assertTrue(!controller.state.value.selecting) // copying ends selection mode
     }
 
-    @Test fun `ctrl c x a v run copy cut select all paste`() {
+    @Test fun `long press edit actions run cut copy select all paste`() {
+        for ((command, editorCommand) in listOf(
+            EditCommand.CUT to EditorCommand.CUT, EditCommand.COPY to EditorCommand.COPY,
+            EditCommand.SELECT_ALL to EditorCommand.SELECT_ALL, EditCommand.PASTE to EditorCommand.PASTE,
+        )) {
+            key(KeyAction.Edit(command))
+            assertEquals(editorCommand to false, editor.commands.last())
+        }
+    }
+
+    @Test fun `c x a v type normally without a selection`() {
+        type("cxav")
+        assertEquals("cxav", editor.text.toString())
+    }
+
+    @Test fun `c x a v are shortcuts when text is selected`() {
+        type("hello")
         for ((letter, command) in listOf(
-            "c" to EditorCommand.COPY, "x" to EditorCommand.CUT,
+            "x" to EditorCommand.CUT, "c" to EditorCommand.COPY,
             "a" to EditorCommand.SELECT_ALL, "v" to EditorCommand.PASTE,
         )) {
-            key(KeyAction.Ctrl)
-            assertTrue(controller.state.value.ctrl)
+            editor.selection = 0 to 5
             key(KeyAction.Text(letter))
-            assertTrue(!controller.state.value.ctrl)
             assertEquals(command to false, editor.commands.last())
+            assertEquals("hello", editor.text.toString())
         }
-        assertEquals("", editor.text.toString()) // letters were shortcuts, not typed
-    }
-
-    @Test fun `ctrl is one-shot and other letters still type`() {
-        key(KeyAction.Ctrl); key(KeyAction.Text("b"))
-        assertEquals("b", editor.text.toString())
-        assertTrue(!controller.state.value.ctrl)
-        key(KeyAction.Ctrl); key(KeyAction.Ctrl) // tap again to disarm
-        key(KeyAction.Text("c"))
-        assertEquals("bc", editor.text.toString())
-    }
-
-    @Test fun `c x a v are shortcuts without ctrl when text is selected`() {
-        type("hello")
-        editor.selection = 0 to 5
-        key(KeyAction.Text("c"))
-        assertEquals(EditorCommand.COPY to false, editor.commands.last())
-        assertEquals("hello", editor.text.toString())
     }
 
     @Test fun `delete word`() {
