@@ -1,0 +1,42 @@
+name: Update emoji font
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-emoji-font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch latest Noto Color Emoji from google/fonts
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/google/fonts/main/ofl/notocoloremoji
+          curl -fsSL "$base/NotoColorEmoji%5Bwght%5D.ttf" -o /tmp/noto_color_emoji.ttf
+          curl -fsSL "$base/OFL.txt" -o /tmp/NOTO-COLOR-EMOJI-OFL.txt
+          ls -l /tmp/noto_color_emoji.ttf
+          sha256sum /tmp/noto_color_emoji.ttf keyboard-ui/src/main/res/font/noto_color_emoji.ttf || true
+          cp /tmp/noto_color_emoji.ttf keyboard-ui/src/main/res/font/noto_color_emoji.ttf
+          cp /tmp/NOTO-COLOR-EMOJI-OFL.txt NOTO-COLOR-EMOJI-OFL.txt
+          mkdir -p docs
+          {
+            echo '# Emoji font'
+            echo
+            echo 'Bundled font: Noto Color Emoji (COLRv1 variable font) from google/fonts.'
+            echo
+            echo "- Source: $base/NotoColorEmoji%5Bwght%5D.ttf"
+            echo '- Licence: SIL Open Font License 1.1 (see NOTO-COLOR-EMOJI-OFL.txt)'
+            echo "- Updated: $(date -u +%F)"
+            echo "- Size bytes: $(stat -c%s keyboard-ui/src/main/res/font/noto_color_emoji.ttf)"
+            echo "- SHA-256: $(sha256sum keyboard-ui/src/main/res/font/noto_color_emoji.ttf | cut -d' ' -f1)"
+          } > docs/emoji-font.md
+          cat docs/emoji-font.md
+      - name: Commit if changed
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add keyboard-ui/src/main/res/font/noto_color_emoji.ttf NOTO-COLOR-EMOJI-OFL.txt docs/emoji-font.md
+          if git diff --cached --quiet; then echo 'Emoji font already up to date'; else git commit -m 'Update Noto Color Emoji font' && git push; fi
