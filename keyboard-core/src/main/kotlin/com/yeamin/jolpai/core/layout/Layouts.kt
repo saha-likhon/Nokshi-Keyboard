@@ -79,17 +79,18 @@ class LayoutFactory(
                 if (symbol != null) add(symbol)
                 if (accents) ACCENTS[c]?.forEach { add(if (shifted) it.uppercase() else it) }
             }
-            // Editing shortcuts on long-press, like Ctrl+X / C / V: x cuts, c copies, v pastes.
+            // Editing shortcuts on long-press in every look: x cuts, c copies, a selects all, v pastes.
             val shortcut = when (c) {
                 'x' -> KeyAction.Edit(EditCommand.CUT)
                 'c' -> KeyAction.Edit(EditCommand.COPY)
                 'v' -> KeyAction.Edit(EditCommand.PASTE)
+            'a' -> KeyAction.Edit(EditCommand.SELECT_ALL)
                 else -> null
             }
             return Key(
-                label, KeyAction.Text(label), hint = digit?.toString() ?: symbol,
+                label, KeyAction.Text(label), hint = when (c) { 'x' -> "✂"; 'c' -> "⧉"; 'a' -> "☰"; 'v' -> "📋"; else -> digit?.toString() ?: symbol },
                 popup = if (shortcut != null) emptyList() else extras.map { PopupItem(it, KeyAction.Text(it)) },
-                longPress = if (symbol != null) null else shortcut,
+                longPress = shortcut,
             )
         }
         val row1 = "qwertyuiop".mapIndexed { i, c -> letter(c, if (numberRow) null else DIGITS[i]) }
