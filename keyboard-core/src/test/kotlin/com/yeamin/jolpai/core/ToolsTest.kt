@@ -148,6 +148,14 @@ class ToolsControllerTest {
         assertEquals("bc", editor.text.toString())
     }
 
+    @Test fun `c x a v are shortcuts without ctrl when text is selected`() {
+        type("hello")
+        editor.selection = 0 to 5
+        key(KeyAction.Text("c"))
+        assertEquals(EditorCommand.COPY to false, editor.commands.last())
+        assertEquals("hello", editor.text.toString())
+    }
+
     @Test fun `delete word`() {
         type("hello world")
         key(KeyAction.Edit(EditCommand.DELETE_WORD))
