@@ -25,10 +25,18 @@ class BilingualDescriptionsTest {
     private val allowHardcoded = setOf("OK", "Aa")
 
     private fun sources(): List<File> {
-        val root = listOf(File("src/main"), File("app-shell/src/main"))
-            .firstOrNull { it.isDirectory }
-            ?: error("app-shell sources not found from ${File(".").absolutePath}")
-        return root.walkTopDown().filter { it.extension == "kt" }.toList()
+        var dir: File? = File(".").absoluteFile
+        while (dir != null) {
+            for (candidate in listOf(File(dir, "app-shell/src/main"), File(dir, "src/main"))) {
+                val marker = File(candidate, "kotlin/com/yeamin/jolpai/SettingsScreens.kt")
+                if (marker.isFile) {
+                    return candidate.walkTopDown()
+                        .filter { it.isFile && it.extension == "kt" }.toList()
+                }
+            }
+            dir = dir.parentFile
+        }
+        error("app-shell sources not found from ${File(".").absolutePath}")
     }
 
     @Test fun `every tr pair has english and bangla`() {
