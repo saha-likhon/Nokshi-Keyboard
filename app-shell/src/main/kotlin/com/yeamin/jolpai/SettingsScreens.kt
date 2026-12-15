@@ -177,7 +177,7 @@ fun LanguagesScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () ->
             )
             SettingsChoice(tr("Globe key", "Globe key"), tr("Tap action for the globe key", "Globe key tap action"), GlobeAction.entries.map { it to if (it == GlobeAction.SYSTEM_SWITCHER) tr("System keyboard switcher", "System keyboard switcher") else tr("Cycle languages", "Cycle languages") }, settings.globeAction, vm::setGlobeAction, UiR.drawable.ms_keyboard)
             SettingsSwitch(tr("Cursor pad (Ridmik style)", "Cursor pad"), tr("Show a cursor pad above the keyboard", "Show cursor pad above keyboard"), settings.cursorPad, vm::setCursorPad, UiR.drawable.ms_keyboard)
-            SettingsSwitch(tr("Bottom globe button", "Bottom globe button"), tr("Show a globe button in the bottom row", "Show a globe button in the bottom row"), settings.bottomGlobe, vm::setBottomGlobe, UiR.drawable.ms_keyboard) SettingsGroup(tr("Language order", "Language order")) {
+            SettingsSwitch(tr("Bottom globe button", "Bottom globe button"), tr("Show a globe button in the bottom row", "Show a globe button in the bottom row"), settings.bottomGlobe, vm::setBottomGlobe, UiR.drawable.ms_keyboard); SettingsGroup(tr("Language order", "Language order")) {
                 val ordered = settings.orderedEnabledLayouts()
                 ordered.forEachIndexed { index, layout ->
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
