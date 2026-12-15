@@ -163,34 +163,34 @@ def main():
         if len(words) < pack["min_words"]:
             raise SystemExit(f"{pack['id']}: only {len(words)} words from {source_url}; "
                              f"minimum is {pack['min_words']}. Refusing to build a stub pack.")
-        spdx, licence_text_url, licence_url = pack["licence"]
-        if spdx not in licence_cache:
-            licence_cache[spdx] = fetch(licence_text_url)
-        manifest = {
-            "id": pack["id"], "name": pack["name"], "nativeName": pack["native"],
-            "script": pack["script"], "version": args.version, "versionCode": 4,
-            "wordCount": len(words), "ranked": pack["ranked"],
-            "licence": spdx, "licenceUrl": licence_url,
-            "source": pack["source"], "sourceUrl": source_url,
-            "attribution": pack["attribution"],
-            "files": {"words": "words.txt", "layout": "layout.json",
-                      "notice": "NOTICE.md", "licence": "LICENSE.txt"},
-            "wordsFormat": "UTF-8, one entry per line: word<TAB>frequency (1 when unranked)",
-        }
-        notice = (f"# {pack['name']} language pack\n\nSource: {pack['source']}\n"
-                  f"Source URL: {source_url}\nLicence: {spdx} ({licence_url})\n"
-                  f"Attribution: {pack['attribution']}\n\nChanges made by Nokshi Keyboard: "
-                  "entries were filtered to the pack script, de-duplicated and "
-                  "reformatted as word/frequency lines; no entries were invented. "
-                  "The full licence text is in LICENSE.txt.\n")
-        files = {
-            "manifest.json": json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-            "words.txt": "".join(f"{w}\t{f}\n" for w, f in words),
-            "layout.json": json.dumps({"id": pack["id"], "rows": pack["layout"]},
-                                       ensure_ascii=False, indent=2) + "\n",
-            "NOTICE.md": notice,
-            "LICENSE.txt": licence_cache[spdx],
-        }
+            spdx, licence_text_url, licence_url = pack["licence"]
+            if spdx not in licence_cache:
+                licence_cache[spdx] = fetch(licence_text_url)
+            manifest = {
+                "id": pack["id"], "name": pack["name"], "nativeName": pack["native"],
+                "script": pack["script"], "version": args.version, "versionCode": 4,
+                "wordCount": len(words), "ranked": pack["ranked"],
+                "licence": spdx, "licenceUrl": licence_url,
+                "source": pack["source"], "sourceUrl": source_url,
+                "attribution": pack["attribution"],
+                "files": {"words": "words.txt", "layout": "layout.json",
+                          "notice": "NOTICE.md", "licence": "LICENSE.txt"},
+                "wordsFormat": "UTF-8, one entry per line: word<TAB>frequency (1 when unranked)",
+            }
+            notice = (f"# {pack['name']} language pack\n\nSource: {pack['source']}\n"
+                      f"Source URL: {source_url}\nLicence: {spdx} ({licence_url})\n"
+                      f"Attribution: {pack['attribution']}\n\nChanges made by Nokshi Keyboard: "
+                      "entries were filtered to the pack script, de-duplicated and "
+                      "reformatted as word/frequency lines; no entries were invented. "
+                      "The full licence text is in LICENSE.txt.\n")
+            files = {
+                "manifest.json": json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                "words.txt": "".join(f"{w}\t{f}\n" for w, f in words),
+                "layout.json": json.dumps({"id": pack["id"], "rows": pack["layout"]},
+                                           ensure_ascii=False, indent=2) + "\n",
+                "NOTICE.md": notice,
+                "LICENSE.txt": licence_cache[spdx],
+            }
             zip_path = out / f"{pack['id']}.zip"
             write_zip(zip_path, files)
             digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
