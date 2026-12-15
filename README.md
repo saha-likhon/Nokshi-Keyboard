@@ -81,7 +81,7 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
 - **Back button** in the emoji, clipboard and editing panels.
 - **Faster typing**, better suggestions in web and email boxes, and vibration that works even when phone touch feedback is off.
 - **New share message** in English and Bengali.
-- **620 tests passing.**
+- **Hundreds of automated tests** run in CI.
 
 ### v2.2.0 — Palestine flag, photo background, prayer notifications (12 Dec 2026)
 
