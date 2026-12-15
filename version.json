@@ -1,0 +1,16 @@
+{
+  "released_version": "4.0.1",
+  "released_version_code": 13,
+  "release_tag": "v4.0.1",
+  "release_url": "https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.1",
+  "apk_arm64_file": "NokshiKeyboard-v4.0.1-arm64-v8a.apk",
+  "apk_arm64_bytes": 38802887,
+  "apk_arm64_sha256": "19a2e94404e1902c309d4781b59aafd9c3de7363d5035e63f79a299d612210d4",
+  "sha256sums_url": "https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v4.0.1/SHA256SUMS.txt",
+  "development_version": "4.0.2",
+  "development_version_rule": "development_version must never appear in public copy (website, README, schema, listing) before that version is released.",
+  "website_url": "https://getnokshi.asf.run/",
+  "layouts_total": 12,
+  "layouts_core": 7,
+  "layouts_added_v4": 5
+}
