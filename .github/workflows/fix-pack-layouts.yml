@@ -1,0 +1,43 @@
+name: Fix pack layouts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch controller for pack layouts
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('keyboard-core/src/main/kotlin/com/yeamin/jolpai/core/KeyboardController.kt')
+          s = p.read_text(encoding='utf-8')
+          def rep(old, new):
+              global s
+              assert old in s, old[:80]
+              s = s.replace(old, new, 1)
+          rep('LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod })',
+              'LayoutId.SANSKRIT to SanskritProcessor({ settings.doubleSpacePeriod }),\n        LayoutId.NEPALI to EnglishProcessor { settings.doubleSpacePeriod },\n        LayoutId.CHAKMA to EnglishProcessor { settings.doubleSpacePeriod },\n        LayoutId.SYLHETI to EnglishProcessor { settings.doubleSpacePeriod },\n        LayoutId.GERMAN to EnglishProcessor { settings.doubleSpacePeriod },\n        LayoutId.SPANISH to EnglishProcessor { settings.doubleSpacePeriod },\n        LayoutId.PORTUGUESE to EnglishProcessor { settings.doubleSpacePeriod },\n        LayoutId.CHINESE to EnglishProcessor { settings.doubleSpacePeriod },\n        LayoutId.JAPANESE to EnglishProcessor { settings.doubleSpacePeriod }')
+          rep('LayoutId.SANSKRIT, LayoutId.HINDI, LayoutId.ARABIC_HARAKAT, LayoutId.URDU -> {',
+              'LayoutId.SANSKRIT, LayoutId.HINDI, LayoutId.ARABIC_HARAKAT, LayoutId.URDU, LayoutId.NEPALI, LayoutId.CHAKMA, LayoutId.SYLHETI, LayoutId.GERMAN, LayoutId.SPANISH, LayoutId.PORTUGUESE, LayoutId.CHINESE, LayoutId.JAPANESE -> {')
+          rep('get() = if (activeLayout == LayoutId.ENGLISH) Language.ENGLISH else Language.BANGLA',
+              'get() = if (activeLayout in setOf(LayoutId.ENGLISH, LayoutId.GERMAN, LayoutId.SPANISH, LayoutId.PORTUGUESE, LayoutId.CHINESE)) Language.ENGLISH else Language.BANGLA')
+          rep('activeLayout != LayoutId.SANSKRIT // no Devanagari suggestion model',
+              'activeLayout !in setOf(LayoutId.SANSKRIT, LayoutId.NEPALI, LayoutId.CHAKMA, LayoutId.SYLHETI, LayoutId.JAPANESE)')
+          p.write_text(s, encoding='utf-8')
+          print('patched')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --stat
+          git commit -m 'Wire pack layouts into controller processors and suggestions'
+          git pull --rebase origin main
+          git push
