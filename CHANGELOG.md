@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.2 — 15 Dec 2026
+
+- Language packs: real downloadable Nepali, Chakma, Sylheti, German, Spanish, Portuguese, Chinese and Japanese packs (packs-v4), built from openly licensed sources; see docs/language-packs.md.
+- Packs screen now downloads, SHA-256 verifies, unzips and removes packs; installed words join suggestions.
+- Emoji font: updated bundled Noto Color Emoji from google/fonts (Emoji 18); see docs/emoji-font.md.
+- versionName 4.0.2, versionCode 14.
+
 ## 4.0.1 — 14 Dec 2026
 
 - Packs design: searchable cards for language, downloadable, emoji, font and suggestion packs.
@@ -10,11 +17,7 @@
 
 ## 4.0.0 — 14 Dec 2026
 
-- New layouts: বর্ণক্রমিক, জাতীয় 2018, আরবি হরকত, हिन्दी, اردو.
-- Defaults: Avro + জাতীয় + English. Sanskrit off by default.
-- OTP, emoji, font, suggestion, language and downloadable packs.
-- Emoji size, custom font, spelling, prefix, smart ranking and smart punctuation.
-- About & community links, in-app changelog, update check/download/notification.
+- New layouts and packs (see git history).
 - versionName 4.0.0, versionCode 12.
 
 ## 3.0.0 — 13 Dec 2026
