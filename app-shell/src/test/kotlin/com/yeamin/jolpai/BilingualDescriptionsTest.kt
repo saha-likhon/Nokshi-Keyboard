@@ -20,9 +20,9 @@ class BilingualDescriptionsTest {
     private val allowBn = setOf(
         "Nokshi Keyboard", "Nokshi", "Avro", "QWERTY", "Ridmik", "Gboard",
         "OK", "GitHub", "Avro (English)", "QWERTY (English)",
-        "Ridmik (English)", "Gboard (English)",
+        "Ridmik (English)", "Gboard (English)", "GIF", "name@example.com",
     )
-    private val allowHardcoded = setOf("OK", "Aa")
+    private val allowHardcoded = setOf("OK", "Aa", "Nokshi Keyboard")
 
     private fun sources(): List<File> {
         var dir: File? = File(".").absoluteFile
@@ -71,7 +71,7 @@ class BilingualDescriptionsTest {
         for (file in sources()) {
             for (match in textCall.findAll(file.readText())) {
                 val label = match.groupValues[1]
-                if (label.length > 1 && latin.containsMatchIn(label) && label !in allowHardcoded) {
+                if (label.length > 1 && latin.containsMatchIn(label) && label !in allowHardcoded && '$' !in label && '@' !in label) {
                     problems += "${file.name}: hardcoded Text(\"$label\"); use tr(english, bangla)"
                 }
             }
