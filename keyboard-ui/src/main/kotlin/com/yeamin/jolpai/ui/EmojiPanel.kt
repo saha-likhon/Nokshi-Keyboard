@@ -171,7 +171,7 @@ private enum class Mode(val icon: String, val label: String) {
 private var lastMode = Mode.EMOJI
 
 /** A section of the emoji list: its category icon, title and emoji. */
-private fun emojiScale(context: android.content.Context): Float = when (context.getSharedPreferences("nokshi_packs", android.content.Context.MODE_PRIVATE).getString("emoji_size", "MEDIUM")) { "SMALL" -> 0.85f; "LARGE" -> 1.2f; else -> 1f }; private class EmojiSection(val key: String, val icon: String, val title: String, val emoji: List<String>)
+private fun emojiScale(context: android.content.Context): Float = when (context.getSharedPreferences("nokshi_packs", android.content.Context.MODE_PRIVATE).getString("emoji_size", "medium")) { "small" -> 0.85f; "large" -> 1.2f; else -> 1f }; private class EmojiSection(val key: String, val icon: String, val title: String, val emoji: List<String>)
 
 /**
  * Emoji (with skin tones, recents, favourites and search in English and Bangla), GIFs, the
