@@ -65,15 +65,15 @@ PACKS = [
       attribution="hermitdave/FrequencyWords content, derived from OpenSubtitles data.",
       layout=["qwertyuiop", "asdfghjkl", "zxcvbnm"]),
  dict(id="ja", name="Japanese", native="日本語", script="Kana/Kanji (romaji input)", kind="frequency",
-      urls=[FREQ.format("ja")], licence=CC, min_words=10000, ranked=True,
+      urls=[FREQ.format("ja").replace("50k", "full")], licence=CC, min_words=10000, ranked=True,
       source="FrequencyWords 2018 Japanese top-50k list, derived from OpenSubtitles",
       attribution="hermitdave/FrequencyWords content, derived from OpenSubtitles data.",
       layout=["あいうえおかきくけこ", "さしすせそたちつてと", "なにぬねのはひふへほ", "まみむめもやゆよ", "らりるれろわをん", "qwertyuiop", "asdfghjkl", "zxcvbnm"]),
 ]
 
 def fetch(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-        return r.read().decode("utf-8", "replace")
+  with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+    return r.read().decode("utf-8", "replace")
 
 def fetch_first(urls):
     errors = []
