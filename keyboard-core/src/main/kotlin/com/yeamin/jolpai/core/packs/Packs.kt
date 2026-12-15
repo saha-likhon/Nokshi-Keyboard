@@ -71,17 +71,18 @@ object LanguagePacks {
     fun byId(id: String): LanguagePack? = ALL.firstOrNull { it.id == id }
 }
 
+
 object DownloadablePacks {
-    data class Manifest(val packId: String, val version: Int, val url: String, val sha256: String)
+    data class Manifest(val id: String, val version: Int, val url: String, val sha256: String)
+    private const val BASE = "https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/packs-v4/"
     val ALL = listOf(
-        Manifest("lang-nepali", 1, "packs-v4/lang-nepali.zip", ""),
-        Manifest("lang-chakma", 1, "packs-v4/lang-chakma.zip", ""),
-        Manifest("lang-sylheti", 1, "packs-v4/lang-sylheti.zip", ""),
-        Manifest("lang-german", 1, "packs-v4/lang-german.zip", ""),
-        Manifest("lang-spanish", 1, "packs-v4/lang-spanish.zip", ""),
-        Manifest("lang-portuguese", 1, "packs-v4/lang-portuguese.zip", ""),
-        Manifest("lang-chinese", 1, "packs-v4/lang-chinese.zip", ""),
-        Manifest("lang-japanese", 1, "packs-v4/lang-japanese.zip", "")
+        Manifest("lang-nepali", 4, BASE + "ne.zip", "775f1f4dcafa18c5fce1b0409d4587ee6d24a1e7b144f245fd6bd9ea56ab5dcc"),
+        Manifest("lang-chakma", 4, BASE + "ccp.zip", "884c71da5df4ff5c6b4a1d53c52b64e5c13c045ed8bfd5a68d2f17a609ace591"),
+        Manifest("lang-sylheti", 4, BASE + "syl.zip", "3ce0c64d8566b8dd79dd5ede315f18338610da62d29c51be1b08f0ce42e20d9c"),
+        Manifest("lang-german", 4, BASE + "de.zip", "a5291094d89459a5e4f556d5205a37d188d1e3ab4677be643f969134f0440d98"),
+        Manifest("lang-spanish", 4, BASE + "es.zip", "15aed5350e56aeb2647f53f798c96f51d47f7c79b1b32128f8a265a91c23b20b"),
+        Manifest("lang-portuguese", 4, BASE + "pt.zip", "b84d91a556f1ef69ff08c1c6bf90ee71d494f6431ad9b719c25cb8e8a9fc5fae"),
+        Manifest("lang-chinese", 4, BASE + "zh.zip", "69e5a7281def5a323590e391fab43b115082b3020a094266c435f9036ff9296a"),
+        Manifest("lang-japanese", 4, BASE + "ja.zip", "4e31987909c9a7ecb00e2c5ddb6a72f643459f4fa2da9fec5e889ea97dde3abe")
     )
-    fun byId(id: String): Manifest? = ALL.firstOrNull { it.packId == id }
 }
