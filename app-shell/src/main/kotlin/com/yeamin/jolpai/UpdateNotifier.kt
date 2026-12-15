@@ -73,7 +73,7 @@ object UpdateNotifier {
             .setContentText(body(release.version))
             .setContentIntent(pending)
             .addAction(0, action(), pending)
-            .setAutoCancel(true)
+            .setAutoCancel(true)            .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
         runCatching { manager.notify(NOTIFICATION_ID, notification) }
