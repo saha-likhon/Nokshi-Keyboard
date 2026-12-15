@@ -148,8 +148,6 @@ data class KeyboardUiState(
     val emojiSkinTone: Int = 0,
     /** Styled typing (𝐁𝐨𝐥𝐝, 𝐼𝑡𝑎𝑙𝑖𝑐 …) turned on from the editing panel, or null. */
     val textStyle: com.yeamin.jolpai.core.tools.TextStyle? = null,
-    /** Sticky Ctrl modifier is armed for the next key (Ctrl+C/X/A/V). */
-    val ctrl: Boolean = false,
 )
 
 /**
@@ -303,8 +301,6 @@ class KeyboardController(
     private var activeLayout = LayoutId.ENGLISH
     private var page = KeyboardPage.LETTERS
     private var shift = ShiftState.OFF
-    /** Sticky Ctrl: armed by the Ctrl key, consumed by the next key. */
-    private var ctrl = false
     private var shiftIsAutomatic = false
     private var lastShiftTap = Long.MIN_VALUE
 
@@ -446,7 +442,6 @@ class KeyboardController(
                 else -> KeyboardPage.LETTERS
             }
             shift = ShiftState.OFF
-            ctrl = false
             shiftIsAutomatic = false
             panel = Panel.NONE
             selecting = false
@@ -524,10 +519,9 @@ class KeyboardController(
     }
 
     fun onKey(action: KeyAction) {
-        // Ctrl+C/X/A/V: the sticky Ctrl key turns the next letter into copy/cut/select-all/paste,
-        // run as a normal edit command so undo history and stats see it like any other edit.
-        // With text selected the same letters are shortcuts even without Ctrl.
-        val ctrlCommand = if ((ctrl || editor.hasSelection()) && action is KeyAction.Text) {
+        // With text selected, C/X/A/V are copy/cut/select-all/paste shortcuts (long-press does the
+        // same without a selection), run as normal edit commands so undo history sees them.
+        val selectionCommand = if (editor.hasSelection() && action is KeyAction.Text) {
             when (action.text.lowercase()) {
                 "c" -> EditCommand.COPY
                 "x" -> EditCommand.CUT
@@ -538,10 +532,8 @@ class KeyboardController(
         } else {
             null
         }
-        // Ctrl is one-shot: any key but Ctrl itself (or Shift, for Ctrl+Shift+C) disarms it.
-        if (action != KeyAction.Ctrl && action != KeyAction.Shift) ctrl = false
-        if (ctrlCommand != null) {
-            onKey(KeyAction.Edit(ctrlCommand))
+        if (selectionCommand != null) {
+            onKey(KeyAction.Edit(selectionCommand))
             return
         }
         // Jolpai's own undo history (so Undo works in every app): mark a step before the edit.
@@ -611,7 +603,6 @@ class KeyboardController(
             is KeyAction.CommitCandidate -> commitCandidate(action)
             is KeyAction.AddToDictionary -> suggester?.history?.addPersonal(action.language, action.word)
             KeyAction.Shift -> onShift()
-            KeyAction.Ctrl -> ctrl = !ctrl
             is KeyAction.SwitchPage -> {
                 page = action.page
                 shift = ShiftState.OFF
@@ -1680,7 +1671,6 @@ class KeyboardController(
             shiftIsAutomatic = true
         } else if (shiftIsAutomatic) {
             shift = ShiftState.OFF
-            ctrl = false
             shiftIsAutomatic = false
         }
         return shift != before
@@ -1750,7 +1740,6 @@ class KeyboardController(
         layoutId = activeLayout,
         page = page,
         shift = shift,
-        ctrl = ctrl,
         field = editorField,
         composition = processor.composition,
         strip = buildStrip(),
