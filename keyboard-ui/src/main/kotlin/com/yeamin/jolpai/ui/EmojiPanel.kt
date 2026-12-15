@@ -171,7 +171,7 @@ private enum class Mode(val icon: String, val label: String) {
 private var lastMode = Mode.EMOJI
 
 /** A section of the emoji list: its category icon, title and emoji. */
-private class EmojiSection(val key: String, val icon: String, val title: String, val emoji: List<String>)
+private fun emojiScale(context: android.content.Context): Float = when (context.getSharedPreferences("nokshi_packs", android.content.Context.MODE_PRIVATE).getString("emoji_size", "MEDIUM")) { "SMALL" -> 0.85f; "LARGE" -> 1.2f; else -> 1f }; private class EmojiSection(val key: String, val icon: String, val title: String, val emoji: List<String>)
 
 /**
  * Emoji (with skin tones, recents, favourites and search in English and Bangla), GIFs, the
@@ -454,7 +454,7 @@ private fun EmojiCell(e: String, onClick: () -> Unit, onLongClick: () -> Unit) {
             .combinedClickable(interactionSource = source, indication = androidx.compose.material3.ripple(), onClick = onClick, onLongClick = onLongClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(e, fontFamily = EmojiFont, fontSize = 26.sp, textAlign = TextAlign.Center, modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale })
+        Text(e, fontFamily = EmojiFont, fontSize = (26 * emojiScale(androidx.compose.ui.platform.LocalContext.current)).sp, textAlign = TextAlign.Center, modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale })
     }
 }
 
@@ -545,7 +545,7 @@ private fun EmojiMenu(e: Emoji, data: EmojiPanelData, colors: PanelColors, actio
                 Text(
                     e.withTone(tone),
                     fontFamily = EmojiFont,
-                    fontSize = 26.sp,
+                    fontSize = (26 * emojiScale(androidx.compose.ui.platform.LocalContext.current)).sp,
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (tone == data.skinTone) colors.accent.copy(alpha = 0.35f) else Color.Transparent)
@@ -558,7 +558,7 @@ private fun EmojiMenu(e: Emoji, data: EmojiPanelData, colors: PanelColors, actio
                 )
             }
         } else {
-            Text(current, fontFamily = EmojiFont, fontSize = 26.sp, modifier = Modifier.padding(4.dp))
+            Text(current, fontFamily = EmojiFont, fontSize = (26 * emojiScale(androidx.compose.ui.platform.LocalContext.current)).sp, modifier = Modifier.padding(4.dp))
         }
         Text(
             if (isFavorite) "★" else "☆",
