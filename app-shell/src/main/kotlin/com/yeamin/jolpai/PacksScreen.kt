@@ -190,7 +190,7 @@ fun PacksScreen(vm: MainViewModel) {
                     Text(pack.title, style = MaterialTheme.typography.titleMedium, fontFamily = NokshiBody, fontWeight = FontWeight.SemiBold)
                     Text(fontPackDescription(pack.id), style = MaterialTheme.typography.bodyMedium, fontFamily = NokshiBody, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (fontPack == pack.id) {
-                        Button(modifier = Modifier.weight(1f), onClick = {}) { Text(tr("Active", "চালু আছে"), fontFamily = NokshiBody) }
+                        Button(modifier = Modifier.align(Alignment.End), onClick = {}) { Text(tr("Active", "চালু আছে"), fontFamily = NokshiBody) }
                     } else {
                         OutlinedButton(enabled = busy == null, onClick = {
                             busy = pack.id; status = tr("Downloading ${pack.title}…", "${pack.title} ডাউনলোড হচ্ছে…")
