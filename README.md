@@ -751,4 +751,8 @@ Android 8.0 (Oreo) বা তার উপরের যেকোনো ভার
 
 ডাউনলোড: [সর্বশেষ রিলিজ v4.0.3](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.0.3) · ওয়েবসাইট: [getnokshi.asf.run](https://getnokshi.asf.run/) · টেলিগ্রাম: [t.me/nokshikeyboard](https://t.me/nokshikeyboard)
 
+## Support · সাপোর্ট
+
+Nokshi Keyboard is free and ad-free. If it helps you, you can support its development: **[Support page](https://getyoink.asf.run/support)** — Send Money with the bKash app or any bank app (Bangla QR). · নকশী কিবোর্ড ফ্রি ও বিজ্ঞাপনমুক্ত। কাজে লাগলে সাপোর্ট পেজ থেকে Send Money করে পাশে থাকতে পারেন।
+
 <p align="center"><sub>Made in Bangladesh 🇧🇩 · লিখুন নিজের মতো, বাংলার টানে</sub></p>
