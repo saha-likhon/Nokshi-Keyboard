@@ -271,7 +271,61 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 <details><summary>সেটিংস না হারিয়ে আপডেট করব কীভাবে?</summary><p>অ্যাপের About → Update থেকে, অথবা নতুন APK আগেরটির ওপরেই ইনস্টল করুন। সেটিংস, স্নিপেট আর থিম থেকে যাবে।</p></details>
 </div></section>
 </main>
-<footer><div class="wrap"><p class="mid">Made in Bangladesh <span lang="bn">· বাংলাদেশে তৈরি</span></p><div class="foot"><div><a href="https://github.com/saha-likhon/Nokshi-Keyboard">GitHub</a><a href="https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd">BengalLaunch</a><a href="https://rakeshsahalikhon.itch.io/nokshi-keyboard">itch.io</a><a href="https://sourceforge.net/projects/nokshi-keyboard/">SourceForge</a><a href="https://www.facebook.com/profile.php?id=61597336420119">Facebook Page</a><a href="https://www.facebook.com/groups/3657172294461142">Facebook Group</a><a href="https://t.me/nokshikeyboard">Telegram</a><a href="https://getyoink.asf.run/support">Support · সাপোর্ট</a><a href="mailto:sahalikhon.official@gmail.com">sahalikhon.official@gmail.com</a></div><div>Free · No ads · Offline</div></div></div><div style="margin-top:14px"><a href="blog/best-bangla-keyboard.html">সেরা বাংলা কিবোর্ড কোনটি? ফ্রি বাংলা কিবোর্ড ডাউনলোড গাইড</a> · <a href="blog/avro-bangla-typing-guide.html">অভ্র দিয়ে বাংলা লেখার গাইড</a> · <a href="blog/bangla-juktakkhor-guide.html">বাংলা যুক্তাক্ষর লেখার গাইড</a> · <a href="blog/nokshi-faq.html">FAQ ও সমস্যার সমাধান</a> · <a href="privacy.html">Privacy Policy</a></div></footer>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Inter:wght@400;500;700&display=swap">
+<style>
+.nk-footer{--bg:#fbf6ef;--ink:#2a1d19;--muted:#695751;--red:#b23a22;--line:#eadfd3;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,"Hind Siliguri",system-ui,sans-serif;text-align:left;border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom)}
+.nk-footer *{box-sizing:border-box;margin:0;padding:0}
+.nk-footer__in{max-width:1120px;margin:0 auto;padding:40px 20px 32px}
+.nk-footer__brand{padding-bottom:32px;margin-bottom:32px;border-bottom:2px dashed var(--red)}
+.nk-footer__name{display:flex;align-items:center;gap:12px;font-size:1.3rem;font-weight:700}
+.nk-footer__mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--red);color:#fff;font:700 1.5rem/1 "Hind Siliguri",sans-serif}
+.nk-footer__brand p{margin-top:12px;color:var(--muted)}
+.nk-footer .nk-footer__made{color:var(--ink);font-weight:500}
+.nk-footer__pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px!important;list-style:none}
+.nk-footer__pills li{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 14px;font-size:.9rem}
+.nk-footer__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+.nk-footer__wide{grid-column:1/-1}
+.nk-footer h2{font:700 1rem/1.7 Inter,"Hind Siliguri",sans-serif;color:var(--red);margin-bottom:4px;letter-spacing:0;text-transform:none}
+.nk-footer__col ul{list-style:none}
+.nk-footer__col a{display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;min-height:44px;padding:6px 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;line-height:1.7}
+.nk-footer__col a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.nk-footer a:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+.nk-footer__base{margin-top:32px!important;padding-top:12px!important;border-top:1px solid var(--line)}
+.nk-footer__base a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+@media(min-width:600px){.nk-footer__in{padding:56px 32px 32px}.nk-footer__wide{grid-column:auto}}
+@media(min-width:960px){.nk-footer__grid{grid-template-columns:1fr 1fr 1.6fr 1.5fr;gap:32px}}
+@media(prefers-reduced-motion:no-preference){.nk-footer a{transition:color .2s}}
+</style>
+
+<footer class="nk-footer">
+  <div class="nk-footer__in">
+    <div class="nk-footer__brand">
+      <div class="nk-footer__name"><img class="nk-footer__mark" src="data:image/png;base64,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" alt="Nokshi Keyboard icon" width="44" height="44" style="object-fit:cover">Nokshi Keyboard</div>
+      <p>A free Bangla keyboard for Android, with Avro-style phonetic typing.</p>
+      <p class="nk-footer__made">Made in Bangladesh · <span lang="bn">বাংলাদেশে তৈরি</span></p>
+      <ul class="nk-footer__pills"><li>Free</li><li>No ads</li><li>Offline</li></ul>
+    </div>
+    <div class="nk-footer__grid">
+      <nav class="nk-footer__col " aria-label="Download and source">
+        <h2>Download</h2>
+        <ul><li><a href="https://github.com/saha-likhon/Nokshi-Keyboard">GitHub</a></li><li><a href="https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd">BengalLaunch</a></li><li><a href="https://rakeshsahalikhon.itch.io/nokshi-keyboard">itch.io</a></li><li><a href="https://sourceforge.net/projects/nokshi-keyboard/">SourceForge</a></li></ul>
+      </nav>
+      <nav class="nk-footer__col " aria-label="Community">
+        <h2>Community</h2>
+        <ul><li><a href="https://www.facebook.com/profile.php?id=61597336420119">Facebook Page</a></li><li><a href="https://www.facebook.com/groups/3657172294461142">Facebook Group</a></li><li><a href="https://t.me/nokshikeyboard">Telegram</a></li></ul>
+      </nav>
+      <nav class="nk-footer__col nk-footer__wide" aria-label="Guides and help">
+        <h2><span lang="bn">গাইড ও সহায়তা</span></h2>
+        <ul><li><a href="blog/best-bangla-keyboard.html"><span lang="bn">সেরা বাংলা কিবোর্ড কোনটি? ফ্রি বাংলা কিবোর্ড ডাউনলোড গাইড</span></a></li><li><a href="blog/avro-bangla-typing-guide.html"><span lang="bn">অভ্র দিয়ে বাংলা লেখার গাইড</span></a></li><li><a href="blog/bangla-juktakkhor-guide.html"><span lang="bn">বাংলা যুক্তাক্ষর লেখার গাইড</span></a></li><li><a href="blog/nokshi-faq.html"><span lang="bn">FAQ ও সমস্যার সমাধান</span></a></li></ul>
+      </nav>
+      <nav class="nk-footer__col nk-footer__wide" aria-label="Contact and support">
+        <h2>Contact</h2>
+        <ul><li><a href="https://getyoink.asf.run/support">Support · <span lang="bn">সাপোর্ট</span></a></li><li><a href="mailto:sahalikhon.official@gmail.com">sahalikhon.official@gmail.com</a></li></ul>
+      </nav>
+    </div>
+    <p class="nk-footer__base"><a href="privacy.html">Privacy Policy</a></p>
+  </div>
+</footer>
 <script>
 (function(){var b=document.getElementById('copy');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('sha').textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})})();
 </script>
