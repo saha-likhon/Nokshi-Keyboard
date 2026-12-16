@@ -286,7 +286,10 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 .nk-footer__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
 .nk-footer__wide{grid-column:1/-1}
 .nk-footer h2{font:700 1rem/1.7 Inter,"Hind Siliguri",sans-serif;color:var(--red);margin-bottom:4px;letter-spacing:0;text-transform:none}
-.nk-footer__col ul{list-style:none}
+.nk-footer__col{display:block!important;height:auto!important;align-items:initial!important;gap:0!important}
+.nk-footer__col ul{list-style:none;display:block!important;margin:0!important;padding:0!important}
+.nk-footer__col li{display:list-item!important}
+.nk-footer__col a{color:#2a1d19!important;opacity:1!important;visibility:visible!important}
 .nk-footer__col a{display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;min-height:44px;padding:6px 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;line-height:1.7}
 .nk-footer__col a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
 .nk-footer a:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
