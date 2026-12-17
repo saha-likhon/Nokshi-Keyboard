@@ -52,14 +52,12 @@ class SuggestionPolicyTest {
         }
     }
 
-    @Test fun `addresses get words but no sentence predictions`() {
-        val email = policy(text or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)
-        val uri = policy(text or InputType.TYPE_TEXT_VARIATION_URI)
-        assertTrue(email.words)
-        assertTrue(uri.words)
-        assertFalse(email.nextWords)
-        assertFalse(uri.nextWords)
-        assertTrue(policy(text).nextWords)
+    @Test fun `addresses and prose alike get words once typing starts`() {
+        // There is no next-word permission at all: before typing (also after a space) the
+        // strip stays empty in every field; suggestions start with the first character.
+        assertTrue(policy(text or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS).words)
+        assertTrue(policy(text or InputType.TYPE_TEXT_VARIATION_URI).words)
+        assertTrue(policy(text).words)
     }
 
     @Test fun `no suggestions stops changes and learning`() {

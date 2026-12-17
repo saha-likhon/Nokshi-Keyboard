@@ -149,8 +149,9 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         textAlign = Paint.Align.CENTER
         if (palette.boldLabels) typeface = Typeface.DEFAULT_BOLD
     }
-    // v2.1.0: corner hint letters are back on the জাতীয় layout only (user request,
-    // Ridmik-style: ঠ above ট, long-press types it). Other layouts stay clean.
+    // v2.1.0: corner hint letters are back on the জাতীয় layout (user request,
+    // Ridmik-style: ঠ above ট, long-press types it), and on the English letters when the
+    // corner-symbols setting is on (Q1, A@ …). Other layouts stay clean.
     var showKeyHints: Boolean = false
         set(value) {
             if (field != value) {

@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.likhon.nokshikeyboard.core.settings.AppThemeMode
@@ -52,6 +53,7 @@ fun AllSettingsScreen(
     onAppThemeMode: (AppThemeMode) -> Unit,
     onOpen: (Destination) -> Unit,
 ) {
+    val context = LocalContext.current
     var showMode by remember { mutableStateOf(false) }
     if (showMode) {
         AppThemeModeDialog(
@@ -189,6 +191,11 @@ fun AllSettingsScreen(
                 tr("Version, changelog, Page, Group, Telegram, website", "ভার্সন, চেঞ্জলগ, পেজ, গ্রুপ, টেলিগ্রাম, ওয়েবসাইট"),
                 UiR.drawable.ms_info,
             ) { onOpen(Destination.ABOUT) }
+            SettingsItem(
+                tr("Support Nokshi", "নকশী কিবোর্ডের পাশে থাকুন"),
+                tr("bKash Send Money by QR — only if you wish", "QR দিয়ে bKash Send Money — শুধু চাইলে"),
+                UiR.drawable.ms_auto_awesome,
+            ) { openLink(context, NokshiLinks.SUPPORT) }
             SettingsItem(
                 tr("How to use", "কীভাবে ব্যবহার করবেন"),
                 tr("Five steps, in simple Bangla", "সহজ বাংলায় পাঁচটি ধাপ"),

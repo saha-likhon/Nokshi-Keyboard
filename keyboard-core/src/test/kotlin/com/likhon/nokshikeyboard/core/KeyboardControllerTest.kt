@@ -3,10 +3,13 @@ package com.likhon.nokshikeyboard.core
 import com.likhon.nokshikeyboard.core.field.EnterAction
 import com.likhon.nokshikeyboard.core.field.FieldInfo
 import com.likhon.nokshikeyboard.core.field.FieldKind
+import com.likhon.nokshikeyboard.core.gesture.GestureAction
+import com.likhon.nokshikeyboard.core.model.HostCommand
 import com.likhon.nokshikeyboard.core.model.KeyAction
 import com.likhon.nokshikeyboard.core.model.KeyboardPage
 import com.likhon.nokshikeyboard.core.model.LayoutId
 import com.likhon.nokshikeyboard.core.model.ShiftState
+import com.likhon.nokshikeyboard.core.settings.GlobeAction
 import com.likhon.nokshikeyboard.core.settings.KeyboardSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -136,6 +139,52 @@ class KeyboardControllerTest {
         assertEquals(LayoutId.NATIONAL, controller.state.value.layoutId)
         key(KeyAction.NextLayout)
         assertEquals(LayoutId.ENGLISH, controller.state.value.layoutId)
+    }
+
+    @Test fun `space swipe cycles layouts inside Nokshi even when the globe is the system switcher`() {
+        // The user's setup: bottom globe shown and set to the system keyboard switcher.
+        // Sliding on the space bar (NextLayout/PreviousLayout) must still change the layout
+        // inside Nokshi (জাতীয় → অভ্র), never jump to another keyboard app.
+        val host = mutableListOf<HostCommand>()
+        controller.onHostCommand = { host += it }
+        controller.updateSettings(
+            KeyboardSettings(
+                enabledLayouts = listOf(LayoutId.NATIONAL, LayoutId.AVRO, LayoutId.ENGLISH),
+                languageOrder = listOf(LayoutId.NATIONAL, LayoutId.AVRO, LayoutId.ENGLISH),
+                globeAction = GlobeAction.SYSTEM_SWITCHER,
+                bottomGlobe = true,
+            ),
+        )
+        key(KeyAction.SelectLayout(LayoutId.NATIONAL))
+        key(KeyAction.NextLayout) // space-bar swipe right
+        assertEquals(LayoutId.AVRO, controller.state.value.layoutId)
+        key(KeyAction.PreviousLayout) // space-bar swipe left
+        assertEquals(LayoutId.NATIONAL, controller.state.value.layoutId)
+        key(KeyAction.Shortcut(GestureAction.NEXT_LANGUAGE)) // gesture shortcuts too
+        assertEquals(LayoutId.AVRO, controller.state.value.layoutId)
+        assertTrue("no system switch from swipe/gesture: $host", host.isEmpty())
+
+        // Only the globe button itself opens the system switcher, layout untouched.
+        key(KeyAction.GlobeKey)
+        assertEquals(listOf(HostCommand.SYSTEM_KEYBOARD_PICKER), host)
+        assertEquals(LayoutId.AVRO, controller.state.value.layoutId)
+    }
+
+    @Test fun `globe button cycles layouts when set to cycle languages`() {
+        val host = mutableListOf<HostCommand>()
+        controller.onHostCommand = { host += it }
+        controller.updateSettings(
+            KeyboardSettings(
+                enabledLayouts = listOf(LayoutId.NATIONAL, LayoutId.AVRO, LayoutId.ENGLISH),
+                languageOrder = listOf(LayoutId.NATIONAL, LayoutId.AVRO, LayoutId.ENGLISH),
+                globeAction = GlobeAction.CYCLE_LAYOUTS,
+                bottomGlobe = true,
+            ),
+        )
+        key(KeyAction.SelectLayout(LayoutId.NATIONAL))
+        key(KeyAction.GlobeKey)
+        assertEquals(LayoutId.AVRO, controller.state.value.layoutId)
+        assertTrue(host.isEmpty())
     }
 
     @Test fun `probhat is off by default and joins the cycle once enabled`() {

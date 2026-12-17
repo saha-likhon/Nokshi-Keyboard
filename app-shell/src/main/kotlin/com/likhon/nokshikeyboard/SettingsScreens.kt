@@ -493,7 +493,6 @@ fun SuggestionsScreen(vm: MainViewModel, settings: KeyboardSettings, personalWor
         }
         SettingsGroup(tr("Basics", "মূল")) {
             SettingsSwitch(tr("Autocorrect", "অটোকারেক্ট"), tr("Fixes English typos when you press space. Backspace undoes it.", "স্পেস চাপলে ইংরেজি ভুল বানান ঠিক করে। ব্যাকস্পেস চাপলে আগের মতো হয়।"), settings.autoCorrect, vm::setAutoCorrect, UiR.drawable.ms_spellcheck, enabled = settings.showSuggestions)
-            SettingsSwitch(tr("Next-word suggestions", "পরের শব্দের সাজেশন"), tr("Suggests the word you'll likely type next", "পরে যে শব্দ লিখতে পারেন, তার সাজেশন"), settings.nextWordPrediction, vm::setNextWordPrediction, UiR.drawable.ms_auto_awesome, enabled = settings.showSuggestions)
         }
         SettingsGroup(tr("Extras", "আরও")) {
             SettingsSwitch(tr("Emoji suggestions", "ইমোজি সাজেশন"), "pizza → 🍕, হাসি → 😄", settings.emojiSuggestions, vm::setEmojiSuggestions, UiR.drawable.ms_mood, enabled = settings.showSuggestions)

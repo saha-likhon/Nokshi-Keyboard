@@ -11,8 +11,6 @@ package com.likhon.nokshikeyboard.core.field
 data class SuggestionPolicy(
     /** Completions and spelling alternatives in the strip. */
     val words: Boolean = false,
-    /** Next-word predictions before anything of the word is typed. */
-    val nextWords: Boolean = false,
     /** English typos may be replaced on space. */
     val autoCorrect: Boolean = false,
     /** Avro may put the best dictionary word in the text instead of the plain phonetic spelling. */
@@ -35,9 +33,9 @@ data class SuggestionPolicy(
             if (!prose && !email && field.kind != FieldKind.URI) return OFF
             val asked = !field.noSuggestions
             return SuggestionPolicy(
+                // Words are only suggested once typing of the word has started; the strip
+                // stays empty before that, including after a space (no next-word guesses).
                 words = true,
-                // Sentence words are noise in an address (email, or a web address).
-                nextWords = prose,
                 autoCorrect = prose && asked,
                 dictionaryDefault = asked,
                 learn = prose && asked && !field.noPersonalizedLearning,

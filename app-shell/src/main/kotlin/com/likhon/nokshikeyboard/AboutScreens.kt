@@ -175,6 +175,17 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
             Modifier.padding(top = 8.dp),
         )
 
+        SettingsGroup(tr("Support", "সাপোর্ট"), tone = GroupTone.PRIMARY) {
+            SettingsItem(
+                tr("Support Nokshi", "নকশী কিবোর্ডের পাশে থাকুন"),
+                tr(
+                    "Free and ad-free — only if you wish, support by bKash Send Money (QR only)",
+                    "ফ্রি ও বিজ্ঞাপনমুক্ত — শুধু চাইলে bKash Send Money (শুধু QR) দিয়ে পাশে থাকুন",
+                ),
+                UiR.drawable.ms_auto_awesome,
+            ) { openLink(context, NokshiLinks.SUPPORT) }
+        }
+
         SettingsGroup(tr("Community", "কমিউনিটি"), tone = GroupTone.PRIMARY) { SettingsItem(tr("Facebook Page", "ফেসবুক পেজ"), "facebook.com/profile.php?id=61597336420119", UiR.drawable.ms_language) { openLink(context, "https://www.facebook.com/profile.php?id=61597336420119") }; SettingsItem(tr("Facebook Group", "ফেসবুক গ্রুপ"), "Nokshi Keyboard Community", UiR.drawable.ms_language) { openLink(context, "https://www.facebook.com/groups/3657172294461142") }; SettingsItem("Telegram", "t.me/nokshikeyboard", UiR.drawable.ms_language) { openLink(context, "https://t.me/nokshikeyboard") }; SettingsItem(tr("Website", "ওয়েবসাইট"), "getnokshi.asf.run", UiR.drawable.ms_language) { openLink(context, "https://getnokshi.asf.run/") } }; SettingsGroup(tr("Feedback", "মতামত"), tone = GroupTone.PRIMARY) {
             SettingsItem(
                 tr("What's new", "নতুন কী আছে"),

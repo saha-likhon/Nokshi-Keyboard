@@ -104,7 +104,7 @@ import com.likhon.nokshikeyboard.ui.R as UiR
  */
 @Composable
 fun KeyboardPreview(theme: KeyboardTheme, settings: KeyboardSettings) {
-    key(theme, settings.heightPortrait, settings.numberRow, settings.oneHanded, settings.enabledLayouts, settings.toolbar, settings.panelPlacement, settings.keyLook, settings.keyFont, settings.banglaKeyFont, settings.customKeyFontVersion) {
+    key(theme, settings.heightPortrait, settings.numberRow, settings.cornerSymbols, settings.oneHanded, settings.enabledLayouts, settings.toolbar, settings.panelPlacement, settings.keyLook, settings.keyFont, settings.banglaKeyFont, settings.customKeyFontVersion) {
         AndroidView(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1287,6 +1287,16 @@ fun SizeScreen(vm: MainViewModel, settings: KeyboardSettings, theme: KeyboardThe
                 settings.numberRow,
                 vm::setNumberRow,
                 UiR.drawable.ms_123,
+            )
+            SettingsSwitch(
+                tr("Corner symbols on English keys", "ইংরেজি কী-এর কোণায় চিহ্ন"),
+                tr(
+                    "Each English letter shows a small symbol in its corner (Q1, A@, Z*); hold the key to type it. English layout only — the Avro Roman keys are not included. Turning this on turns off the C/X/V/A long-press shortcuts (copy, cut, paste, select all), and the accent popup (é, à) on those keys is replaced by the corner symbol.",
+                    "প্রতিটি ইংরেজি অক্ষরের কোণায় ছোট চিহ্ন দেখাবে (Q1, A@, Z*); কী চেপে ধরলে সেই চিহ্ন বসবে। শুধু ইংরেজি লেআউটে — অভ্রর রোমান কীতে এটি খাটবে না। এটি চালু করলে C/X/V/A চেপে ধরার শর্টকাট (কপি, কাট, পেস্ট, সব সিলেক্ট) বন্ধ হয়ে যাবে, আর ওই কীগুলোর accent popup-এর (é, à) বদলে কোণার চিহ্নই আসবে।",
+                ),
+                settings.cornerSymbols,
+                vm::setCornerSymbols,
+                UiR.drawable.ms_keyboard_keys,
             )
             SettingsSwitch(
                 tr("Floating keyboard", "ভাসমান কীবোর্ড"),

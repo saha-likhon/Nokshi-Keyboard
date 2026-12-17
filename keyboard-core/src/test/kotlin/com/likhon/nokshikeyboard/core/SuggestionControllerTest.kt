@@ -98,12 +98,28 @@ class SuggestionControllerTest {
         assertEquals("lipiz lipiz ", text)
     }
 
-    @Test fun `next word prediction after learning`() {
+    @Test fun `strip is empty before typing and after a space, suggestions start with typing`() {
+        assertTrue("no sentence starters before typing: $strip", strip.isEmpty())
         type("good morning ")
+        assertTrue("no next-word guesses after a space: $strip", strip.isEmpty())
         type("good ")
+        assertTrue("still empty after a space, learned or not: $strip", strip.isEmpty())
+        type("mor")
         assertTrue(strip.toString(), "morning" in strip)
         key(KeyAction.CommitCandidate("morning"))
         assertEquals("good morning good morning ", text)
+        assertTrue("empty again after the picked word's space: $strip", strip.isEmpty())
+    }
+
+    @Test fun `send enter clears the strip even when the app keeps the text`() {
+        controller.onStartInput(
+            FieldInfo(enterAction = com.likhon.nokshikeyboard.core.field.EnterAction.SEND),
+            restarting = false,
+        )
+        type("mor")
+        assertTrue(strip.isNotEmpty())
+        key(KeyAction.Enter)
+        assertTrue("strip after send: $strip", strip.isEmpty())
     }
 
     @Test fun `nothing is learned or suggested in a password field`() {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.4 — 17 Dec 2026
+
+- Packs page neatly grouped; suggestion strip empty before typing; in-app Support.
+- Optional corner symbols on English keys (off by default; enabling disables C/X/V/A long-press shortcuts).
+- Space-bar swipe switches layout inside Nokshi; What's New lists 4.0.1–4.0.4.
+- Digits type properly in number/PIN fields (MyGP, bKash, Nagad).
+- versionName 4.0.4, versionCode 20.
+
 ## 4.0.3 — 15 Dec 2026
 
 - Fix: emoji font update workflow no longer creates duplicate update commits when the bundled Noto Color Emoji font is unchanged.

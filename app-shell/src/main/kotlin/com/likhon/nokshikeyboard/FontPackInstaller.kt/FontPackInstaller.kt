@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 object FontPackInstaller {
+    private val lock = Any()
     private val urls = mapOf(
         "font-noto-bangla" to "https://github.com/google/fonts/raw/main/ofl/notosansbengali/NotoSansBengali%5Bwdth%2Cwght%5D.ttf",
         "font-noto-arabic" to "https://github.com/google/fonts/raw/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf",
@@ -23,6 +24,9 @@ object FontPackInstaller {
     suspend fun downloadAndApply(context: Context, packId: String, title: String): Boolean {
         val url = urls[packId] ?: return false
         return withContext(Dispatchers.IO) {
+            // Serialised: leaving and re-entering the screen must not race two downloads
+            // on the same .part file.
+            synchronized(lock) {
             runCatching {
                 val connection = URL(url).openConnection() as HttpURLConnection
                 connection.instanceFollowRedirects = true
@@ -30,15 +34,19 @@ object FontPackInstaller {
                 connection.readTimeout = 30000
                 connection.inputStream.use { input ->
                     val target = CustomKeyFont.file(context)
+                    target.parentFile?.mkdirs()
                     val tmp = File(target.parentFile, target.name + ".part")
                     tmp.outputStream().use { output -> input.copyTo(output) }
                     check(tmp.length() > 10000) { "Font download too small" }
-                    if (target.exists()) target.delete()
-                    check(tmp.renameTo(target)) { "Could not save font" }
+                    if (!tmp.renameTo(target)) {
+                        tmp.copyTo(target, overwrite = true)
+                        tmp.delete()
+                    }
                 }
                 true
                 true
             }.getOrDefault(false)
+            }
         }
     }
 }

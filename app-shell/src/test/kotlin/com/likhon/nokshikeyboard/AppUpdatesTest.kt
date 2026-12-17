@@ -124,6 +124,19 @@ class AppUpdatesTest {
         assertFalse(url.contains(" ")) // fully encoded
     }
 
+    @Test fun `whats new starts with 4_0_4 down to 4_0_1 and support link is the live page`() {
+        assertEquals(
+            listOf("4.0.4", "4.0.3", "4.0.2", "4.0.1", "4.0.0"),
+            Changelog.RELEASES.take(5).map { it.version },
+        )
+        // 4.0.4 is built but not released yet, so it carries no date; its seven changes
+        // are written in Bangla and English pairs.
+        assertFalse(Changelog.RELEASES.first().released)
+        assertEquals(14, Changelog.RELEASES.first().changes.size)
+        assertTrue(Changelog.RELEASES.drop(1).take(3).all { it.released && it.changes.size % 2 == 0 })
+        assertEquals("https://getyoink.asf.run/support", NokshiLinks.SUPPORT)
+    }
+
     @Test fun `changelog is newest first and only the newest entry may be unreleased`() {
         val rs = Changelog.RELEASES
         assertTrue(rs.isNotEmpty())

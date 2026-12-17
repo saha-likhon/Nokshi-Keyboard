@@ -69,11 +69,11 @@ class KeyLookTest {
 
     @Test fun `globe emoji swap is off by default and swaps when on`() {
         val off = bottom(KeyLook.NOKSHI)
-        assertTrue(off.none { it.action == KeyAction.NextLayout })
+        assertTrue(off.none { it.action == KeyAction.GlobeKey })
         val on = LayoutFactory(two, false, KeyLook.NOKSHI, bottomGlobe = false, globeEmojiSwap = true)
             .build(LayoutId.ENGLISH, KeyboardPage.LETTERS, false, FieldInfo.DEFAULT).rows.last().keys
         // Globe takes the emoji slot; emoji takes the globe slot after space.
-        assertEquals(KeyAction.NextLayout, on[1].action)
+        assertEquals(KeyAction.GlobeKey, on[1].action)
         val space = on.indexOfFirst { it.action == KeyAction.Space }
         assertEquals(KeyAction.ShowPanel(Panel.EMOJI), on[space + 1].action)
     }

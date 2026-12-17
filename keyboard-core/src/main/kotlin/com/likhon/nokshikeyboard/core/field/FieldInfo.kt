@@ -20,6 +20,8 @@ data class FieldInfo(
     val noSuggestions: Boolean = false,
     /** The app asked the keyboard not to learn (incognito tabs, banking apps). */
     val noPersonalizedLearning: Boolean = false,
+    /** The app asked for plain ASCII only (IME_FLAG_FORCE_ASCII): commit at once, no composing. */
+    val forceAscii: Boolean = false,
     val enterAction: EnterAction = EnterAction.NEWLINE,
     /** The raw EditorInfo action id to send for [enterAction] (unused for NEWLINE). */
     val editorActionId: Int = EditorInfo.IME_ACTION_UNSPECIFIED,
@@ -76,6 +78,7 @@ object FieldClassifier {
             InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
         val looksLikeProse = (flags and proseFlags) != 0
         val noLearning = (imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0
+        val forceAscii = (imeOptions and EditorInfo.IME_FLAG_FORCE_ASCII) != 0
 
         val actionId = imeOptions and EditorInfo.IME_MASK_ACTION
         // A search box wants suggestions whatever the app says (Facebook Lite sets the flag on its
@@ -102,6 +105,7 @@ object FieldClassifier {
             multiline = multiline,
             noSuggestions = noSuggestions,
             noPersonalizedLearning = noLearning,
+            forceAscii = forceAscii,
             enterAction = enter,
             editorActionId = actionId,
         )

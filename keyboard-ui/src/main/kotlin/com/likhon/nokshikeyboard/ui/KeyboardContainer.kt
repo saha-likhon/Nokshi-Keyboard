@@ -1042,7 +1042,10 @@ class KeyboardContainer(
     }
 
     fun render(state: KeyboardUiState) {
-        keyboardView.showKeyHints = state.layoutId == LayoutId.NATIONAL
+        // Corner hints are drawn on জাতীয় (its corner letters) and, when the corner-symbols
+        // setting is on, on the English letters. Everywhere else they stay hidden.
+        keyboardView.showKeyHints = state.layoutId == LayoutId.NATIONAL ||
+            (state.layoutId == LayoutId.ENGLISH && state.cornerSymbols)
         keyboardView.setKeyboard(state.layout, state.shift)
         keyboardView.cursorSwipe = state.cursorSwipe
         keyboardView.spaceLanguageSwipe = state.spaceLanguageSwipe

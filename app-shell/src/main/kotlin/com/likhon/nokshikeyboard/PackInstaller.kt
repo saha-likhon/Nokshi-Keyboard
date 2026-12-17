@@ -11,11 +11,16 @@ import java.util.zip.ZipInputStream
 
 /** Downloads, verifies and installs language packs from the packs-v4 release. */
 object PackInstaller {
+    // One install/remove at a time, even if the screen is left and re-entered mid-download:
+    // two installs of one pack would race on the same tmp zip and destination folder.
+    private val lock = Any()
     private fun root(context: Context) = File(context.filesDir, "packs")
     fun dir(context: Context, id: String) = File(root(context), id)
     fun isInstalled(context: Context, id: String) = File(dir(context, id), "words.txt").isFile
 
-    fun install(context: Context, manifest: DownloadablePacks.Manifest): Int {
+    fun install(context: Context, manifest: DownloadablePacks.Manifest): Int = synchronized(lock) { installLocked(context, manifest) }
+
+    private fun installLocked(context: Context, manifest: DownloadablePacks.Manifest): Int {
         val tmp = File(context.cacheDir, manifest.id + ".zip")
         val conn = URL(manifest.url).openConnection() as HttpURLConnection
         conn.connectTimeout = 30000
@@ -30,29 +35,36 @@ object PackInstaller {
         }
         val sha = digest.digest().joinToString("") { "%02x".format(it) }
         require(sha == manifest.sha256) { "SHA-256 mismatch for " + manifest.id }
+        // Unzip beside the destination and swap folders at the end, so a process death
+        // mid-unzip never leaves a half-written words.txt that looks installed.
         val dest = dir(context, manifest.id)
-        dest.deleteRecursively()
-        dest.mkdirs()
+        val staging = File(root(context), manifest.id + ".staging")
+        staging.deleteRecursively()
+        staging.mkdirs()
         ZipInputStream(tmp.inputStream()).use { zip ->
             while (true) {
                 val entry = zip.nextEntry ?: break
-                val out = File(dest, entry.name)
-                require(out.canonicalPath.startsWith(dest.canonicalPath)) { "Bad zip entry" }
+                val out = File(staging, entry.name)
+                require(out.canonicalPath.startsWith(staging.canonicalPath)) { "Bad zip entry" }
                 if (entry.isDirectory) out.mkdirs() else { out.parentFile?.mkdirs(); out.outputStream().use { zip.copyTo(it) } }
                 zip.closeEntry()
             }
         }
+        dest.deleteRecursively()
+        check(staging.renameTo(dest)) { "Could not install " + manifest.id }
         tmp.delete()
         val words = loadWords(context, manifest.id)
         register(words)
         return words.size
     }
 
-    fun remove(context: Context, id: String) {
+    fun remove(context: Context, id: String) = synchronized(lock) {
         val words = loadWords(context, id)
         dir(context, id).deleteRecursively()
         @Suppress("UNCHECKED_CAST")
-        (SuggestionPacks.WORDS as? MutableList<String>)?.removeAll(words.toSet())
+        val list = SuggestionPacks.WORDS as? MutableList<String>
+        // Suggestion lookups iterate this list while typing; mutate it under its own lock.
+        if (list != null) synchronized(list) { list.removeAll(words.toSet()) }
     }
 
     fun loadWords(context: Context, id: String): List<String> {

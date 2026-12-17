@@ -77,7 +77,6 @@ object SettingsIndex {
         val sug = Destination.SUGGESTIONS
         s(sug, "Suggestions & spelling", "সাজেশন ও বানান", "Show suggestions", "সাজেশন দেখান", "suggestion bar word choices strip hide show predictions")
         s(sug, "Suggestions & spelling", "সাজেশন ও বানান", "Autocorrect", "অটোকারেক্ট", "auto correct typo fix spelling mistake wrong word")
-        s(sug, "Suggestions & spelling", "সাজেশন ও বানান", "Next-word suggestions", "পরের শব্দের সাজেশন", "next word prediction predict suggest following")
         s(sug, "Suggestions & spelling", "সাজেশন ও বানান", "Emoji suggestions", "ইমোজি সাজেশন", "emoji suggest smiley picture words pizza")
         s(sug, "Suggestions & spelling", "সাজেশন ও বানান", "On-device AI predictions", "ফোনেই এআই সাজেশন", "ai artificial intelligence smart model neural machine learning prediction offline")
         s(sug, "Suggestions & spelling", "সাজেশন ও বানান", "Banglish suggestions", "বাংলিশ সাজেশন", "banglish bangla in english letters roman transliteration phonetic")
@@ -131,6 +130,7 @@ object SettingsIndex {
         val sz = Destination.SIZE
         s(sz, "Size & layout", "আকার ও লেআউট", "Keyboard height", "কীবোর্ডের উচ্চতা", "height tall short big small portrait landscape resize size")
         s(sz, "Size & layout", "আকার ও লেআউট", "Number row", "সংখ্যার সারি", "digits numbers top row numeric 123")
+        s(sz, "Size & layout", "আকার ও লেআউট", "Corner symbols on English keys", "ইংরেজি কী-এর কোণায় চিহ্ন", "corner symbol hint long press hold english letter q1 a@ shortcut copy cut paste")
         s(sz, "Size & layout", "আকার ও লেআউট", "Floating keyboard", "ভাসমান কীবোর্ড", "float move window small drag")
         s(sz, "Size & layout", "আকার ও লেআউট", "One-handed", "এক হাতে", "one hand left right thumb small side")
         s(sz, "Size & layout", "আকার ও লেআউট", "Split keyboard", "ভাগ করা কীবোর্ড", "split tablet fold two halves")
@@ -147,6 +147,7 @@ object SettingsIndex {
         s(Destination.BACKUP, "Backup & restore", "ব্যাকআপ ও রিস্টোর", "Save a backup", "ব্যাকআপ নিন", "backup export save file settings words")
         s(Destination.BACKUP, "Backup & restore", "ব্যাকআপ ও রিস্টোর", "Restore from a file", "ফাইল থেকে রিস্টোর করুন", "restore import load file settings new phone")
         s(Destination.BACKUP, "Backup & restore", "ব্যাকআপ ও রিস্টোর", "Include learned words", "শেখা শব্দও রাখুন", "backup words learned dictionary include")
+        s(Destination.ABOUT, "About Nokshi", "নকশী কিবোর্ড সম্পর্কে", "Support Nokshi", "সাপোর্ট — নকশী কিবোর্ডের পাশে থাকুন", "support donate donation bkash send money qr gift help sahajjo saport সাপোর্ট সাহায্য ডোনেট বিকাশ")
         s(Destination.ABOUT, "About Nokshi", "নকশী কিবোর্ড সম্পর্কে", "What's new", "নতুন কী আছে", "changelog release notes changes version")
         s(Destination.ABOUT, "About Nokshi", "নকশী কিবোর্ড সম্পর্কে", "Share Nokshi", "নকশী কিবোর্ড শেয়ার করুন", "share send link friend invite")
         s(Destination.ABOUT, "About Nokshi", "নকশী কিবোর্ড সম্পর্কে", "Permissions", "অনুমতি", "permission microphone internet access allow")

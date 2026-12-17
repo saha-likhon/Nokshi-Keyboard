@@ -39,6 +39,11 @@ class FieldClassifierTest {
 
     @Test fun `plain text is not sensitive`() = assertFalse(FieldClassifier.classify(text, 0).isSensitive)
 
+    @Test fun `force ascii flag is read from ime options`() {
+        assertTrue(FieldClassifier.classify(text, EditorInfo.IME_FLAG_FORCE_ASCII).forceAscii)
+        assertFalse(FieldClassifier.classify(text, 0).forceAscii)
+    }
+
     @Test fun `email and uri`() {
         assertEquals(FieldKind.EMAIL, FieldClassifier.classify(text or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, 0).kind)
         assertEquals(FieldKind.URI, FieldClassifier.classify(text or InputType.TYPE_TEXT_VARIATION_URI, 0).kind)

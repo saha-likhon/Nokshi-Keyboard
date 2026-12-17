@@ -28,6 +28,7 @@ object KeyAccessibility {
             else -> "Enter"
         }
         KeyAction.NextLayout -> "Switch language. Double-tap and hold for the list"
+        KeyAction.GlobeKey -> "Globe. Switch keyboard or language"
         is KeyAction.SwitchPage -> when (a.page) {
             KeyboardPage.LETTERS -> "Letters"
             KeyboardPage.SYMBOLS -> "Symbols"
@@ -43,6 +44,7 @@ object KeyAccessibility {
             key.longPress == KeyAction.Edit(com.likhon.nokshikeyboard.core.model.EditCommand.COPY) -> "$base. Hold to copy"
             key.longPress == KeyAction.Edit(com.likhon.nokshikeyboard.core.model.EditCommand.PASTE) -> "$base. Hold to paste"
             key.longPress == KeyAction.ToggleNumberPad -> "$base. Hold for the number pad"
+            key.longPress is KeyAction.Text -> "$base. Hold to type ${spoken((key.longPress as KeyAction.Text).text)}"
             key.popup.isNotEmpty() && key.style == KeyStyle.CHARACTER -> "$base. More options on long press"
             else -> base
         }

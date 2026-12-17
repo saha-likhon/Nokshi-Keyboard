@@ -30,6 +30,11 @@ class LayoutFactory(
     private val look: com.likhon.nokshikeyboard.core.settings.KeyLook = com.likhon.nokshikeyboard.core.settings.KeyLook.NOKSHI, private val bottomGlobe: Boolean = false,
     /** Swap globe/emoji bottom-row positions; also shows the globe. Off by default. */
     private val globeEmojiSwap: Boolean = false,
+    /**
+     * English letters show a corner symbol (Q1 W2 … A@ S# …) and holding types it, instead of
+     * the C/X/V/A long-press editing shortcuts. Off by default; English layout only.
+     */
+    private val cornerSymbols: Boolean = false,
 ) {
 
     private data class CacheKey(val id: LayoutId, val page: KeyboardPage, val shifted: Boolean, val bottom: BottomVariant)
@@ -72,6 +77,16 @@ class LayoutFactory(
         val accents = id == LayoutId.ENGLISH
         fun letter(c: Char, digit: Char? = null): Key {
             val label = if (shifted) c.uppercase() else c.toString()
+            // Corner symbols (setting, English only): the corner shows the symbol and holding
+            // the key types it straight away. A tap still types the letter. While this is on,
+            // the C/X/V/A long-press editing shortcuts below are off — same long-press.
+            val corner = if (cornerSymbols && id == LayoutId.ENGLISH) CORNER_SYMBOLS[c] else null
+            if (corner != null) {
+                return Key(
+                    label, KeyAction.Text(label), hint = corner,
+                    longPress = KeyAction.Text(corner),
+                )
+            }
             // Ridmik shows a symbol in the corner of the lower letters; holding types it.
             val symbol = if (look == com.likhon.nokshikeyboard.core.settings.KeyLook.RIDMIK) RIDMIK_SYMBOL_HINTS[c] else null
             val extras = buildList {
@@ -467,7 +482,7 @@ class LayoutFactory(
     )
 
     private fun globeButton(): Key =
-        Key("", KeyAction.NextLayout, style = KeyStyle.FUNCTION, icon = KeyIcon.LANGUAGE)
+        Key("", KeyAction.GlobeKey, style = KeyStyle.FUNCTION, icon = KeyIcon.LANGUAGE)
 
     /** Left bottom-row slot: the emoji key, or the globe when swapped. */
     private fun emojiSlotKey(): Key = if (globeEmojiSwap) globeButton() else emojiKey()
@@ -526,6 +541,19 @@ class LayoutFactory(
     }
 
     private companion object {
+        /**
+         * Corner symbols on the English letters (the corner-symbols setting): every letter
+         * carries one, shown in its corner and typed by holding the key.
+         */
+        val CORNER_SYMBOLS = mapOf(
+            'q' to "1", 'w' to "2", 'e' to "3", 'r' to "4", 't' to "5",
+            'y' to "6", 'u' to "7", 'i' to "8", 'o' to "9", 'p' to "0",
+            'a' to "@", 's' to "#", 'd' to "$", 'f' to "%", 'g' to "&",
+            'h' to "-", 'j' to "+", 'k' to "(", 'l' to ")",
+            'z' to "*", 'x' to "\"", 'c' to "'", 'v' to ":", 'b' to ";",
+            'n' to "!", 'm' to "?",
+        )
+
         /** Ridmik's corner symbols on the English letters (rows two and three). */
         val RIDMIK_SYMBOL_HINTS = mapOf(
             'a' to "@", 's' to "#", 'd' to "&", 'f' to "*", 'g' to "-", 'h' to "!", 'j' to "?", 'k' to "(", 'l' to ")",

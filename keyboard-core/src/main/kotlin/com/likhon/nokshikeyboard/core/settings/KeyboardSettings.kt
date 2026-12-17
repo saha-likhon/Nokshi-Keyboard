@@ -122,6 +122,12 @@ data class KeyboardSettings(
     val heightLandscape: Int = 100,
     /** A row of digits above the letters. */
     val numberRow: Boolean = false,
+    /**
+     * English letters show a small symbol in the corner (Q1 W2 … A@ S# … Z* X" …) and holding
+     * the key types that symbol. Off by default. While it is on, the C/X/V/A long-press editing
+     * shortcuts (copy/cut/paste/select all) are off — the two share the same long-press.
+     */
+    val cornerSymbols: Boolean = false,
     val oneHanded: OneHanded = OneHanded.OFF,
     val keyFont: KeyFont = KeyFont.HIND_SILIGURI,
     /**
@@ -413,6 +419,7 @@ class KeyboardSettingsRepository @Inject constructor(
                 heightPortrait = (p[HEIGHT_PORTRAIT] ?: 120).coerceIn(70, 180),
                 heightLandscape = (p[HEIGHT_LANDSCAPE] ?: 100).coerceIn(70, 180),
                 numberRow = p[NUMBER_ROW] ?: false,
+                cornerSymbols = p[CORNER_SYMBOLS] ?: false,
                 oneHanded = OneHanded.entries.firstOrNull { it.storageKey == p[ONE_HANDED] } ?: OneHanded.OFF,
                 keyFont = KeyFont.fromStorageKey(p[KEY_FONT]),
                 banglaKeyFont = p[BANGLA_KEY_FONT]?.let(KeyFont::fromStorageKey)?.takeIf { it.bangla },
@@ -500,6 +507,7 @@ class KeyboardSettingsRepository @Inject constructor(
         it[if (portrait) HEIGHT_PORTRAIT else HEIGHT_LANDSCAPE] = percent.coerceIn(70, 180)
     }
     suspend fun setNumberRow(value: Boolean) = dataStore.edit { it[NUMBER_ROW] = value }
+    suspend fun setCornerSymbols(value: Boolean) = dataStore.edit { it[CORNER_SYMBOLS] = value }
     suspend fun setOneHanded(value: OneHanded) = dataStore.edit { it[ONE_HANDED] = value.storageKey }
     suspend fun setKeyFont(value: KeyFont) = dataStore.edit { it[KEY_FONT] = value.storageKey }
     suspend fun setSoundPack(value: SoundPack) = dataStore.edit { it[SOUND_PACK] = value.storageKey }
@@ -663,6 +671,7 @@ class KeyboardSettingsRepository @Inject constructor(
         val HEIGHT_PORTRAIT = intPreferencesKey("height_portrait")
         val HEIGHT_LANDSCAPE = intPreferencesKey("height_landscape")
         val NUMBER_ROW = booleanPreferencesKey("number_row")
+        val CORNER_SYMBOLS = booleanPreferencesKey("corner_symbols")
         val ONE_HANDED = stringPreferencesKey("one_handed")
         val KEY_FONT = stringPreferencesKey("key_font")
         val BANGLA_KEY_FONT = stringPreferencesKey("bangla_key_font")
@@ -688,7 +697,7 @@ class KeyboardSettingsRepository @Inject constructor(
             AUTO_CAPITALIZE, DOUBLE_SPACE_PERIOD, BANGLA_AUTO_VOWELS, REMEMBER_LAST_LAYOUT, DEFAULT_LAYOUT, LAST_LAYOUT, ENABLED_LAYOUTS,
             SHOW_SUGGESTIONS, AUTO_CORRECT, NEXT_WORD, LEARNING, BLOCK_OFFENSIVE, CLIPBOARD_HISTORY, CLIPBOARD_IMAGES,
             CLIPBOARD_RETENTION, CURSOR_SWIPE, CURSOR_PAD, GLOBE_ACTION, BOTTOM_GLOBE, GLOBE_EMOJI_SWAP, LANGUAGE_ORDER, TRACKPAD_VERTICAL, ENTER_HOLD_EMOJI, ENTER_HOLD_SELECT, LONG_PRESS, PREDICTIVE_TOUCH, TOUCH_CALIBRATION, GESTURES, TOOLBAR, TOOLBAR_SEEN, LAYOUTS_SEEN, PANEL_PLACEMENT, APP_THEME_MODE, KEY_LOOK, EMOJI_TONE, EMOJI_SUGGESTIONS, SMART_PREDICTIONS, ENGLISH_MODEL, BANGLA_MODEL, BANGLISH_MODEL, BANGLISH_SUGGESTIONS, VOICE_LANGUAGE, THEME_ID,
-            HEIGHT_PORTRAIT, HEIGHT_LANDSCAPE, NUMBER_ROW, ONE_HANDED, FLOATING, FLOAT_X, FLOAT_Y, HAPTICS, KEY_SOUND, SOUND_VOLUME,
+            HEIGHT_PORTRAIT, HEIGHT_LANDSCAPE, NUMBER_ROW, CORNER_SYMBOLS, ONE_HANDED, FLOATING, FLOAT_X, FLOAT_Y, HAPTICS, KEY_SOUND, SOUND_VOLUME,
             KEY_FONT, BANGLA_KEY_FONT, SOUND_PACK, SPLIT_KEYS, FESTIVAL_THEMES, GIF_SEARCH,
         ).map { it.name }.toSet()
     }

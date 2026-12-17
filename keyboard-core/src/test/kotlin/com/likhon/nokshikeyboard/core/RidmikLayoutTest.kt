@@ -63,7 +63,7 @@ class RidmikLayoutTest {
         assertEquals("জাতীয়", bottom[3].label)
         assertTrue("space has no long-press list: holding it is trackpad mode", bottom[3].popup.isEmpty())
         assertEquals("।", bottom[4].label)
-        assertTrue("the language button is in the top bar", bottom.none { it.action == KeyAction.NextLayout })
+        assertTrue("the language button is in the top bar", bottom.none { it.action == KeyAction.NextLayout || it.action == KeyAction.GlobeKey })
     }
 
     @Test fun `password fields have no emoji key`() {

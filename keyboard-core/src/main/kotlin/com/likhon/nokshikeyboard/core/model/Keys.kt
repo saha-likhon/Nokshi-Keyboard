@@ -12,8 +12,15 @@ sealed interface KeyAction {
 
     /** Open the number pad in any field (closing a panel), or go back to the letters if it is open. */
     data object ToggleNumberPad : KeyAction
+    /** Cycle to the next layout inside Nokshi (space-bar swipe, language button, gesture). Never leaves the app. */
     data object NextLayout : KeyAction
     data object PreviousLayout : KeyAction
+
+    /**
+     * The bottom-row globe button. This is the only key that may open the system keyboard
+     * switcher, and only when the globe setting asks for it; otherwise it cycles layouts.
+     */
+    data object GlobeKey : KeyAction
 
     /** A custom gesture shortcut (see `gesture/GestureShortcuts.kt`); [text] for custom text. */
     data class Shortcut(val action: com.likhon.nokshikeyboard.core.gesture.GestureAction, val text: String = "") : KeyAction

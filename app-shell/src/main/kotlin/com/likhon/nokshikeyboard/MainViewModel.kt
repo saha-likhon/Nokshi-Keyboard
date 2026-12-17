@@ -277,6 +277,10 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repository.setNumberRow(v) }
     }
 
+    fun setCornerSymbols(v: Boolean) {
+        viewModelScope.launch { repository.setCornerSymbols(v) }
+    }
+
     fun setKeyFont(v: com.likhon.nokshikeyboard.core.settings.KeyFont) {
         viewModelScope.launch { repository.setKeyFont(v) }
     }
@@ -558,6 +562,8 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repository.setLayoutEnabled(layout, enabled) }
     }
     fun setCursorPad(v: Boolean) = viewModelScope.launch { repository.setCursorPad(v) }; fun setBottomGlobe(v: Boolean) = viewModelScope.launch { repository.setBottomGlobe(v) }; fun setGlobeEmojiSwap(v: Boolean) = viewModelScope.launch { repository.setGlobeEmojiSwap(v) }; fun applyFontPack(name: String) { viewModelScope.launch { repository.setCustomKeyFont(name) } }
+    /** Back to the phone's own font: drop the downloaded custom font file and its setting. */
+    fun clearFontPack() { viewModelScope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.likhon.nokshikeyboard.ui.CustomKeyFont.remove(app) }; repository.clearCustomKeyFont() } }
     fun setGlobeAction(v: com.likhon.nokshikeyboard.core.settings.GlobeAction) = viewModelScope.launch { repository.setGlobeAction(v) }
     fun setLanguageOrder(v: List<LayoutId>) = viewModelScope.launch { repository.setLanguageOrder(v) }
     fun setShowSuggestions(v: Boolean) {

@@ -148,6 +148,8 @@ data class KeyboardUiState(
     val emojiSkinTone: Int = 0,
     /** Styled typing (𝐁𝐨𝐥𝐝, 𝐼𝑡𝑎𝑙𝑖𝑐 …) turned on from the editing panel, or null. */
     val textStyle: com.likhon.nokshikeyboard.core.tools.TextStyle? = null,
+    /** English corner symbols are on: draw the small symbol in each letter key's corner. */
+    val cornerSymbols: Boolean = false,
 )
 
 /**
@@ -308,11 +310,10 @@ class KeyboardController(
 
     private var wordContext = WordContext.EMPTY
     private var wordSuggestions = WordSuggestions.EMPTY
-    private var nextWords: List<String> = emptyList()
-    /** Emoji that fit the sentence, shown after a space with the next words. */
-    private var nextEmoji: List<String> = emptyList()
     /** Moves on when the field changes or suggestions go off, so a late result is dropped. */
     private var suggestionGeneration = 0
+    /** Context whose suggestions a send/search Enter cleared; kept empty until the text changes. */
+    private var enterClearedContext: WordContext? = null
 
     /** The last space autocorrected [original] to [replacement]; Backspace right now undoes it. */
     private data class AutoCorrection(val original: String, val replacement: String)
@@ -375,6 +376,16 @@ class KeyboardController(
     /** What the focused app field allows; see [SuggestionPolicy]. */
     private val policy: SuggestionPolicy get() = SuggestionPolicy.of(editorField)
 
+    /**
+     * Fields whose keys commit plain text at once, never through a composing layout: number,
+     * phone and date fields, raw (no input type) fields, and every password/PIN field — a PIN
+     * box is often a text-password field, and switching layout inside it must not turn its
+     * digits into composing text its filter rejects.
+     */
+    private val directCommitField: Boolean
+        get() = editorField.kind in DIRECT_COMMIT_KINDS || editorField.isPassword ||
+            (editorField.forceAscii && activeLayout != LayoutId.ENGLISH)
+
     private fun avroCandidates(term: String): AvroCandidates? {
         if (!suggestionsEnabled) return null
         // With the Bangla model, the words before this one rank the candidates.
@@ -401,7 +412,8 @@ class KeyboardController(
     fun updateSettings(newSettings: KeyboardSettings) {
         val first = !settingsLoaded
         val layoutsChanged = newSettings.enabledLayouts != settings.enabledLayouts || newSettings.numberRow != settings.numberRow ||
-            newSettings.keyLook != settings.keyLook || newSettings.bottomGlobe != settings.bottomGlobe || newSettings.globeEmojiSwap != settings.globeEmojiSwap
+            newSettings.keyLook != settings.keyLook || newSettings.bottomGlobe != settings.bottomGlobe || newSettings.globeEmojiSwap != settings.globeEmojiSwap ||
+            newSettings.cornerSymbols != settings.cornerSymbols
         settings = newSettings
         settingsLoaded = true
         if (layoutsChanged) layouts = layoutFactory(newSettings)
@@ -425,6 +437,7 @@ class KeyboardController(
         val newFieldStarted = !restarting || newField.kind != editorField.kind || newField.isPassword != editorField.isPassword
         editorField = newField
         suggestionGeneration++
+        enterClearedContext = null
         if (newFieldStarted) {
             speed.flush()
             textStyle = null // styled typing is for the field it was turned on in
@@ -475,8 +488,6 @@ class KeyboardController(
         processors.values.forEach { it.reset() }
         wordContext = WordContext.EMPTY
         wordSuggestions = WordSuggestions.EMPTY
-        nextWords = emptyList()
-        nextEmoji = emptyList()
         publish()
     }
 
@@ -550,10 +561,29 @@ class KeyboardController(
 
         when (action) {
             is KeyAction.Text -> {
-                val style = textStyle
-                if (style == null || !styledTyping(style, action.text)) {
-                    if (endsWord(action.text)) finishWord(autoCorrect = true)
-                    processor.onText(action.text, editor)
+                // A no-suggestions text field is usually a code/OTP box with a digits filter the
+                // keyboard cannot see; its ASCII digits commit at once too, while its letters
+                // keep the layout's normal behaviour.
+                val codeDigit = editorField.noSuggestions && action.text.isNotEmpty() &&
+                    action.text.all { it in '0'..'9' || it in '০'..'৯' || it in '०'..'९' }
+                if (directCommitField || codeDigit) {
+                    // These fields take plain ASCII digits and symbols, committed at once.
+                    // Routing them through a composing layout (Avro turns 1 into ১ and sends it
+                    // as composing text) makes banking and recharge amount fields reject every
+                    // digit: their input filter only allows 0-9 and never sees a commit.
+                    processor.finishComposing(editor)
+                    // Finish any composing word first (no-suggestions text field, Avro "ami"
+                    // then "5"): reset() alone would leave the composing region in the app,
+                    // and the commit below would replace "আমি" with "5".
+                    // A Bangla/Devanagari digit key (National layout, long-press) must still
+                    // land as ASCII here, or the field's 0-9 filter drops it.
+                    editor.commit(asciiDigits(action.text))
+                } else {
+                    val style = textStyle
+                    if (style == null || !styledTyping(style, action.text)) {
+                        if (endsWord(action.text)) finishWord(autoCorrect = true)
+                        processor.onText(action.text, editor)
+                    }
                 }
                 if (shift == ShiftState.ON) {
                     shift = ShiftState.OFF
@@ -561,23 +591,33 @@ class KeyboardController(
                 }
             }
             KeyAction.Space -> {
-                val composition = processor.composition
-                val shortcut = pendingSnippet
-                if (shortcut != null && snippetFor(shortcut) != null) {
-                    expandSnippet(shortcut)
-                } else if (composition != null) {
-                    val previous = banglaContextBefore()
-                    processor.onSpace(editor, clock())
-                    learnAvro(composition, composition.bangla, previous)
+                if (directCommitField) {
+                    // No composing word exists in these fields; a plain space, committed at once.
+                    processor.finishComposing(editor)
+                    editor.commit(" ")
                 } else {
-                    val correction = finishWord(autoCorrect = true)
-                    processor.onSpace(editor, clock())
-                    undoableCorrection = correction
+                    val composition = processor.composition
+                    val shortcut = pendingSnippet
+                    if (shortcut != null && snippetFor(shortcut) != null) {
+                        expandSnippet(shortcut)
+                    } else if (composition != null) {
+                        val previous = banglaContextBefore()
+                        processor.onSpace(editor, clock())
+                        learnAvro(composition, composition.bangla, previous)
+                    } else {
+                        val correction = finishWord(autoCorrect = true)
+                        processor.onSpace(editor, clock())
+                        undoableCorrection = correction
+                    }
                 }
             }
             KeyAction.Delete -> {
                 if (undo != null && revert(undo)) {
                     // Handled: the autocorrection was undone.
+                } else if (directCommitField) {
+                    // Delete the digit/selection in the field itself, never a processor buffer.
+                    processor.finishComposing(editor)
+                    editor.deleteBackward()
                 } else {
                     processor.onDelete(editor)
                 }
@@ -590,15 +630,25 @@ class KeyboardController(
                 val text = translatedText?.takeIf { translatedSource == source && it.isNotBlank() }
                 if (text != null) commitTranslation(text)
             } else {
-                val composition = processor.composition
-                if (composition != null) {
-                    val previous = banglaContextBefore()
+                if (directCommitField) {
                     processor.finishComposing(editor)
-                    learnAvro(composition, composition.bangla, previous)
                 } else {
-                    finishWord(autoCorrect = true)
+                    val composition = processor.composition
+                    if (composition != null) {
+                        val previous = banglaContextBefore()
+                        processor.finishComposing(editor)
+                        learnAvro(composition, composition.bangla, previous)
+                    } else {
+                        finishWord(autoCorrect = true)
+                    }
                 }
                 editor.performEnter(editorField)
+                // A send/search Enter may leave the text untouched; the strip must not keep
+                // offering the word that was just sent.
+                suggestionGeneration++
+                enterClearedContext = wordContext
+                wordContext = WordContext.EMPTY
+                wordSuggestions = WordSuggestions.EMPTY
             }
             is KeyAction.CommitCandidate -> commitCandidate(action)
             is KeyAction.AddToDictionary -> suggester?.history?.addPersonal(action.language, action.word)
@@ -617,18 +667,16 @@ class KeyboardController(
                 shift = ShiftState.OFF
                 shiftIsAutomatic = false
             }
-            KeyAction.NextLayout -> {
+            // Space-bar swipe, the language button and gestures cycle layouts inside Nokshi,
+            // whatever the globe setting says; they must never switch to another keyboard app.
+            KeyAction.NextLayout -> cycleLayout(1)
+            KeyAction.PreviousLayout -> cycleLayout(-1)
+            KeyAction.GlobeKey -> {
                 if (settings.globeAction == GlobeAction.SYSTEM_SWITCHER) {
                     onHostCommand?.invoke(HostCommand.SYSTEM_KEYBOARD_PICKER)
                 } else {
-                    val enabled = settings.orderedEnabledLayouts()
-                    val next = enabled[(enabled.indexOf(activeLayout) + 1).mod(enabled.size)]
-                    selectLayout(next)
+                    cycleLayout(1)
                 }
-            }
-            KeyAction.PreviousLayout -> {
-                val enabled = settings.orderedEnabledLayouts()
-                selectLayout(enabled[(enabled.indexOf(activeLayout) - 1).mod(enabled.size)])
             }
             is KeyAction.SelectLayout -> selectLayout(action.id)
             is KeyAction.PasteText -> {
@@ -1468,44 +1516,32 @@ class KeyboardController(
         val s = suggester
         if (s == null || !suggestionsEnabled || !textPage) {
             suggestionGeneration++
-            val changed = wordContext != WordContext.EMPTY || nextWords.isNotEmpty() || toolsChanged
+            val changed = wordContext != WordContext.EMPTY || toolsChanged
             wordContext = WordContext.EMPTY
             wordSuggestions = WordSuggestions.EMPTY
-            nextWords = emptyList()
-            nextEmoji = emptyList()
             return changed
         }
         if (composition != null) return toolsChanged // Avro candidates come with the composition
         val ctx = if (activeLayout == LayoutId.ENGLISH) WordContext.english(before) else WordContext.bangla(before)
+        if (enterClearedContext != null) {
+            if (ctx == enterClearedContext) {
+                wordContext = WordContext.EMPTY
+                wordSuggestions = WordSuggestions.EMPTY
+                return toolsChanged
+            }
+            enterClearedContext = null
+        }
         val changed = ctx != wordContext || toolsChanged
         if (!changed && !force) return false
         wordContext = ctx
         val generation = suggestionGeneration
         if (ctx.current.isEmpty()) {
+            // Nothing of the next word is typed yet (field start, or right after a space):
+            // the strip stays completely empty. No sentence starters, no next-word guesses,
+            // no emoji — suggestions begin with the first typed character.
+            suggestionGeneration++
             wordSuggestions = WordSuggestions.EMPTY
-            nextWords = emptyList()
-            nextEmoji = emptyList()
-            if (settings.nextWordPrediction && (translating || policy.nextWords)) {
-                // In the background: with the model this reads the whole sentence.
-                val lang = language
-                val options = suggestOptions("", ctx)
-                val emojiWords = ctx.sentence
-                runner.run(
-                    work = {
-                        WordSuggestions("", s.nextWords(lang, ctx.previous, options = options), null, false, emoji = predictEmoji(emojiWords))
-                    },
-                    deliver = { result ->
-                        if (generation == suggestionGeneration && wordContext == ctx) {
-                            nextWords = result.candidates
-                            nextEmoji = result.emoji
-                            publish()
-                        }
-                    },
-                )
-            }
         } else {
-            nextWords = emptyList()
-            nextEmoji = emptyList()
             val typed = ctx.current
             val lang = language
             val options = suggestOptions(typed, ctx)
@@ -1580,14 +1616,9 @@ class KeyboardController(
         }
         if (snippetItem != null) return listOf(snippetItem)
         val typed = wordContext.current
-        if (typed.isEmpty()) {
-            // At a sentence start (shift is on) the words are offered with a capital, as they'd be typed.
-            val capital = activeLayout == LayoutId.ENGLISH && shift == ShiftState.ON
-            val words = nextWords.map { if (capital) it.replaceFirstChar { c -> c.uppercaseChar() } else it }
-            val emoji = nextEmoji.take(MAX_EMOJI)
-            return words.take(if (emoji.isNotEmpty()) 2 else 3).map { StripItem(it, KeyAction.CommitCandidate(it)) } +
-                emoji.map { StripItem(it, KeyAction.InsertEmoji(it, afterWord = false)) }
-        }
+        // Before typing starts (also right after a space) the strip is empty: no pre-typing
+        // suggestions of any kind. They appear as soon as a character of the word is typed.
+        if (typed.isEmpty()) return emptyList()
 
         val s = wordSuggestions.takeIf { it.typed == typed }
         val auto = s?.autoCorrect
@@ -1625,6 +1656,13 @@ class KeyboardController(
         }
         shiftIsAutomatic = false
         lastShiftTap = now
+    }
+
+    /** Moves [step] layouts through the user's enabled list, staying inside Nokshi. */
+    private fun cycleLayout(step: Int) {
+        val enabled = settings.orderedEnabledLayouts()
+        if (enabled.isEmpty()) return
+        selectLayout(enabled[(enabled.indexOf(activeLayout) + step).mod(enabled.size)])
     }
 
     private fun selectLayout(id: LayoutId) {
@@ -1733,7 +1771,7 @@ class KeyboardController(
         }
     }
 
-    private fun layoutFactory(s: KeyboardSettings) = LayoutFactory(s.enabledLayouts, s.numberRow, s.keyLook, s.bottomGlobe, s.globeEmojiSwap)
+    private fun layoutFactory(s: KeyboardSettings) = LayoutFactory(s.enabledLayouts, s.numberRow, s.keyLook, s.bottomGlobe, s.globeEmojiSwap, s.cornerSymbols)
 
     private fun buildState() = KeyboardUiState(
         layout = layouts.build(activeLayout, page, shift != ShiftState.OFF, editorField),
@@ -1785,11 +1823,26 @@ class KeyboardController(
         },
         emojiSkinTone = settings.emojiSkinTone,
         textStyle = textStyle,
+        cornerSymbols = settings.cornerSymbols,
     )
 
     private companion object {
         /** Panels that a second "open" closes again. */
         val TOGGLE_PANELS = setOf(Panel.EMOJI, Panel.CLIPBOARD)
+
+        /** Fields whose keys commit plain text at once, never through a composing layout. */
+        val DIRECT_COMMIT_KINDS = setOf(FieldKind.NUMBER, FieldKind.PHONE, FieldKind.DATETIME, FieldKind.RAW)
+
+        /** Bangla/Devanagari digits become ASCII; everything else is left as typed. */
+        fun asciiDigits(text: String): String = buildString(text.length) {
+            for (c in text) append(
+                when (c) {
+                    in '০'..'৯' -> '0' + (c - '০')
+                    in '०'..'९' -> '0' + (c - '०')
+                    else -> c
+                },
+            )
+        }
 
         const val DOUBLE_TAP_MS = 350L
         const val CONTEXT_CHARS = 128

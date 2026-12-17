@@ -40,14 +40,17 @@ class ModelPredictionTest {
 
     private fun strip(k: KeyboardController = c) = k.state.value.strip.map { it.label }
 
-    @Test fun `next words come from the sentence without any history`() {
+    @Test fun `no next words after a space, however well the model knows the sentence`() {
         type("i would like to ")
-        assertEquals(listOf("thank", "know", "see"), strip())
+        assertTrue("strip must stay empty before typing: ${strip()}", strip().isEmpty())
+        type("th")
+        assertTrue(strip().toString(), "thank" in strip())
     }
 
-    @Test fun `the start of a sentence gets predictions too`() {
+    @Test fun `the start of a sentence gets no predictions`() {
+        assertTrue("no The/I/This before typing: ${strip()}", strip().isEmpty())
+        type("t")
         assertTrue(strip().isNotEmpty())
-        assertTrue("I" in strip()) // the word list's spelling, not "i"
     }
 
     @Test fun `completions are ranked by the sentence`() {
@@ -60,24 +63,19 @@ class ModelPredictionTest {
         assertEquals("I want to talk ", editor.text.toString())
     }
 
-    @Test fun `an emoji that fits the sentence is offered after a space`() {
-        type("coffee ")
-        assertTrue("☕" in strip())
+    @Test fun `no emoji either after a space, emoji come while typing the word`() {
+        type("coffee")
+        assertTrue(strip().toString(), "☕" in strip())
+        type(" ")
+        assertTrue("strip must stay empty before typing: ${strip()}", strip().isEmpty())
     }
 
-    @Test fun `several emoji that fit are offered, not just one`() {
-        type("coffee ")
-        val emoji = strip().takeLast(3)
-        assertEquals("☕", emoji.first())
-        assertTrue(emoji.toString(), "🫖" in emoji && emoji.distinct().size == 3)
-    }
-
-    @Test fun `banglish words get emoji too`() {
+    @Test fun `banglish gets no pre-typing strip after a space either`() {
         type("ami tomake valobashi ")
-        assertEquals("❤️", strip().first { it.length <= 2 && !it[0].isLetter() })
+        assertTrue("strip must stay empty before typing: ${strip()}", strip().isEmpty())
     }
 
-    @Test fun `turning the model off brings back history-only next words`() {
+    @Test fun `turning the model off also leaves the strip empty after a space`() {
         val off = controller(KeyboardSettings(autoCapitalize = false, smartPredictions = false))
         type("i would like to ", off)
         assertTrue(strip(off).isEmpty())

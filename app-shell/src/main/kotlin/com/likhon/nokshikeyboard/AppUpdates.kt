@@ -26,6 +26,8 @@ object NokshiLinks {
     const val LATEST_RELEASE = "https://github.com/saha-likhon/Nokshi-Keyboard/releases/latest"
     const val NEW_ISSUE = "https://github.com/saha-likhon/Nokshi-Keyboard/issues/new"
     const val LATEST_RELEASE_API = "https://api.github.com/repos/saha-likhon/Nokshi-Keyboard/releases/latest"; const val FACEBOOK_PAGE = "https://www.facebook.com/profile.php?id=61597336420119"; const val FACEBOOK_GROUP = "https://www.facebook.com/groups/3657172294461142"; const val TELEGRAM = "https://t.me/nokshikeyboard"; const val WEBSITE = "https://getnokshi.asf.run/"
+    /** Voluntary support page (bKash Send Money by QR only; no number is printed anywhere). */
+    const val SUPPORT = "https://getyoink.asf.run/support"
 }
 
 /**
@@ -38,7 +40,62 @@ data class ChangelogRelease(val version: String, val date: String?, val changes:
 
 object Changelog {
     /** Newest first. */
-    val RELEASES: List<ChangelogRelease> = listOf(ChangelogRelease("4.0.0", "14 Dec 2026", listOf("Twelve layouts: Bornokromik, Jatiya 2018, Arabic Harakat, Hindi, Urdu", "Packs in Settings: OTP, emoji, font, language and downloadable packs", "Community links in About: Facebook Page, Group, Telegram, website", "Update check, download and notification"))) + listOf(
+    val RELEASES: List<ChangelogRelease> = listOf(
+        ChangelogRelease(
+            "4.0.4", null,
+            listOf(
+                "প্যাক পেজ গোছানো হয়েছে: প্যাকগুলো এখন পরিষ্কারভাবে ভাগ করে সাজানো",
+                "Packs page tidied: packs are now neatly grouped",
+                "টাইপ শুরুর আগে আর সাজেশন আসবে না: লেখা শুরু না করা পর্যন্ত সাজেশনের জায়গা খালি থাকবে",
+                "No suggestions before you type: the suggestion strip stays empty until you start typing",
+                "অ্যাপের ভিতরেই সাপোর্ট অপশন: চাইলে bKash Send Money-এর QR দিয়ে নকশী কিবোর্ডের পাশে থাকতে পারবেন (শুধু QR, কোনো নম্বর ছাপা নয়)",
+                "Support option inside the app: if you wish, you can support Nokshi Keyboard with a bKash Send Money QR (QR only, no number printed)",
+                "কী-এর কোণার ছোট চিহ্ন এখন ইচ্ছেমতো: ডিফল্টে বন্ধ, চাইলে চালু করা যাবে; চিহ্ন বন্ধ থাকলে C/X/V/A লং-প্রেস শর্টকাট চালু থাকে, আর চিহ্ন চালু করলে শর্টকাট বন্ধ হয়ে যায়",
+                "Corner symbols on keys are now optional: off by default, turn them on if you like; with symbols off the C/X/V/A long-press shortcuts stay on, and turning symbols on turns the shortcuts off",
+                "গ্লোব কী সিস্টেম কিবোর্ড বদলানোর কাজে রাখলেও Classic কী-লুকে স্পেস বারে সোয়াইপ করলে নকশী কিবোর্ডের ভিতরেই লেআউট বদলাবে; অন্য কিবোর্ডে যাওয়া যাবে শুধু গ্লোব বোতামে",
+                "Even when the globe key is set to switch the system keyboard, swiping on the space bar in the Classic key look still switches layout inside Nokshi; only the globe button changes to another keyboard",
+                "‘নতুন কী আছে’ হালনাগাদ: ৪.০.১ থেকে ৪.০.৪ পর্যন্ত প্রতিটি ভার্সনের পরিবর্তন এখন এখানেই দেখা যাবে",
+                "\u201cWhat's new\u201d updated: the changes in every version from 4.0.1 to 4.0.4 are now listed here",
+                "রিচার্জ বা ব্যাংকিংয়ের টাকার ঘরে সংখ্যা এখন ঠিকমতো লেখা যাবে: সংখ্যা, ফোন ও তারিখের ঘরে ডিজিট সরাসরি ইংরেজি সংখ্যায় বসবে",
+                "Digits now type properly in recharge and banking amount fields: in number, phone and date fields digits go in directly as English digits",
+            ),
+        ),
+        ChangelogRelease(
+            "4.0.3", "15 Dec 2026",
+            listOf(
+                "কারসর প্যাডের অপশন, গ্লোব কী দিয়ে সিস্টেম কিবোর্ড বদলানোর অপশন, আর ভাষার সেটিংসে ভাষার ক্রম বদলানো",
+                "Cursor pad option, a globe key option to switch the system keyboard, and language order reordering in Languages settings",
+                "অ্যাপ আপডেটের নোটিফিকেশন আবার এলে আর নতুন করে শব্দ/সতর্কতা হবে না",
+                "The app update notification no longer re-alerts when it is posted again",
+                "ইমোজি ফন্ট আপডেটের কাজ ঠিক করা হয়েছে: ফন্ট না বদলালে অযথা ডুপ্লিকেট আপডেট হবে না",
+                "Emoji font update workflow fixed: no duplicate update commits when the bundled emoji font is unchanged",
+            ),
+        ),
+        ChangelogRelease(
+            "4.0.2", "15 Dec 2026",
+            listOf(
+                "আসল ডাউনলোডযোগ্য ভাষা প্যাক: নেপালি, চাকমা, সিলেটি, জার্মান, স্প্যানিশ, পর্তুগিজ, চীনা ও জাপানি",
+                "Real downloadable language packs: Nepali, Chakma, Sylheti, German, Spanish, Portuguese, Chinese and Japanese",
+                "প্যাক পেজ থেকে প্যাক ডাউনলোড, যাচাই (SHA-256) ও মুছে ফেলা যাবে; ইনস্টল করা প্যাকের শব্দ সাজেশনে যোগ হবে",
+                "The Packs screen downloads, verifies (SHA-256), unzips and removes packs; installed pack words join suggestions",
+                "বিল্ট-ইন ইমোজি ফন্ট হালনাগাদ: Noto Color Emoji (Emoji 18)",
+                "Bundled emoji font updated: Noto Color Emoji (Emoji 18)",
+            ),
+        ),
+        ChangelogRelease(
+            "4.0.1", "14 Dec 2026",
+            listOf(
+                "প্যাকের নতুন ডিজাইন: ভাষা, ডাউনলোডযোগ্য, ইমোজি, ফন্ট ও সাজেশন প্যাকের খোঁজা যায় এমন কার্ড",
+                "Packs redesigned: searchable cards for language, downloadable, emoji, font and suggestion packs",
+                "ল্যাগ ঠিক করা হয়েছে: সাজেশনের শব্দ ক্যাশে থাকে, প্রতি কী-চাপে অযথা কাজ কমেছে",
+                "Lag fixed: suggestion words are cached and short prefix/spelling work is skipped per keystroke",
+                "ক্লিপবোর্ড থেকে সাধারণ লেখা পেস্ট করলে আর সংখ্যায় ছোট হয়ে যাবে না; OTP পেস্ট শুধু যাচাইয়ের শব্দ থাকলেই হবে",
+                "Normal clipboard paste is no longer shortened to a number; OTP paste only happens with verification keywords",
+                "ওয়েবসাইটের SEO হালনাগাদ করা হয়েছে",
+                "Website SEO updated",
+            ),
+        ),
+    ) + listOf(ChangelogRelease("4.0.0", "14 Dec 2026", listOf("Twelve layouts: Bornokromik, Jatiya 2018, Arabic Harakat, Hindi, Urdu", "Packs in Settings: OTP, emoji, font, language and downloadable packs", "Community links in About: Facebook Page, Group, Telegram, website", "Update check, download and notification"))) + listOf(
         ChangelogRelease(
             "3.0.0", "13 Dec 2026",
             listOf(

@@ -33,6 +33,9 @@ class SettingsIndexTest {
 
     @Test fun `bangla and banglish work`() {
         assertEquals(Destination.SOUND, first("ভাইব্রেশন"))
+        assertEquals(Destination.ABOUT, first("সাপোর্ট"))
+        assertEquals(Destination.ABOUT, first("support"))
+        assertEquals(Destination.ABOUT, first("donate"))
         assertEquals(Destination.THEMES, first("থিম"))
         assertEquals(Destination.SOUND, first("shobdo"))
         assertEquals(Destination.BACKUP, first("ব্যাকআপ"))
