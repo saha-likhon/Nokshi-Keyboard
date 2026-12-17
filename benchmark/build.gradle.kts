@@ -11,7 +11,7 @@ plugins {
 }
 
 android {
-    namespace = "com.yeamin.jolpai.benchmark"
+    namespace = "com.likhon.nokshikeyboard.benchmark"
     compileSdk = 36
     buildToolsVersion = "36.1.0"
 

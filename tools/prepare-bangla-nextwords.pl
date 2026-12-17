@@ -320,7 +320,7 @@ sub count {
 
     my $bf = "$out/bn/bangla-nextwords.tsv";
     open my $o, '>:raw', $bf or die "$bf: $!";
-    print $o "# Jolpai Bangla next words (previous<TAB>next:weight ..., weight 1-255). Source: $source. "
+    print $o "# Nokshi Bangla next words (previous<TAB>next:weight ..., weight 1-255). Source: $source. "
       . "Licence: $licence (see NOTICE.txt). Built $date by tools/prepare-bangla-nextwords.pl\n";
     print $o "$_\t$line{$_}\n" for sort keys %line;
     close $o;
@@ -379,7 +379,7 @@ sub count {
     splice @keep, $opt{MAX_TRI_LINES} if @keep > $opt{MAX_TRI_LINES};
     my $tf = "$out/bn/bangla-trigrams.tsv";
     open $o, '>:raw', $tf or die "$tf: $!";
-    print $o "# Jolpai Bangla trigrams (prev2 prev1<TAB>next:weight ..., weight 1-255). Source: $source. "
+    print $o "# Nokshi Bangla trigrams (prev2 prev1<TAB>next:weight ..., weight 1-255). Source: $source. "
       . "Licence: $licence (see NOTICE.txt). Built $date by tools/prepare-bangla-nextwords.pl\n";
     for my $c (sort @keep) {
         print $o "$c\t$tri_line{$c}\n";

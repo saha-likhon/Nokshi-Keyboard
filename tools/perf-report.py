@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts Jolpai Dev performance reports side by side, one row per phone.
+"""Puts Nokshi Dev performance reports side by side, one row per phone.
 
     tools/perf-report.py reports/*.txt          # a table
     tools/perf-report.py --csv reports/*.txt    # for a spreadsheet
@@ -10,7 +10,7 @@ import csv
 import math
 import sys
 
-HEADER = "jolpai-perf-1"
+HEADER = "nokshi-perf-1"
 SIZE, FIRST, STEP = 56, 0.1, 1.25
 COLUMNS = ["phone", "android", "days", "keys", "key p95 ms", "suggest p95 ms",
            "touch p95 ms", "slow frames %", "RAM MB", "CPU %", "phone mA typing",
@@ -22,7 +22,7 @@ def read(path):
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()
     if not lines or lines[0].strip() != HEADER:
-        raise ValueError("not a Jolpai Dev report")
+        raise ValueError("not a Nokshi Dev report")
     for line in lines[1:]:
         p = line.split("\t")
         if p[0] == "info":

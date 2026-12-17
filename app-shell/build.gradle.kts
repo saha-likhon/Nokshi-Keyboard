@@ -41,13 +41,13 @@ android {
     }
 
     buildTypes {
-        // ./gradlew :app-shell:assembleDebug -PsideBySide installs next to the real Jolpai (own app
+        // ./gradlew :app-shell:assembleDebug -PsideBySide installs next to the real Nokshi (own app
         // id and name), for trying changes on a phone that already has the store-signed app.
         debug {
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = ".dev"
                 versionNameSuffix = "-dev"
-                resValue("string", "app_name", "Jolpai Dev")
+                resValue("string", "app_name", "Nokshi Dev")
             }
         }
         release {
@@ -55,7 +55,7 @@ android {
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = ".dev"
                 versionNameSuffix = "-dev"
-                resValue("string", "app_name", "Jolpai Dev")
+                resValue("string", "app_name", "Nokshi Dev")
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -68,15 +68,15 @@ android {
             val useStoreKey = keystoreFile.exists() && project.hasProperty("storeKey")
             signingConfig = if (useStoreKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
-        // Jolpai Dev: ./gradlew :app-shell:assembleDev. The release build under its own app id and
+        // Nokshi Dev: ./gradlew :app-shell:assembleDev. The release build under its own app id and
         // name, plus an on-phone performance recorder and dashboard (src/dev). Installs beside the
-        // real Jolpai. Not published: it records timings, memory and crashes on the tester's phone.
+        // real Nokshi. Not published: it records timings, memory and crashes on the tester's phone.
         create("dev") {
             initWith(getByName("release"))
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            resValue("string", "app_name", "Jolpai Dev")
-            resValue("string", "ime_name", "Jolpai Dev") // its name in Android's keyboard list
+            resValue("string", "app_name", "Nokshi Dev")
+            resValue("string", "ime_name", "Nokshi Dev") // its name in Android's keyboard list
             isProfileable = true
             proguardFile("proguard-dev.pro")
             matchingFallbacks += "release"

@@ -1,6 +1,6 @@
 Banglish next-word model (banglish.nwp.bin)
 
-Trained for Jolpai, 2026-11-26, with lm-trainer/scripts/train_torch.py (PyTorch) on text prepared by
+Trained for Nokshi, 2026-11-26, with lm-trainer/scripts/train_torch.py (PyTorch) on text prepared by
 lm-trainer/scripts/banglish_prepare.py: Bangla written in English letters, as people really write it.
 One LSTM layer (512 cells, 128-number word vectors, projection, shared input and output vectors),
 15,000 words (spellings that sound alike merged, each written in its most common spelling), 8-bit
@@ -27,7 +27,7 @@ the attributions above.
 
 Bangla next-word model (bn.nwp.bin)
 
-Trained for Jolpai, 2026-11-26, with lm-trainer/scripts/train_torch.py (PyTorch) on vocabulary and
+Trained for Nokshi, 2026-11-26, with lm-trainer/scripts/train_torch.py (PyTorch) on vocabulary and
 sentences prepared by lm-trainer (see docs/ROADMAP.md). One LSTM layer (1,024 cells, 128-number word
 vectors, projection, shared input and output vectors), 30,000 words, 8-bit weights, 5.9 MB.
 SHA-256: 7bd1e33f8422b31c546d06a0c01c3a3ad6986c880a8c38341dee01ed946ae5ac
@@ -66,8 +66,8 @@ Built from:
   are listed in en-CONTRIBUTORS.txt, release language-files-2026-10-22-open-words of
   https://github.com/itsdestin/swipe-keyboard.
 
-Jolpai uses the file unchanged. It reads it with its own Kotlin code (no machine-learning
-library) and blends its predictions with Jolpai's own word list and the user's typing history.
+Nokshi uses the file unchanged. It reads it with its own Kotlin code (no machine-learning
+library) and blends its predictions with Nokshi's own word list and the user's typing history.
 The upstream notice follows (NOTICE.md).
 
 ----- NOTICE.md -----

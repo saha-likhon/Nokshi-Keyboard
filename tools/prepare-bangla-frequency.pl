@@ -10,7 +10,7 @@
 #
 # Output: <out>/bn/bangla-frequency.tsv   word<TAB>weight(1-255)   sorted by code point
 #   - only words made of Bangla letters and signs (no digits, punctuation or Latin)
-#   - য় ড় ঢ় written as one character (U+09DF/09DC/09DD), as everywhere else in Jolpai
+#   - য় ড় ঢ় written as one character (U+09DF/09DC/09DD), as everywhere else in Nokshi
 #   - counts of words that become the same after that are added together
 #   - weight = 12 × log2(count + 1), so 1 occurrence ≈ 12 and the most common word ≈ 207
 #   - words seen fewer than 3 times are dropped (mostly typos and names)

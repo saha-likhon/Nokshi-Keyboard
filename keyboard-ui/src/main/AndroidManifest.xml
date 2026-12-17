@@ -7,7 +7,7 @@
     <application>
         <!-- Shows only the system microphone dialog for voice typing; no page of its own. -->
         <activity
-            android:name="com.yeamin.jolpai.ui.MicPermissionActivity"
+            android:name="com.likhon.nokshikeyboard.ui.MicPermissionActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:noHistory="true"

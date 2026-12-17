@@ -1,4 +1,4 @@
-# Jolpai Bangla trigrams (prev2 prev1<TAB>next:weight ..., weight 1-255). Source: Leipzig Corpora Collection ben-bd_web_2017_1M + ben_newscrawl_2017_1M (CC BY), Tatoeba (CC BY 2.0 FR). Licence: CC BY 4.0 (see NOTICE.txt). Built 2026-11-09 by tools/prepare-bangla-nextwords.pl
+# Nokshi Bangla trigrams (prev2 prev1<TAB>next:weight ..., weight 1-255). Source: Leipzig Corpora Collection ben-bd_web_2017_1M + ben_newscrawl_2017_1M (CC BY), Tatoeba (CC BY 2.0 FR). Licence: CC BY 4.0 (see NOTICE.txt). Built 2026-11-09 by tools/prepare-bangla-nextwords.pl
 <s> অচিরেই	এ:255 এই:255 এসব:182
 <s> অতঃপর	তিনি:255 সভায়:85 সে:77
 <s> অতএব	এ:255 এই:170 তোমরা:153

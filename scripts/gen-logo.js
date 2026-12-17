@@ -1,4 +1,4 @@
-// Generates Jolpai Keyboard's logo resources from the Jolpai Type mark (32x32 grid).
+// Generates Nokshi Keyboard's logo resources from the Nokshi Type mark (32x32 grid).
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -38,7 +38,7 @@ const markGroup = (fill, withTaps) => `    <group
         <path android:fillColor="${fill}" android:pathData="${LEAF}" />
     </group>`;
 fs.writeFileSync(path.join(RES, 'drawable/ic_launcher_foreground.xml'), head +
-`<!-- Jolpai's mark (shared with Jolpai Type): a keyboard with the keys cut out, an olive (জলপাই)
+`<!-- Nokshi's mark (shared with Nokshi Type): a keyboard with the keys cut out, an olive (জলপাই)
      as the lit key and a leaf. Dark ink on the olive ic_launcher_background, inside the
      adaptive-icon safe zone (66dp circle in the 108dp canvas). Made by scripts/gen-logo.js. -->
 ` + vec(markGroup(INK)) + '\n');
@@ -106,6 +106,6 @@ const svgMark = fill => `<g fill="${fill}"><path fill-rule="evenodd" d="${BOARD}
 const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="${TILE.toLowerCase()}"/><g transform="translate(4.8 5.2) scale(.7)">${svgMark(INK.toLowerCase())}</g></svg>\n`;
 fs.writeFileSync(path.join(ROOT, 'website/images/logo.svg'), tile);
 // full-bleed square for rasterising (the PNGs get rounded corners from the launcher / browser)
-fs.writeFileSync(path.join(require('os').tmpdir(), 'jolpai-icon-square.svg'), tile.replace('rx="7.5"', 'rx="0"'));
-fs.writeFileSync(path.join(require('os').tmpdir(), 'jolpai-icon-tile.svg'), tile);
+fs.writeFileSync(path.join(require('os').tmpdir(), 'nokshi-icon-square.svg'), tile.replace('rx="7.5"', 'rx="0"'));
+fs.writeFileSync(path.join(require('os').tmpdir(), 'nokshi-icon-tile.svg'), tile);
 console.log('ok', TX, TY);

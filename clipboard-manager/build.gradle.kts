@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.yeamin.jolpai.clipboard"
+    namespace = "com.likhon.nokshikeyboard.clipboard"
     compileSdk = 36
     buildToolsVersion = "36.1.0"
     defaultConfig { minSdk = 26 }

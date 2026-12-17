@@ -22,7 +22,7 @@ val klipyApiKey: String = providers.gradleProperty("klipyApiKey").orNull
     ?: ""
 
 android {
-    namespace = "com.yeamin.jolpai.ui"
+    namespace = "com.likhon.nokshikeyboard.ui"
     compileSdk = 36
     buildToolsVersion = "36.1.0"
     defaultConfig {
