@@ -108,7 +108,7 @@ class EnglishSuggestionTest {
         history.recordWord(Language.ENGLISH, "likhon", null)
         history.recordWord(Language.ENGLISH, "likhon", null)
         assertNull(suggester.english("likhon").autoCorrect)
-        val s = suggester.english("yea")
+        val s = suggester.english("likh")
         assertTrue(s.toString(), "likhon" in s.candidates)
     }
 
