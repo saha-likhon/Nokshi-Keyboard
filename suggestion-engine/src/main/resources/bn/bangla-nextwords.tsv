@@ -1,4 +1,4 @@
-# Jolpai Bangla next words (previous<TAB>next:weight ..., weight 1-255). Source: Bangla Wikipedia 2026-11-01 dump (CC BY-SA 4.0), Leipzig Corpora Collection ben-bd_web_2017_1M + ben_newscrawl_2017_1M (CC BY), Tatoeba (CC BY 2.0 FR). Licence: CC BY-SA 4.0 (see NOTICE.txt). Built 2026-11-09 by tools/prepare-bangla-nextwords.pl
+# Nokshi Bangla next words (previous<TAB>next:weight ..., weight 1-255). Source: Bangla Wikipedia 2026-11-01 dump (CC BY-SA 4.0), Leipzig Corpora Collection ben-bd_web_2017_1M + ben_newscrawl_2017_1M (CC BY), Tatoeba (CC BY 2.0 FR). Licence: CC BY-SA 4.0 (see NOTICE.txt). Built 2026-11-09 by tools/prepare-bangla-nextwords.pl
 <s>	তিনি:255 এই:231 এটি:117 তবে:99 এ:98 এর:97
 অ	আ:255 লৌহঘটিত:146 পেয়ার:128 এর:91 ন:91 পেদ্রে:91
 অঁরি	পোয়াঁকারে:255 দ্য:198 বেক্যরেল:170 মাতিস:142 লা:128 দেলোনে:113

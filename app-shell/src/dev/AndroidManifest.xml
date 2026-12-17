@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Jolpai Dev only: the performance recorder, its dashboard and report sharing. -->
+<!-- Nokshi Dev only: the performance recorder, its dashboard and report sharing. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- For Android's own figure of Jolpai Dev's battery use. Neither is given at install: only
+    <!-- For Android's own figure of Nokshi Dev's battery use. Neither is given at install: only
          "adb shell pm grant" from a computer turns them on. -->
     <uses-permission android:name="android.permission.DUMP" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
@@ -28,6 +28,6 @@
         <activity
             android:name=".perf.PerfActivity"
             android:exported="false"
-            android:theme="@style/Theme.Jolpai" />
+            android:theme="@style/Theme.Nokshi" />
     </application>
 </manifest>

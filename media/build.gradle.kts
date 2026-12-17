@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.yeamin.jolpai.media"
+    namespace = "com.likhon.nokshikeyboard.media"
     compileSdk = 36
     buildToolsVersion = "36.1.0"
     defaultConfig { minSdk = 26 }

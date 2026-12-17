@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
-          p = pathlib.Path('keyboard-core/src/main/kotlin/com/yeamin/jolpai/core/KeyboardController.kt')
+          p = pathlib.Path('keyboard-core/src/main/kotlin/com/likhon/nokshikeyboard/core/KeyboardController.kt')
           s = p.read_text(encoding='utf-8')
           def rep(old, new):
               global s

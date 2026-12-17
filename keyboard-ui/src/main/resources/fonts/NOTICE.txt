@@ -34,7 +34,7 @@ Added 2026-11-21 from github.com/google/fonts (main): ofl/balooda2/BalooDa2[wght
 ofl/mina/Mina-Regular.ttf, ofl/poppins/Poppins-{Regular,Medium}.ttf, ofl/quicksand/Quicksand[wght].ttf,
 ofl/pacifico/Pacifico-Regular.ttf, ofl/spacemono/SpaceMono-Regular.ttf.
 A font the user picks for the keys ("Your own font") is copied into the app's private storage
-and never leaves the phone; Jolpai does not bundle or share it.
+and never leaves the phone; Nokshi does not bundle or share it.
 
 Stylish English fonts, added 2026-11-21 from github.com/google/fonts (main), ofl/ folder, unmodified:
 dancing_script.ttf (variable weight; the keys use 500 and 600)

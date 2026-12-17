@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.yeamin.jolpai.core"
+    namespace = "com.likhon.nokshikeyboard.core"
     compileSdk = 36
     buildToolsVersion = "36.1.0"
     defaultConfig {
