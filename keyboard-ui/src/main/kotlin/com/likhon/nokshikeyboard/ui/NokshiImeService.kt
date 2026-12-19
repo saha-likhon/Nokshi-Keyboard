@@ -130,6 +130,15 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
 
     /** The search that led to the GIFs on screen ("" for trending), sent with a share. */
     private var lastGifQuery = ""
+
+    /**
+     * This session's GIF results by query ("" is trending), kept for a few minutes. The built-in
+     * KLIPY key is shared by every user with a small hourly limit until production approval, so
+     * reopening the panel or tapping the same topic again must not spend another request.
+     */
+    private val gifResults = object : LinkedHashMap<String, Pair<Long, List<com.likhon.nokshikeyboard.media.Gif>>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<Long, List<com.likhon.nokshikeyboard.media.Gif>>>?) = size > 24
+    }
     private lateinit var recentEmoji: StateFlow<List<String>>
     private lateinit var favoriteEmoji: StateFlow<List<String>>
 
@@ -606,6 +615,10 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
                 colors = colors,
                 actions = clipboardActions,
                 query = state.panelQuery,
+                passwordGenerator = settings.passwordGenerator,
+                passwordStrength = settings.passwordStrengthChecker,
+                generatePassword = com.likhon.nokshikeyboard.core.tools.TextTools::generatePassword,
+                strengthOf = com.likhon.nokshikeyboard.core.tools.TextTools::passwordStrength,
             )
             Panel.EMOJI -> {
                 val recents by recentEmoji.collectAsState()
@@ -697,7 +710,16 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
             noteTypingApp(info.packageName)
             rebuildIfAppearanceChanged()
         }
-        controller.onStartInput(FieldClassifier.classify(info.inputType, info.imeOptions), restarting)
+        // EditorInfo carries no autofill hints (those live on the target View, which an
+        // IME cannot see), so code boxes are recognised from the hint text alone here.
+        controller.onStartInput(
+            FieldClassifier.classify(
+                info.inputType,
+                info.imeOptions,
+                hintText = info.hintText,
+            ),
+            restarting,
+        )
         // Back from the microphone dialog with permission: carry on where voice typing was asked for.
         if (MicPermissionActivity.consumeStartAfterGrant(this) && voice.hasPermission()) {
             val s = controller.state.value
@@ -830,7 +852,8 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
     private fun stopsDictation(action: KeyAction): Boolean = when (action) {
         is KeyAction.Text, KeyAction.Delete, KeyAction.Space, KeyAction.Enter, is KeyAction.CommitCandidate,
         is KeyAction.PasteText, is KeyAction.ReplaceBefore, is KeyAction.ExpandSnippet, is KeyAction.InsertEmoji,
-        is KeyAction.ShowPanel, is KeyAction.OpenEmojiTab, is KeyAction.Edit, is KeyAction.Shortcut -> true
+        is KeyAction.ShowPanel, is KeyAction.OpenEmojiTab, is KeyAction.Edit, is KeyAction.Shortcut,
+        is KeyAction.ApplyTextTool -> true
         else -> false
     }
 
@@ -912,6 +935,17 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
             cm.setPrimaryClip(data)
         }
 
+        override fun copyText(text: String) {
+            // A generated password: marked sensitive, so the clipboard history and the
+            // system's copy preview never keep or show it.
+            val cm = getSystemService(ClipboardManager::class.java) ?: return
+            val data = ClipData.newPlainText("Nokshi password", text)
+            data.description.extras = android.os.PersistableBundle().apply {
+                putBoolean("android.content.extra.IS_SENSITIVE", true)
+            }
+            cm.setPrimaryClip(data)
+        }
+
         override fun openManager() = openApp("clipboard")
         override fun close() = controller.onKey(KeyAction.ShowPanel(Panel.NONE))
         override fun startSearch() = controller.onKey(KeyAction.StartSearch(Panel.CLIPBOARD))
@@ -944,7 +978,17 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
         override suspend fun loadGifs(query: String): Result<List<Gif>> = runCatching {
             val provider = GifSources.provider(this@NokshiImeService, settings) ?: throw GifException("GIF search is off.")
             lastGifQuery = query
-            if (query.isBlank()) provider.trending() else provider.search(query)
+            val key = provider.name + ":" +
+                query.trim().replace(Regex("\\s+"), " ").lowercase(java.util.Locale.ROOT)
+            val now = System.currentTimeMillis()
+            synchronized(gifResults) { gifResults[key] }
+                ?.takeIf { now - it.first in 0 until GIF_RESULT_TTL_MS }
+                ?.let { return@runCatching it.second }
+            val fresh = if (query.isBlank()) provider.trending() else provider.search(query)
+            // An empty answer is not cached: a passing empty reply must not stick
+            // for the whole TTL. Errors never reach here, so they are not cached.
+            if (fresh.isNotEmpty()) synchronized(gifResults) { gifResults[key] = now to fresh }
+            fresh
         }
 
         override suspend fun gifPreview(gif: Gif): Bitmap? = gifCache.preview(gif)
@@ -1049,6 +1093,7 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
     }
 
     companion object {
+        private const val GIF_RESULT_TTL_MS = 10 * 60 * 1000L
         /** Intent extra naming the app screen to open. */
         const val EXTRA_SCREEN = "com.likhon.nokshikeyboard.SCREEN"
         private const val RECENT_EMOJI = 32

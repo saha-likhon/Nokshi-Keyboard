@@ -232,7 +232,7 @@ fun ThemesScreen(
                             ThemeCard(
                                 tr("Black", "কালো"),
                                 BuiltInThemes.NOKSHI_BLACK,
-                                settings.themeId == BuiltInThemes.NOKSHI_BLACK.id,
+                                active.id == BuiltInThemes.NOKSHI_BLACK.id,
                                 onCustomise = { vm.duplicateTheme(BuiltInThemes.NOKSHI_BLACK, onEdit) },
                             ) { vm.selectTheme(BuiltInThemes.NOKSHI_BLACK.id) }
                         }
@@ -240,7 +240,7 @@ fun ThemesScreen(
                             ThemeCard(
                                 tr("Nokshi Kantha", "নকশী কাঁথা"),
                                 BuiltInThemes.NOKSHI_KANTHA,
-                                settings.themeId == BuiltInThemes.NOKSHI_KANTHA.id,
+                                active.id == BuiltInThemes.NOKSHI_KANTHA.id,
                                 onCustomise = { vm.duplicateTheme(BuiltInThemes.NOKSHI_KANTHA, onEdit) },
                             ) { vm.selectTheme(BuiltInThemes.NOKSHI_KANTHA.id) }
                         }
@@ -296,7 +296,8 @@ fun ThemesScreen(
                         // The copy keeps everything, including how the theme changes by itself
                         // (app colour, time of day, drifting glows, wallpaper colours); a
                         // Chameleon is copied in the colour it is shown in.
-                        ThemeCard(t.name, shown(t), settings.themeId == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) {
+                        ThemeCard(t.name, shown(t), active.id == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) },
+                            credit = BuiltInThemes.collectedCredits[t.id]) {
                             vm.selectTheme(t.id)
                         }
                     }
@@ -354,7 +355,7 @@ fun ThemesScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Box(Modifier.weight(1f)) {
                             ThemeCard(BuiltInThemes.COLOR_BLOCK.name, BuiltInThemes.COLOR_BLOCK,
-                                settings.themeId == BuiltInThemes.COLOR_BLOCK.id,
+                                active.id == BuiltInThemes.COLOR_BLOCK.id,
                                 onCustomise = { vm.duplicateTheme(BuiltInThemes.COLOR_BLOCK, onEdit) }) {
                                 vm.selectTheme(BuiltInThemes.COLOR_BLOCK.id)
                             }
@@ -370,7 +371,7 @@ fun ThemesScreen(
                         tr("Black, white and green bands with the red triangle", "কালো, সাদা, সবুজ ডোরা আর লাল ত্রিভুজ"))
                 }
                 items(BuiltInThemes.palestine, key = { "palestine/${it.id}" }) { t ->
-                    ThemeCard(t.name, t, settings.themeId == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
+                    ThemeCard(t.name, t, active.id == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
                 }
             }
 
@@ -390,7 +391,7 @@ fun ThemesScreen(
                     }
                 }
                 items(BuiltInThemes.winter, key = { "winter/${it.id}" }) { t ->
-                    ThemeCard(t.name, t, settings.themeId == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
+                    ThemeCard(t.name, t, active.id == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
                 }
             }
 
@@ -415,7 +416,7 @@ fun ThemesScreen(
                     }
                 }
                 items(BuiltInThemes.festivals, key = { "festival/${it.id}" }) { t ->
-                    ThemeCard(t.name, t, settings.themeId == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
+                    ThemeCard(t.name, t, active.id == t.id, onCustomise = { vm.duplicateTheme(t, onEdit) }) { vm.selectTheme(t.id) }
                 }
             }
 
@@ -432,7 +433,7 @@ fun ThemesScreen(
                             }
                             customThemes.forEach { t ->
                                 ThemeRow(
-                                    t.name, if (t.dynamic) wallpaperSummary() else liveSummary(t), t, settings.themeId == t.id,
+                                    t.name, if (t.dynamic) wallpaperSummary() else liveSummary(t), t, active.id == t.id,
                                     actions = {
                                         IconButton(onClick = { onEdit(t) }) {
                                             MsIcon(UiR.drawable.ms_edit, tr("Edit ${t.name}", "${t.name} এডিট করুন"))
@@ -545,6 +546,8 @@ private fun ThemeCard(
     theme: KeyboardTheme,
     selected: Boolean,
     onCustomise: (() -> Unit)?,
+    /** The credit line under the name (collected themes), or null for Nokshi's own. */
+    credit: String? = null,
     onSelect: () -> Unit,
 ) {
     val n = MaterialTheme.nokshi
@@ -611,6 +614,16 @@ private fun ThemeCard(
                     }
                 }
             }
+            if (credit != null) {
+                Text(
+                    credit,
+                    Modifier.padding(start = 2.dp, end = 2.dp, bottom = 8.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = cs.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
@@ -658,7 +671,15 @@ private fun CardSketch(sketched: KeyboardTheme, modifier: Modifier) {
                 x += w * unit + gap
             }
         }
-        if (theme.colorBlock) {
+        if (theme.keyPattern == com.likhon.nokshikeyboard.theme.KeyPattern.ORBIT_COLLECTED) {
+            val labels = listOf("qwerty", "asdfgh", "zxcvbn")
+            labels.forEachIndexed { r, s ->
+                row(r, s.mapIndexed { c, ch ->
+                    1f to com.likhon.nokshikeyboard.theme.OrbitCollectedPattern
+                        .colourFor(ch.toString(), "CHARACTER", r, c).background
+                })
+            }
+        } else if (theme.colorBlock) {
             val labels = listOf("qwerty", "asdfgh", "zxcvbn")
             labels.forEachIndexed { r, s -> row(r, s.map { 1f to com.likhon.nokshikeyboard.theme.ColorBlock.colourFor(it.toString(), r, s.indexOf(it)) }) }
         } else {
@@ -714,6 +735,7 @@ private val ThemeFamily.galleryLabel: String
         ThemeFamily.IPHONE -> tr("iPhone", "আইফোন")
         ThemeFamily.GLASS -> tr("Glass", "কাচ")
         ThemeFamily.ORBIT -> tr("Orbit", "অরবিট")
+        ThemeFamily.COLLECTED -> tr("Collected", "সংগৃহীত")
     }
 
 /** A theme type's name in the app's language; a type this list doesn't know keeps its own name. */
@@ -746,6 +768,7 @@ private val ThemeType.galleryName: String
         "Crystal glass" -> tr("Crystal glass", "ক্রিস্টাল গ্লাস")
         "Liquid glass" -> tr("Liquid glass", "লিকুইড গ্লাস")
         "Classic glass" -> tr("Classic glass", "ক্লাসিক গ্লাস")
+        "Collected" -> tr("Collected", "সংগৃহীত")
         else -> name
     }
 
@@ -775,6 +798,7 @@ private val ThemeType.galleryNote: String?
         "Glow + effects" -> tr("Soft glows plus a key press effect", "নরম আভার সঙ্গে কী চাপার ইফেক্ট")
         "Time of day" -> tr("Colours follow the clock, changing when the keyboard opens", "রং ঘড়ি মেনে চলে; কীবোর্ড খুললে বদলায়")
         "Drifting glow" -> tr("Glows drift slowly; still with battery saver", "আভা ধীরে ধীরে সরে; ব্যাটারি সেভারে থেমে থাকে")
+        "Collected" -> tr("Collected from other keyboards, with the credit under each theme", "অন্য কিবোর্ড থেকে সংগৃহীত, প্রতিটির নিচে credit দেওয়া")
         else -> description
     }
 
@@ -961,13 +985,20 @@ private fun SketchBody(sketched: KeyboardTheme) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         val r = RoundedCornerShape((theme.keyRadiusDp / 3).coerceAtMost(4f).dp)
+        val orbit = theme.keyPattern == com.likhon.nokshikeyboard.theme.KeyPattern.ORBIT_COLLECTED
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            repeat(5) { Box(Modifier.size(width = 10.dp, height = 14.dp).clip(r).background(Color(theme.key))) }
+            repeat(5) { i ->
+                val colour = if (orbit) {
+                    com.likhon.nokshikeyboard.theme.OrbitCollectedPattern
+                        .colourFor("qwert"[i].toString(), "CHARACTER", 0, i).background
+                } else theme.key
+                Box(Modifier.size(width = 10.dp, height = 14.dp).clip(r).background(Color(colour)))
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            Box(Modifier.size(width = 10.dp, height = 14.dp).clip(r).background(Color(theme.functionKey)))
-            Box(Modifier.size(width = 23.dp, height = 14.dp).clip(r).background(Color(theme.key)))
-            Box(Modifier.size(width = 10.dp, height = 14.dp).clip(r).background(Color(theme.functionKey)))
+            Box(Modifier.size(width = 10.dp, height = 14.dp).clip(r).background(Color(if (orbit) com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.RED else theme.functionKey)))
+            Box(Modifier.size(width = 23.dp, height = 14.dp).clip(r).background(Color(if (orbit) com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.SLATE else theme.key)))
+            Box(Modifier.size(width = 10.dp, height = 14.dp).clip(r).background(Color(if (orbit) com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.SLATE else theme.functionKey)))
             Box(Modifier.size(width = 10.dp, height = 14.dp).clip(r).background(Color(theme.accent)))
         }
     }

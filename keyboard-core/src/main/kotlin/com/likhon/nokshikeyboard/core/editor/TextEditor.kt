@@ -45,6 +45,20 @@ interface TextEditor {
     /** Deletes [deleteCount] chars before the cursor and inserts [text], as one edit. */
     fun replaceBefore(deleteCount: Int, text: CharSequence)
 
+    /**
+     * Deletes [beforeCount] chars before the cursor and [afterCount] after it and
+     * inserts [text] in their place, as one edit (the writing tools rewriting the
+     * whole field). Unlike SELECT_ALL + read-back, this never depends on the app
+     * reporting a selection back before the next step runs.
+     */
+    fun replaceSurrounding(beforeCount: Int, afterCount: Int, text: CharSequence) {
+        val start = selectionStart() - beforeCount
+        val end = selectionEnd() + afterCount
+        if (start < 0 || end < start) return
+        setSelection(start, end)
+        commit(text)
+    }
+
     /** Deletes the selection, or one user-perceived character before the cursor. */
     fun deleteBackward()
 

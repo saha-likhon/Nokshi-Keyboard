@@ -14,6 +14,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +65,9 @@ import com.likhon.nokshikeyboard.core.model.EditCommand
 import com.likhon.nokshikeyboard.core.model.KeyAction
 import com.likhon.nokshikeyboard.core.model.Panel
 import com.likhon.nokshikeyboard.core.tools.TextStyle
+import com.likhon.nokshikeyboard.core.tools.TextTool
+import com.likhon.nokshikeyboard.core.tools.TextTools
+import com.likhon.nokshikeyboard.core.tools.ToolFeature
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -80,8 +84,21 @@ import kotlinx.coroutines.launch
  * when pressed; arrows, word moves and Delete word repeat while held, speeding up after a moment.
  */
 @Composable
-fun EditingPanel(selecting: Boolean, textStyle: TextStyle?, colors: PanelColors, onAction: (KeyAction) -> Unit) {
+fun EditingPanel(
+    selecting: Boolean,
+    textStyle: TextStyle?,
+    colors: PanelColors,
+    onAction: (KeyAction) -> Unit,
+    /** Optional writing tools the user turned on in Settings (empty: no Tools row). */
+    tools: Set<ToolFeature> = emptySet(),
+) {
     fun edit(c: EditCommand) = onAction(KeyAction.Edit(c))
+    // A symbol pad (math / currency / fraction) open over the editing tools, or null.
+    var pad by remember { mutableStateOf<ToolFeature?>(null) }
+    if (pad != null && pad in tools) {
+        SymbolPad(pad!!, colors, onAction) { pad = null }
+        return
+    }
     val padOutline by animateColorAsState(if (selecting) colors.accent else Color.Transparent, tween(180), label = "selecting")
     Column(
         Modifier
@@ -184,6 +201,97 @@ fun EditingPanel(selecting: Boolean, textStyle: TextStyle?, colors: PanelColors,
             Chip(null, "Aa Normal", textStyle == null, colors) { onAction(KeyAction.SetTextStyle(null)) }
             TextStyle.entries.forEach { s ->
                 Chip(null, s.sample, textStyle == s, colors) { onAction(KeyAction.SetTextStyle(s)) }
+            }
+        }
+        // ---- optional writing tools (Settings → Typing & gestures → New tools; off by
+        // default). The first three rewrite the selection (or the whole field); the pads
+        // open a grid of symbols to insert. Password tools live in the clipboard panel.
+        val editingTools = tools.intersect(
+            setOf(
+                ToolFeature.REMOVE_EXTRA_SPACES, ToolFeature.NUMBER_LIST, ToolFeature.BULLET_LIST,
+                ToolFeature.MATH_PAD, ToolFeature.CURRENCY_PAD, ToolFeature.FRACTION_HELPER,
+            ),
+        )
+        if (editingTools.isNotEmpty()) {
+            ChipRow("Tools", colors) {
+                if (ToolFeature.REMOVE_EXTRA_SPACES in tools) {
+                    Chip(null, "␣ Spaces", false, colors) { onAction(KeyAction.ApplyTextTool(TextTool.REMOVE_EXTRA_SPACES)) }
+                }
+                if (ToolFeature.NUMBER_LIST in tools) {
+                    Chip(null, "1. List", false, colors) { onAction(KeyAction.ApplyTextTool(TextTool.NUMBER_LIST)) }
+                }
+                if (ToolFeature.BULLET_LIST in tools) {
+                    Chip(null, "• List", false, colors) { onAction(KeyAction.ApplyTextTool(TextTool.BULLET_LIST)) }
+                }
+                if (ToolFeature.MATH_PAD in tools) {
+                    Chip(null, "∑ Math", false, colors) { pad = ToolFeature.MATH_PAD }
+                }
+                if (ToolFeature.CURRENCY_PAD in tools) {
+                    Chip(null, "৳ Money", false, colors) { pad = ToolFeature.CURRENCY_PAD }
+                }
+                if (ToolFeature.FRACTION_HELPER in tools) {
+                    Chip(null, "½ Fraction", false, colors) { pad = ToolFeature.FRACTION_HELPER }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A pad of symbols to insert (math, currency or fractions), in place of the editing
+ * tools; tapping a symbol inserts it and the pad stays open for the next one. The
+ * fraction pad also turns typed "3/4" in the selection into "¾".
+ */
+@Composable
+private fun SymbolPad(kind: ToolFeature, colors: PanelColors, onAction: (KeyAction) -> Unit, onBack: () -> Unit) {
+    val (title, symbols) = when (kind) {
+        ToolFeature.MATH_PAD -> "Math symbols" to TextTools.MATH_SYMBOLS
+        ToolFeature.CURRENCY_PAD -> "Currency symbols" to TextTools.CURRENCY_SYMBOLS
+        else -> "Fractions" to TextTools.FRACTION_SYMBOLS
+    }
+    Column(
+        Modifier.fillMaxSize().background(colors.background).padding(horizontal = 6.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+            BackToKeysButton(colors) { onAction(KeyAction.ShowPanel(Panel.NONE)) }
+            Spacer(Modifier.width(8.dp))
+            Text(title, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Chip(null, "‹ Tools", false, colors, onBack)
+        }
+        if (kind == ToolFeature.FRACTION_HELPER) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Chip(null, "3/4 → ¾  (selected text)", false, colors) {
+                    onAction(KeyAction.ApplyTextTool(TextTool.FRACTION_CONVERT))
+                }
+                Text("or tap a fraction, or build ³⁄₄", color = colors.hint, fontSize = 12.sp, maxLines = 1)
+            }
+        }
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            symbols.chunked(8).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    row.forEach { symbol ->
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .height(46.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(colors.surface)
+                                .semantics {
+                                    role = Role.Button
+                                    contentDescription = "Insert $symbol"
+                                }
+                                .clickable { onAction(KeyAction.PasteText(symbol)) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(symbol, color = colors.text, fontSize = if (symbol.length > 2) 14.sp else 19.sp, maxLines = 1)
+                        }
+                    }
+                    repeat(8 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
             }
         }
     }

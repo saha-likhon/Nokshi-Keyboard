@@ -85,7 +85,11 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     val keyCorner: Float get() = radius
     var popup: KeyPopupView? = null
 
-    private class Cell(val key: Key, val hit: RectF, val draw: RectF, val row: Int = 0, val col: Int = 0) {
+    private class Cell(
+        val key: Key, val hit: RectF, val draw: RectF, val row: Int = 0, val col: Int = 0,
+        /** Collected Orbit mosaic colour for this key, worked out once at layout time. */
+        val pattern: com.likhon.nokshikeyboard.theme.PatternKeyColour? = null,
+    ) {
         // Prepared once, so drawing doesn't build strings.
         val label: String = DisplayLabel.of(key.label)
         // Bangla labels use the Bangla letters font (they differ when the fonts are mixed).
@@ -160,8 +164,9 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             }
         }
     private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
-    // Colour roles for icons: 0 = label, 1 = on the accent colour, 2 = accent.
-    private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent, com.likhon.nokshikeyboard.theme.ColorBlock.BLACK))
+    // Colour roles for icons: 0 = label, 1 = on the accent colour, 2 = accent,
+    // 3 = Color Block black, 4 = collected Orbit's dark label colour.
+    private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent, com.likhon.nokshikeyboard.theme.ColorBlock.BLACK, com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.DARK_TEXT))
     private var regular: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
     private var medium: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.create("sans-serif-medium", Typeface.NORMAL)
     private var banglaRegular: Typeface = regular
@@ -409,8 +414,13 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (rowsChanged) requestLayout()
         }
         shift = newShift
-        invalidate()
-        if (changed) accessibility.invalidateRoot()
+        // State is published on every keystroke; redrawing all keys each time made typing
+        // feel heavy on slower phones. Only a new layout or shift changes what keys show —
+        // press feedback invalidates just the pressed key (see invalidateCell).
+        if (changed) {
+            invalidate()
+            accessibility.invalidateRoot()
+        }
     }
 
     /** Ends every touch in progress, e.g. when the keyboard is hidden. */
@@ -474,6 +484,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         val squeeze = (width - gap) / width
         val middle = width / 2f
         fun fx(x: Float): Float = if (!split) x else if (x <= middle) x * squeeze else x * squeeze + gap
+        val firstRow = layout.rows.firstOrNull()?.keys.orEmpty()
+        val numberRow = firstRow.isNotEmpty() && firstRow.all { it.label.length == 1 && it.label[0].isDigit() }
         layout.rows.forEachIndexed { r, row ->
             val top = padV + r * rh
             var x = padH + (layout.units - row.units) / 2f * unit
@@ -488,6 +500,14 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
                     hit = RectF(hitLeft, if (r == 0) 0f else top, hitRight, if (r == layout.rows.lastIndex) height.toFloat().coerceAtLeast(top + rh) else top + rh),
                     draw = RectF(left + gapH, top + gapV, right - gapH, top + rh - gapV),
                     row = r, col = i,
+                    pattern = if (palette.keyPattern == com.likhon.nokshikeyboard.theme.KeyPattern.ORBIT_COLLECTED) {
+                        com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.colourFor(
+                            label = if (key.icon == KeyIcon.LANGUAGE) "🌐" else DisplayLabel.of(key.label),
+                            style = key.style.name,
+                            row = if (numberRow) r - 1 else r,
+                            col = i,
+                        )
+                    } else null,
                 )
                 x += key.width * unit
             }
@@ -512,12 +532,27 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
 
     override fun onDraw(canvas: Canvas) = traced("Nokshi.drawKeys") { drawKeys(canvas) }
 
+    private val clipRect = Rect()
+    private val dirtyRect = Rect()
+
+    /** Redraws only [cell] (plus room for its shadow / spring wobble), not the whole grid. */
+    private fun invalidateCell(cell: Cell) {
+        val r = cell.draw
+        val mx = (r.width() * 0.14f + 4 * density).toInt()
+        val my = (r.height() * 0.14f + 4 * density).toInt()
+        invalidate(r.left.toInt() - mx, r.top.toInt() - my, r.right.toInt() + mx, r.bottom.toInt() + my)
+    }
+
     private fun drawKeys(canvas: Canvas) {
         if (press.size != cells.size) resetPress()
         val now = android.os.SystemClock.uptimeMillis()
         val dt = if (lastFrame == 0L) FRAME_MS else (now - lastFrame).coerceIn(0L, 64L).toFloat()
         lastFrame = now
+        // Only keys inside the dirty region are drawn: during a press animation that is
+        // the one pressed key, not all ~40. Press amounts still advance for every key.
+        canvas.getClipBounds(clipRect)
         var animating = false
+        dirtyRect.setEmpty()
         for (i in cells.indices) {
             val cell = cells[i]
             val down = isPressed(cell)
@@ -525,15 +560,26 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (down && a < 1f) a = (a + dt / PRESS_IN_MS).coerceAtMost(1f)
             if (!down && a > 0f) a = (a - dt / PRESS_OUT_MS).coerceAtLeast(0f)
             press[i] = a
-            if ((down && a < 1f) || (!down && a > 0f)) animating = true
-            val e = a * a * (3 - 2 * a) // smoothstep: gentle start and end
             val sp = springiness
+            var keyAnimating = (down && a < 1f) || (!down && a > 0f)
             if (sp != null) {
                 // Bouncy keys: a spring per key squashes it from the top (its base stays put)
                 // and lets it wobble back when released.
                 val target = if (down) 1f else 0f
                 com.likhon.nokshikeyboard.theme.RubberSpring.step(rubberPos, rubberVel, i, target, dt, sp)
-                if (!com.likhon.nokshikeyboard.theme.RubberSpring.settled(rubberPos[i], rubberVel[i], target)) animating = true
+                if (!com.likhon.nokshikeyboard.theme.RubberSpring.settled(rubberPos[i], rubberVel[i], target)) keyAnimating = true
+            }
+            if (keyAnimating) {
+                animating = true
+                val r = cell.draw
+                val mx = (r.width() * 0.14f + 4 * density).toInt()
+                val my = (r.height() * 0.14f + 4 * density).toInt()
+                dirtyRect.union(r.left.toInt() - mx, r.top.toInt() - my, r.right.toInt() + mx, r.bottom.toInt() + my)
+            }
+            val r = cell.draw
+            if (r.right < clipRect.left || r.left > clipRect.right || r.bottom < clipRect.top || r.top > clipRect.bottom) continue
+            val e = a * a * (3 - 2 * a) // smoothstep: gentle start and end
+            if (sp != null) {
                 val s = rubberPos[i]
                 canvas.withScale(
                     com.likhon.nokshikeyboard.theme.RubberSpring.scaleX(s, sp), com.likhon.nokshikeyboard.theme.RubberSpring.scaleY(s, sp),
@@ -544,7 +590,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
                 canvas.withScale(scale, scale, cell.draw.centerX(), cell.draw.centerY()) { drawKey(this, cell, e) }
             }
         }
-        if (animating) postInvalidateOnAnimation() else lastFrame = 0L
+        if (animating) postInvalidateOnAnimation(dirtyRect.left, dirtyRect.top, dirtyRect.right, dirtyRect.bottom)
+        else lastFrame = 0L
     }
 
     /**
@@ -569,6 +616,18 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         // Enter is always the accent key (the one action you look for); caps lock lights up too.
         val enter = key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION
         val accentBg = enter || (key.style == KeyStyle.SHIFT && shift == ShiftState.LOCKED)
+        // Collected Orbit: every key has its own mosaic colour (see
+        // OrbitCollectedPattern); Shift turns the pack's blue while active.
+        val pattern = if (cell.pattern != null && key.style == KeyStyle.SHIFT && shift != ShiftState.OFF) {
+            com.likhon.nokshikeyboard.theme.PatternKeyColour(
+                com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.SHIFT_ACTIVE, 0xFF191C21.toInt(),
+            )
+        } else cell.pattern
+        // Orbit's pressed colour is near-white, so its label turns dark while pressed
+        // (Enter stays red, as in the pack, and keeps its light label).
+        val patternForeground = if (pattern != null && pressed && !enter && pressAmount > 0.45f) {
+            com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.DARK_TEXT
+        } else pattern?.foreground
         val blockColour = if (palette.colorBlock) when {
             key.style == KeyStyle.SPACE -> com.likhon.nokshikeyboard.theme.ColorBlock.BLACK
             key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION -> com.likhon.nokshikeyboard.theme.ColorBlock.RED
@@ -576,7 +635,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             key.style == KeyStyle.DELETE -> com.likhon.nokshikeyboard.theme.ColorBlock.CREAM
             else -> com.likhon.nokshikeyboard.theme.ColorBlock.colourFor(cell.label, cell.row, cell.col)
         } else null
-        val base = blockColour ?: when {
+        val base = pattern?.background ?: blockColour ?: when {
             accentBg -> palette.accent
             key.style == KeyStyle.CHARACTER || key.style == KeyStyle.SPACE -> palette.key
             else -> palette.functionKey
@@ -613,6 +672,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         val icon = key.icon?.let(::keyboardIcon)
         if (icon != null) {
             val role = when {
+                pattern != null -> if (patternForeground == com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.DARK_TEXT) 4 else 0
                 blockColour != null -> if (com.likhon.nokshikeyboard.theme.ColorBlock.textFor(blockColour) == com.likhon.nokshikeyboard.theme.ColorBlock.BLACK) 3 else 0
                 accentBg -> 1
                 shiftOn -> 2
@@ -622,6 +682,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             icons.draw(canvas, icon, role, r.centerX(), r.centerY(), size)
         } else {
             labelPaint.color = when {
+                patternForeground != null -> patternForeground
                 blockColour != null && key.style == KeyStyle.SPACE -> palette.hint
                 blockColour != null -> com.likhon.nokshikeyboard.theme.ColorBlock.textFor(blockColour)
                 accentBg -> palette.onAccent
@@ -649,7 +710,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             // জাতীয় corner hint (ঠ on ট): small, top-right, first long-press choice.
             val hint = key.hint
             if (showKeyHints && hint != null && key.style == KeyStyle.CHARACTER) {
-                hintPaint.color = blockColour?.let { com.likhon.nokshikeyboard.theme.ColorBlock.textFor(it) } ?: palette.hint
+                hintPaint.color = patternForeground ?: blockColour?.let { com.likhon.nokshikeyboard.theme.ColorBlock.textFor(it) } ?: palette.hint
                 hintPaint.textSize = palette.labelScale * widthScale * sp(11f)
                 hintPaint.typeface = banglaRegular
                 val hfm = hintPaint.fontMetrics
@@ -809,7 +870,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (!cursorSwipe) emit(KeyAction.Delete)
             handler.postDelayed(p.repeat, REPEAT_START_MS)
         }
-        invalidate()
+        invalidateCell(cell)
     }
 
     /** Handles space-bar and backspace swipes. Returns true if the move was used for a swipe. */
@@ -946,7 +1007,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         handler.removeCallbacks(p.longPress)
         p.cell = next
         startPress(p, next)
-        invalidate()
+        invalidateCell(current)
+        invalidateCell(next)
     }
 
     private fun pointerUp(id: Int) {
@@ -978,7 +1040,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             return
         }
         popup?.hidePreview()
-        invalidate()
+        if (cell != null) invalidateCell(cell) else invalidate()
         if (p.consumed || cell == null) return
         if (p.swiping) {
             // Space swipe already moved the cursor; a backspace swipe deletes what it selected

@@ -22,6 +22,11 @@ data class FieldInfo(
     val noPersonalizedLearning: Boolean = false,
     /** The app asked for plain ASCII only (IME_FLAG_FORCE_ASCII): commit at once, no composing. */
     val forceAscii: Boolean = false,
+    /**
+     * A one-time-code / verification-code box. Its digits commit as plain ASCII at once and
+     * nothing is learned from it, whatever layout is showing.
+     */
+    val isOneTimeCode: Boolean = false,
     val enterAction: EnterAction = EnterAction.NEWLINE,
     /** The raw EditorInfo action id to send for [enterAction] (unused for NEWLINE). */
     val editorActionId: Int = EditorInfo.IME_ACTION_UNSPECIFIED,
@@ -30,7 +35,7 @@ data class FieldInfo(
      * Sensitive fields get no learning and no clipboard capture; passwords get no suggestions
      * either (see [SuggestionPolicy]). See docs/ARCHITECTURE.md §8.
      */
-    val isSensitive: Boolean get() = isPassword || noPersonalizedLearning
+    val isSensitive: Boolean get() = isPassword || noPersonalizedLearning || isOneTimeCode
 
     companion object {
         val DEFAULT = FieldInfo()
@@ -39,7 +44,54 @@ data class FieldInfo(
 
 object FieldClassifier {
 
-    fun classify(inputType: Int, imeOptions: Int): FieldInfo {
+    /**
+     * Words that mark a verification-code box in its hint text or autofill hints. Many apps
+     * (WhatsApp/Gmail code entry among them) declare a plain text field and only filter digits,
+     * so the hint is the only signal the keyboard gets. Matched on word boundaries so ordinary
+     * boxes ("Enter your postcode", "Decode this") are not caught.
+     */
+    // The Bangla alternatives sit outside the \b group: with ASCII word boundaries
+    // a Bangla hint never matched at all ("ভেরিফিকেশন কোড" was missed), and a
+    // trailing vowel sign is not a word character for a closing \b either.
+    /** Keyword hints ("Verification code", "OTP", "ভেরিফিকেশন কোড"): a code box even
+     *  when the app also set prose flags on it. */
+    private val CODE_HINT = Regex(
+        """(?iu)(?:\b(?:otp|totp|passcode|pin\s?code|one[-\s]?time\s?(?:code|password|pin)|""" +
+            """(?:verification|security|confirm(?:ation)?|auth(?:entication)?|login|sign[-\s]?in|sms)\s?(?:code|pin)|""" +
+            """2fa|two[-\s]?factor|\d[-\s]?digits?(?:\s?code)?|""" +
+            """(?:bkash|nagad|rocket)\s?pin|your\s?pin|pin\s?number|new\s?pin)\b|""" +
+            """ভেরিফিকেশন\s?কোড|যাচাই(?:করণ|য়ের)?\s?কোড|নিশ্চিতকরণ\s?কোড|পিন\s?কোড|""" +
+            """সিকিউরিটি\s?কোড|লগইন\s?কোড|কোড\s?নম্বর|পিন\s?নম্বর|""" +
+            """[0-9০-৯][-\s]?সংখ্যার\s?কোড|ওটিপি|এসএমএস(?:ে)?\s?কোড)""",
+    )
+    /** Generic hints ("Enter the code sent to your phone", "Enter your PIN",
+     *  "কোডটি লিখুন"): a code box only without prose flags, so a chat box saying
+     *  "Type the code here" keeps normal typing. Only "the"/"your" may sit between
+     *  the verb and code/pin, so "Enter promo code" stays an ordinary box. */
+    private val CODE_HINT_GENERIC = Regex(
+        """(?iu)(?:\b(?:(?:enter|type|input|give)\s+(?:the\s+|your\s+)?(?:code|pin)|code\s+sent)\b|""" +
+            """(?:কোড|পিন)(?:টি|টা)?\s?(?:দিন|লিখুন|বসান)|আপনার\s?(?:কোড|পিন)|পাঠানো\s?কোড)""",
+    )
+    private val CODE_HINT_GENERIC_STRONG = Regex(
+        """(?iu)(?:\b(?:(?:enter|type|input|give)\s+your\s+(?:code|pin)|code\s+sent)\b|""" +
+            """(?:কোড|পিন)(?:টি|টা)\s?(?:দিন|লিখুন|বসান)|আপনার\s?(?:কোড|পিন)|পাঠানো\s?কোড)""",
+    )
+    /** A hint that is a search box ("Search verification code"), whatever its action. */
+    private val SEARCH_HINT = Regex("""(?iu)^\s*(?:search\b|খুঁজুন|খুজুন)""")
+    /** A hint that is only "Code", "Enter PIN", "কোড দিন" and the like. */
+    private val CODE_HINT_WHOLE = Regex(
+        """(?iu)^\s*(?:(?:enter|type|input|give)\s+(?:the\s+)?(?:code|pin)|code|pin|""" +
+            """(?:কোড|পিন)(?:\s+(?:দিন|লিখুন|বসান))?)\s*[.:]?\s*$""",
+    )
+    private val CODE_AUTOFILL =
+        setOf("smsOTPCode", "oneTimeCode", "otp", "verificationCode", "one-time-code", "sms-otp", "sms_otp")
+
+    fun classify(
+        inputType: Int,
+        imeOptions: Int,
+        hintText: CharSequence? = null,
+        autofillHints: Array<out String>? = null,
+    ): FieldInfo {
         val cls = inputType and InputType.TYPE_MASK_CLASS
         val variation = inputType and InputType.TYPE_MASK_VARIATION
         val flags = inputType and InputType.TYPE_MASK_FLAGS
@@ -99,13 +151,33 @@ object FieldClassifier {
             }
         }
 
+        // A code box is never a search box and never several lines; the hint/autofill
+        // signal only counts on a plain text or number field. A strong hint
+        // ("Verification code", "Enter OTP") counts even when the app also set prose
+        // flags (some apps set CAP_SENTENCES on every text field, code boxes included);
+        // a bare "Code"/"কোড দিন" hint counts only without prose flags, so a chat box
+        // mentioning "code" in passing keeps normal typing.
+        val strongHint = autofillHints?.any { it in CODE_AUTOFILL } == true ||
+            (hintText != null && CODE_HINT.containsMatchIn(hintText))
+        // Specific generic hints ("Enter your PIN", "কোডটি লিখুন") count even with
+        // prose flags; a bare "Code"/"Enter the code" only without them, so a chat
+        // box saying "Type the code here" keeps normal typing.
+        val genericStrong = hintText != null && CODE_HINT_GENERIC_STRONG.containsMatchIn(hintText)
+        val wholeHint = hintText != null &&
+            (CODE_HINT_WHOLE.matches(hintText) || CODE_HINT_GENERIC.containsMatchIn(hintText))
+        val searchHint = hintText != null && SEARCH_HINT.containsMatchIn(hintText)
+        val oneTimeCode = !searchBox && !searchHint && !multiline &&
+            (kind == FieldKind.TEXT || kind == FieldKind.NUMBER) &&
+            (strongHint || genericStrong || (!looksLikeProse && wholeHint))
+
         return FieldInfo(
             kind = kind,
             isPassword = password,
             multiline = multiline,
-            noSuggestions = noSuggestions,
+            noSuggestions = noSuggestions || oneTimeCode,
             noPersonalizedLearning = noLearning,
             forceAscii = forceAscii,
+            isOneTimeCode = oneTimeCode,
             enterAction = enter,
             editorActionId = actionId,
         )

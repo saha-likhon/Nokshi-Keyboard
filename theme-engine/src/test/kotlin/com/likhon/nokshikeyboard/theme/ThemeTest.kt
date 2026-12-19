@@ -17,13 +17,18 @@ class ThemeTest {
                 val keySeen = over(t.key, bg)
                 val ratio = contrast(t.text, keySeen)
                 assertTrue("${t.name}: contrast %.2f".format(ratio), ratio >= 3.0)
+                // Function keys (Shift, Delete, ?123…) draw their labels/icons in the
+                // same text colour; Pocket Capsule and Retro 8bit shipped dark
+                // function keys under dark text (1.34 / 1.96) before test 3.
+                val fnRatio = contrast(t.text, over(t.functionKey, bg))
+                assertTrue("${t.name}: function contrast %.2f".format(fnRatio), fnRatio >= 3.0)
             }
         }
         assertEquals(BuiltInThemes.DARK, BuiltInThemes.byId("builtin:dark"))
         assertNull(BuiltInThemes.byId("nope"))
     }
 
-    @Test fun `v3 keeps exactly 160 built-in themes, and removed ones fall back to a near theme`() {
+    @Test fun `exactly 160 built-in themes, and removed ones fall back to a near theme`() {
         val kept = BuiltInThemes.all + BuiltInThemes.festivals + BuiltInThemes.winter +
             BuiltInThemes.palestine + listOf(BuiltInThemes.COLOR_BLOCK)
         assertEquals(160, kept.size)
@@ -34,13 +39,56 @@ class ThemeTest {
         assertTrue(BuiltInThemes.PALESTINE_FLAG in kept)
         assertEquals(4, BuiltInThemes.winter.size)
         assertEquals(5, BuiltInThemes.festivals.size)
-        // Every removed id (63) resolves to its near kept theme, never to itself.
-        assertEquals(63, BuiltInThemes.removedFallbacks.size)
+        // The collected themes (v4.0.5) are kept, credited, and resolve by id; the new
+        // Orbit sits beside the old one under its own id.
+        assertEquals(listOf("Victory 71", "Pocket Capsule", "FontBD", "Bidroho", "Cyber Neon 3D",
+            "Retro 8bit", "Avocado", "Mocha Latte", "Pastel Macaron", "Orbit"),
+            BuiltInThemes.collected.map { it.name })
+        assertTrue(BuiltInThemes.collected.all { it in kept && BuiltInThemes.byId(it.id) == it })
+        assertEquals("Collected from Borno Keyboard", BuiltInThemes.collectedCredits[BuiltInThemes.COLLECTED_VICTORY_71.id])
+        assertTrue(BuiltInThemes.collected.dropLast(1).all {
+            BuiltInThemes.collectedCredits[it.id] == "Collected from Borno Keyboard" })
+        assertEquals("Orbit Theme collected from Orbit Board", BuiltInThemes.collectedCredits[BuiltInThemes.COLLECTED_ORBIT.id])
+        assertTrue(BuiltInThemes.COLLECTED_ORBIT.id != BuiltInThemes.ORBIT.id)
+        // Ten glass variants were removed for them and fall back to their base themes.
+        assertEquals("builtin:grape", BuiltInThemes.byId("builtin:glass-of-grape")?.id)
+        assertEquals("builtin:ruby", BuiltInThemes.byId("builtin:glass-of-ruby")?.id)
+        assertEquals("builtin:cloud", BuiltInThemes.byId("builtin:glass-of-cloud")?.id)
+        assertEquals("builtin:mocha", BuiltInThemes.byId("builtin:glass-of-mocha")?.id)
+        // Every removed id (63 from v3.0.0, 10 from v4.0.5) resolves to its near kept theme.
+        assertEquals(73, BuiltInThemes.removedFallbacks.size)
         BuiltInThemes.removedFallbacks.forEach { (removed, near) ->
             val resolved = BuiltInThemes.byId(removed)
             assertEquals(near, resolved?.id)
             assertTrue("fallback $near is not a kept theme", resolved in kept)
         }
+    }
+
+    @Test fun `collected Orbit is the pack's red grey mosaic, not near-black with blue enter`() {
+        val t = BuiltInThemes.COLLECTED_ORBIT
+        assertEquals(KeyPattern.ORBIT_COLLECTED, t.keyPattern)
+        assertEquals(0xFF101318.toInt(), t.background)
+        assertEquals(0xFFCE2810.toInt(), t.accent)
+        fun bg(label: String, style: String = "CHARACTER", row: Int = 0, col: Int = 0, shift: Boolean = false) =
+            OrbitCollectedPattern.colourFor(label, style, row, col, shift).background
+        // Exact pack overrides: q mid-grey, w light, e slate, r red; digits likewise.
+        assertEquals(OrbitCollectedPattern.MID_GREY, bg("q"))
+        assertEquals(OrbitCollectedPattern.LIGHT_GREY, bg("w"))
+        assertEquals(OrbitCollectedPattern.SLATE, bg("e"))
+        assertEquals(OrbitCollectedPattern.RED, bg("r"))
+        assertEquals(OrbitCollectedPattern.SLATE, bg("১"))
+        assertEquals(OrbitCollectedPattern.RED, bg("২"))
+        // Shift and Enter are red; blue is only the active-Shift colour.
+        assertEquals(OrbitCollectedPattern.RED, bg("", "SHIFT"))
+        assertEquals(OrbitCollectedPattern.SHIFT_ACTIVE, bg("", "SHIFT", shift = true))
+        assertEquals(OrbitCollectedPattern.RED, bg("", "ENTER"))
+        assertEquals(OrbitCollectedPattern.SLATE, bg("", "SPACE"))
+        // Other scripts follow the mosaic by position instead of plain near-black.
+        assertEquals(OrbitCollectedPattern.MID_GREY, bg("ঙ", row = 0, col = 0))
+        assertEquals(OrbitCollectedPattern.LIGHT_GREY, bg("য", row = 0, col = 1))
+        // The pattern survives a theme export/import round trip.
+        val back = ThemeCodec.decode(ThemeCodec.encode(t.copy(id = "custom:orbit")), "custom:orbit2")
+        assertEquals(KeyPattern.ORBIT_COLLECTED, back.keyPattern)
     }
 
     @Test fun `the default System theme is Material You in the phone's light or dark mode`() {

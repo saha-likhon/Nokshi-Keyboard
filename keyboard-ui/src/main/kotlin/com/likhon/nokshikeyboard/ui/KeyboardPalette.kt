@@ -46,6 +46,8 @@ data class KeyboardPalette(
     val glass: Boolean = false,
     val colorBlock: Boolean = false,
     val palestineFlag: Boolean = false,
+    /** A per-key colour mosaic (the collected Orbit theme), or null. */
+    val keyPattern: com.likhon.nokshikeyboard.theme.KeyPattern? = null,
     /** Readable colours for the Translate and Check cards (see [com.likhon.nokshikeyboard.theme.CardColors]). */
     val card: com.likhon.nokshikeyboard.theme.CardColors = com.likhon.nokshikeyboard.theme.CardColors.of(com.likhon.nokshikeyboard.theme.BuiltInThemes.DEFAULT),
 ) {
@@ -83,6 +85,7 @@ data class KeyboardPalette(
                 glass = t.glass,
                 colorBlock = t.colorBlock,
                 palestineFlag = t.palestineFlag,
+                keyPattern = t.keyPattern,
                 imageDim = t.imageDim,
                 glows = t.glows,
                 driftPeriodMs = (t.live as? com.likhon.nokshikeyboard.theme.LiveStyle.Drift)?.let { it.periodSeconds * 1000L } ?: 0L,

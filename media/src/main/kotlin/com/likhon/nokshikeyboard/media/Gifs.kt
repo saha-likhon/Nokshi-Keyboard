@@ -122,11 +122,11 @@ class GifCache(private val context: Context) {
     private val dir: File get() = File(context.cacheDir, "gifs").apply { mkdirs() }
 
     suspend fun preview(gif: Gif): Bitmap? {
-        previews.get(gif.id)?.let { return it }
+        previews.get(gif.id + gif.previewUrl.hashCode())?.let { return it }
         val bitmap = withContext(Dispatchers.IO) {
             runCatching { download(gif.previewUrl).let { BitmapFactory.decodeByteArray(it, 0, it.size) } }.getOrNull()
         }
-        bitmap?.let { previews.put(gif.id, it) }
+        bitmap?.let { previews.put(gif.id + gif.previewUrl.hashCode(), it) }
         return bitmap
     }
 
@@ -137,8 +137,8 @@ class GifCache(private val context: Context) {
     suspend fun animation(gif: Gif): android.graphics.drawable.Drawable? {
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.P) return null
         val url = gif.animatedUrl ?: return null
-        val bytes = moving.get(gif.id) ?: withContext(Dispatchers.IO) { runCatching { download(url) }.getOrNull() }
-            ?.also { moving.put(gif.id, it) } ?: return null
+        val bytes = moving.get(gif.id + url.hashCode()) ?: withContext(Dispatchers.IO) { runCatching { download(url) }.getOrNull() }
+            ?.also { moving.put(gif.id + url.hashCode(), it) } ?: return null
         return withContext(Dispatchers.IO) {
             runCatching {
                 android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes)))
@@ -148,8 +148,19 @@ class GifCache(private val context: Context) {
 
     /** Downloads the GIF and returns a content URI for it. */
     suspend fun file(gif: Gif, authority: String): Uri = withContext(Dispatchers.IO) {
-        val file = File(dir, "${gif.id.filter { it.isLetterOrDigit() }}.gif")
-        if (!file.exists()) file.writeBytes(download(gif.gifUrl))
+        // The hash keeps ids that differ only in symbols from sharing one file.
+        val name = gif.id.filter { it.isLetterOrDigit() }.ifEmpty { "gif" }
+        val file = File(dir, "$name-${gif.gifUrl.hashCode().toUInt().toString(16)}.gif")
+        // A partial file from a killed download must not be reused forever:
+        // only a non-empty file with a GIF header counts as cached, and new
+        // downloads land via a temp file + rename so they are never partial.
+        val cached = file.exists() && file.length() > 6 &&
+            file.inputStream().use { val h = ByteArray(3); it.read(h); h.decodeToString() } == "GIF"
+        if (!cached) {
+            val tmp = File(dir, file.name + ".tmp")
+            tmp.writeBytes(download(gif.gifUrl))
+            if (!tmp.renameTo(file)) { tmp.copyTo(file, overwrite = true); tmp.delete() }
+        }
         trim()
         FileProvider.getUriForFile(context, authority, file)
     }
@@ -160,11 +171,24 @@ class GifCache(private val context: Context) {
         conn.readTimeout = 15_000
         try {
             if (conn.responseCode != 200) throw GifException("Couldn't download the GIF (${conn.responseCode}).")
-            return conn.inputStream.use { it.readBytes() }
+            // Stream with a cap: a huge fallback file must not eat memory/disk.
+            return conn.inputStream.use { input ->
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    if (out.size() + n > MAX_DOWNLOAD_BYTES) throw GifException("That GIF is too large.")
+                    out.write(buf, 0, n)
+                }
+                out.toByteArray()
+            }
         } finally {
             conn.disconnect()
         }
     }
+
+    private companion object { const val MAX_DOWNLOAD_BYTES = 8 * 1024 * 1024 }
 
     /** Keeps the newest 30 sent GIFs. */
     private fun trim() {

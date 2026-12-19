@@ -39,8 +39,23 @@ data class CardColors(
 
         /** The card colours for [t] (with its real colours already filled in, e.g. Material You). */
         fun of(t: KeyboardTheme): CardColors {
-            val surface = ThemeColors.popup(t)
             val backgrounds = LiveThemes.brightestBackgrounds(t)
+            // A theme whose keys and background sit at opposite ends (pale keys on a near-black
+            // panel, Retro 8bit) cannot have one label colour readable on both a pale card and
+            // the dark panel around it. The card then follows the panel instead of the key, so
+            // its text reads on the card and around it alike.
+            val keyCard = ThemeColors.popup(t)
+            val panelDark = ThemeColors.luminance(t.background or OPAQUE) < 0.5
+            val panelText = if (panelDark) WHITE else BLACK
+            val panelCard = ThemeColors.popup(t.copy(key = t.background, text = panelText, dark = panelDark))
+            fun bothWays(surface: Int) = listOf(
+                RED to MIN_ICON, BLUE to MIN_ICON, AMBER to MIN_ICON, VIOLET to MIN_ICON,
+                (t.text or OPAQUE) to MIN_TEXT, (t.hint or OPAQUE) to MIN_HINT, (t.accent or OPAQUE) to MIN_ICON,
+            ).all { (col, around) ->
+                val picked = readable(col or OPAQUE, must = listOf(surface to MIN_TEXT), nice = backgrounds.map { it to around })
+                backgrounds.all { ThemeColors.contrast(picked, it) >= around }
+            }
+            val surface = if (bothWays(keyCard) || !bothWays(panelCard)) keyCard else panelCard
             // On the card it must be readable; on the keyboard around the card, as far as possible.
             fun pick(color: Int, onCard: Double, around: Double) =
                 readable(color or OPAQUE, must = listOf(surface to onCard), nice = backgrounds.map { it to around })

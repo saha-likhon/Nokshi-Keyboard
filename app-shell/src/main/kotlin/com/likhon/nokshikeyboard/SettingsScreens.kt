@@ -393,6 +393,74 @@ fun TypingScreen(vm: MainViewModel, settings: KeyboardSettings, onBack: () -> Un
                 onClick = vm::resetTouchCalibration,
             )
         }
+        // ---- Optional writing tools (v4.0.5): all off by default; each switch explains
+        // in plain Bangla (and English) what it does and where it appears.
+        SettingsGroup(tr("New tools (off by default)", "নতুন টুল (ডিফল্টে বন্ধ)")) {
+            SettingsSwitch(
+                tr("Password generator", "পাসওয়ার্ড বানানোর টুল"),
+                tr(
+                    "How it works: turn it on, then open the clipboard (📋) — a 🔑 button appears in its top corner. Tap it and Nokshi makes a strong password on this phone. Choose the length with − and +, tap ↻ New for another, Copy to copy it (it is never saved in clipboard history), or Insert to type it where you are writing.",
+                    "কীভাবে কাজ করে: চালু করে ক্লিপবোর্ড (📋) খুলুন — ওপরের কোণায় 🔑 বোতাম আসবে। তাতে চাপ দিলে নকশী এই ফোনেই শক্ত পাসওয়ার্ড বানিয়ে দেবে। − আর + দিয়ে দৈর্ঘ্য ঠিক করুন, ↻ New চাপলে নতুন আরেকটা আসবে, Copy চাপলে কপি হবে (ক্লিপবোর্ডের ইতিহাসে কখনো সেভ হবে না), Insert চাপলে যেখানে লিখছেন সেখানে বসে যাবে।",
+                ),
+                settings.passwordGenerator, vm::setPasswordGenerator, UiR.drawable.ms_key,
+            )
+            SettingsSwitch(
+                tr("Password strength checker", "পাসওয়ার্ড কতটা শক্ত, যাচাই"),
+                tr(
+                    "How it works: open the clipboard (📋) and tap the 🔑 button in its top corner. A password you just generated shows its strength in bars at once. To check your own password, copy it from wherever it is, then tap “Check copied password” — Nokshi only judges it on this phone; nothing is saved or sent anywhere.",
+                    "কীভাবে কাজ করে: ক্লিপবোর্ড (📋) খুলে ওপরের কোণায় 🔑 বোতামে চাপ দিন। নতুন বানানো পাসওয়ার্ডের শক্তি সঙ্গে সঙ্গে দাগে (bar) দেখা যাবে। নিজের পুরোনো পাসওয়ার্ড যাচাই করতে সেটা যেখানে আছে সেখান থেকে কপি করে “Check copied password”-এ চাপ দিন — নকশী শুধু এই ফোনেই বিচার করে; কিছুই সেভ হয় না, কোথাও পাঠানোও হয় না।",
+                ),
+                settings.passwordStrengthChecker, vm::setPasswordStrengthChecker, UiR.drawable.ms_shield,
+            )
+            SettingsSwitch(
+                tr("Remove extra spaces", "বাড়তি স্পেস পরিষ্কার"),
+                tr(
+                    "How it works: select the text (or select nothing to clean the whole field), open the editing tools (✎) and tap “␣ Spaces”. Double spaces become one, spaces at line ends and before । . , ! ? go away, and many blank lines become one.",
+                    "কীভাবে কাজ করে: লেখাটা সিলেক্ট করুন (কিছু সিলেক্ট না করলে পুরো ঘরের লেখা পরিষ্কার হবে), তারপর এডিট টুল (✎) খুলে “␣ Spaces”-এ চাপ দিন। দুই-তিনটা স্পেস একটা হয়ে যাবে, লাইনের শেষের আর । . , ! ?-এর আগের বাড়তি স্পেস মুছে যাবে, অনেকগুলো ফাঁকা লাইন একটা হয়ে যাবে।",
+                ),
+                settings.removeExtraSpaces, vm::setRemoveExtraSpaces, UiR.drawable.ms_space_bar,
+            )
+            SettingsSwitch(
+                tr("Number list maker", "নম্বর দিয়ে তালিকা"),
+                tr(
+                    "How it works: write each item on its own line, select those lines (or select nothing for the whole field), open the editing tools (✎) and tap “1. List”. Every line gets its number — 1. 2. 3. — and lines that already have a number or bullet are renumbered, not doubled.",
+                    "কীভাবে কাজ করে: প্রতিটা জিনিস আলাদা লাইনে লিখুন, লাইনগুলো সিলেক্ট করুন (কিছু সিলেক্ট না করলে পুরো ঘর), তারপর এডিট টুল (✎) খুলে “1. List”-এ চাপ দিন। প্রতিটা লাইনের আগে নম্বর বসবে — 1. 2. 3. — আর আগে থেকে নম্বর বা বুলেট থাকলে তা বদলে নতুন করে সাজবে, দ্বিগুণ হবে না।",
+                ),
+                settings.numberListMaker, vm::setNumberListMaker, UiR.drawable.ms_123,
+            )
+            SettingsSwitch(
+                tr("Bullet list maker", "বুলেট দিয়ে তালিকা"),
+                tr(
+                    "How it works: write each item on its own line, select those lines (or select nothing for the whole field), open the editing tools (✎) and tap “• List”. Every line starts with • — good for shopping lists, notes and messages.",
+                    "কীভাবে কাজ করে: প্রতিটা জিনিস আলাদা লাইনে লিখুন, লাইনগুলো সিলেক্ট করুন (কিছু সিলেক্ট না করলে পুরো ঘর), তারপর এডিট টুল (✎) খুলে “• List”-এ চাপ দিন। প্রতিটা লাইনের শুরুতে • বসবে — বাজারের তালিকা, নোট বা মেসেজের জন্য কাজে লাগবে।",
+                ),
+                settings.bulletListMaker, vm::setBulletListMaker, UiR.drawable.ms_notes,
+            )
+            SettingsSwitch(
+                tr("Math symbol pad", "গণিতের চিহ্নের প্যাড"),
+                tr(
+                    "How it works: open the editing tools (✎) and tap “∑ Math”. A pad of math symbols opens — × ÷ √ π ≤ ≥ ≠ ± ° △ ∫ and more. Tap a symbol to insert it; the pad stays open so you can tap the next one. “‹ Tools” goes back.",
+                    "কীভাবে কাজ করে: এডিট টুল (✎) খুলে “∑ Math”-এ চাপ দিন। গণিতের চিহ্নের প্যাড খুলবে — × ÷ √ π ≤ ≥ ≠ ± ° △ ∫ আরও অনেক। যে চিহ্নে চাপ দেবেন সেটা লেখায় বসবে; প্যাড খোলাই থাকবে, পরেরটাতেও চাপ দিতে পারবেন। ফিরতে “‹ Tools” চাপুন।",
+                ),
+                settings.mathSymbolPad, vm::setMathSymbolPad, UiR.drawable.ms_code,
+            )
+            SettingsSwitch(
+                tr("Currency symbol pad", "মুদ্রার চিহ্নের প্যাড"),
+                tr(
+                    "How it works: open the editing tools (✎) and tap “৳ Money”. A pad of currency signs opens — ৳ টাকা $ € £ ₹ ¥ and more. Tap one to insert it, for example ৳500 or $20.",
+                    "কীভাবে কাজ করে: এডিট টুল (✎) খুলে “৳ Money”-তে চাপ দিন। মুদ্রার চিহ্নের প্যাড খুলবে — ৳ টাকা $ € £ ₹ ¥ আরও অনেক। যেটায় চাপ দেবেন সেটা বসবে, যেমন ৳৫০০ বা $20।",
+                ),
+                settings.currencySymbolPad, vm::setCurrencySymbolPad, UiR.drawable.ms_edit_note,
+            )
+            SettingsSwitch(
+                tr("Fraction helper", "ভগ্নাংশ লেখার সাহায্য"),
+                tr(
+                    "How it works: open the editing tools (✎) and tap “½ Fraction”. Tap a ready fraction like ½ ¾ ⅔, or build any fraction with the small raised and lowered numbers, like ³⁄₄. Already typed 3/4? Select it and tap “3/4 → ¾” to turn it into a real fraction.",
+                    "কীভাবে কাজ করে: এডিট টুল (✎) খুলে “½ Fraction”-এ চাপ দিন। তৈরি ভগ্নাংশে চাপ দিন — ½ ¾ ⅔ — অথবা ছোট ওপরে-নিচে সংখ্যা দিয়ে যেকোনো ভগ্নাংশ বানান, যেমন ³⁄₄। আগেই 3/4 লিখে ফেলেছেন? সেটা সিলেক্ট করে “3/4 → ¾”-তে চাপ দিলে আসল ভগ্নাংশ হয়ে যাবে।",
+                ),
+                settings.fractionHelper, vm::setFractionHelper, UiR.drawable.ms_text_fields,
+            )
+        }
     }
 }
 
