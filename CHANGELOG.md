@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.5 — unreleased
+## 4.0.5 — 19 Dec 2026
 
 - Ten collected themes in their own Collected section, with credits: Victory 71, Pocket Capsule, FontBD, Bidroho, Cyber Neon 3D, Retro 8bit, Avocado, Mocha Latte and Pastel Macaron (Collected from Borno Keyboard), and Orbit (Orbit Theme collected from Orbit Board). Still 160 themes in total; ten glass variants were removed and fall back to their base themes.
 - Built-in GIFs fixed: they work inside the app with no key or setup, and results are cached for ten minutes.

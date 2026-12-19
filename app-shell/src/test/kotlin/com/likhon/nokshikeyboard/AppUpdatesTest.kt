@@ -129,9 +129,10 @@ class AppUpdatesTest {
             listOf("4.0.5", "4.0.4", "4.0.3", "4.0.2", "4.0.1", "4.0.0"),
             Changelog.RELEASES.take(6).map { it.version },
         )
-        // 4.0.5 is built but not released yet, so it carries no date; its changes
-        // are written in Bangla and English pairs. 4.0.4 was released on 17 Dec 2026.
-        assertFalse(Changelog.RELEASES.first().released)
+        // 4.0.5 was released on 19 Dec 2026; its changes are written in Bangla
+        // and English pairs. 4.0.4 was released on 17 Dec 2026.
+        assertTrue(Changelog.RELEASES.first().released)
+        assertEquals("19 Dec 2026", Changelog.RELEASES.first().date)
         assertEquals(20, Changelog.RELEASES.first().changes.size)
         assertEquals("17 Dec 2026", Changelog.RELEASES[1].date)
         assertEquals(14, Changelog.RELEASES[1].changes.size)

@@ -42,7 +42,7 @@ object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
         ChangelogRelease(
-            "4.0.5", null,
+            "4.0.5", "19 Dec 2026",
             listOf(
                 "নতুন ১০টা collected থিম আলাদা Collected সেকশনে, creditসহ: Victory 71, Pocket Capsule, FontBD, Bidroho, Cyber Neon 3D, Retro 8bit, Avocado, Mocha Latte, Pastel Macaron (Collected from Borno Keyboard) আর Orbit (Orbit Theme collected from Orbit Board); মোট থিম ১৬০টাই থাকছে",
                 "10 new collected themes in their own Collected section, with credits: Victory 71, Pocket Capsule, FontBD, Bidroho, Cyber Neon 3D, Retro 8bit, Avocado, Mocha Latte and Pastel Macaron (Collected from Borno Keyboard), and Orbit (Orbit Theme collected from Orbit Board); still 160 themes in total",
