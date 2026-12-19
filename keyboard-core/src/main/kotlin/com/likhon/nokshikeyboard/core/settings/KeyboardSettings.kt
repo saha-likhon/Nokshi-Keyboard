@@ -154,6 +154,24 @@ data class KeyboardSettings(
     val soundVolume: Float = 0.4f,
     /** Swap the bottom-row globe and emoji keys; turning it on also shows the globe. Off by default. */
     val globeEmojiSwap: Boolean = false,
+    // ---- Optional writing tools (v4.0.5): every one off by default, turned on in
+    // Settings → Typing & gestures → New tools, each with a Bangla explanation there.
+    /** Password generator in a corner of the clipboard panel. */
+    val passwordGenerator: Boolean = false,
+    /** Editing panel: clean extra spaces out of the selected text (or the whole field). */
+    val removeExtraSpaces: Boolean = false,
+    /** Editing panel: number the lines of the selected text. */
+    val numberListMaker: Boolean = false,
+    /** Editing panel: put a bullet before each line of the selected text. */
+    val bulletListMaker: Boolean = false,
+    /** Editing panel: a pad of math symbols (× ÷ √ π ≤ …). */
+    val mathSymbolPad: Boolean = false,
+    /** Editing panel: a pad of currency signs (৳ $ € £ …). */
+    val currencySymbolPad: Boolean = false,
+    /** Editing panel: fractions (½ ¾, build ³⁄₄, turn 3/4 into ¾). */
+    val fractionHelper: Boolean = false,
+    /** Clipboard panel corner: how strong a password is (the generated or the copied one). */
+    val passwordStrengthChecker: Boolean = false,
 ) {
     /** The layout to open with, always one of [enabledLayouts]. */
     val startLayout: LayoutId
@@ -433,6 +451,14 @@ class KeyboardSettingsRepository @Inject constructor(
                 soundVolume = (p[SOUND_VOLUME] ?: 0.4f).coerceIn(0f, 1f),
                 customKeyFontName = p[CUSTOM_FONT_NAME],
                 customKeyFontVersion = p[CUSTOM_FONT_VERSION] ?: 0L,
+                passwordGenerator = p[PASSWORD_GENERATOR] ?: false,
+                removeExtraSpaces = p[REMOVE_EXTRA_SPACES] ?: false,
+                numberListMaker = p[NUMBER_LIST_MAKER] ?: false,
+                bulletListMaker = p[BULLET_LIST_MAKER] ?: false,
+                mathSymbolPad = p[MATH_SYMBOL_PAD] ?: false,
+                currencySymbolPad = p[CURRENCY_SYMBOL_PAD] ?: false,
+                fractionHelper = p[FRACTION_HELPER] ?: false,
+                passwordStrengthChecker = p[PASSWORD_STRENGTH_CHECKER] ?: false,
             )
         }
         .distinctUntilChanged()
@@ -520,6 +546,14 @@ class KeyboardSettingsRepository @Inject constructor(
     suspend fun setHaptics(value: HapticLevel) = dataStore.edit { it[HAPTICS] = value.storageKey }
     suspend fun setKeySound(value: Boolean) = dataStore.edit { it[KEY_SOUND] = value }
     suspend fun setSoundVolume(value: Float) = dataStore.edit { it[SOUND_VOLUME] = value.coerceIn(0f, 1f) }
+    suspend fun setPasswordGenerator(value: Boolean) = dataStore.edit { it[PASSWORD_GENERATOR] = value }
+    suspend fun setRemoveExtraSpaces(value: Boolean) = dataStore.edit { it[REMOVE_EXTRA_SPACES] = value }
+    suspend fun setNumberListMaker(value: Boolean) = dataStore.edit { it[NUMBER_LIST_MAKER] = value }
+    suspend fun setBulletListMaker(value: Boolean) = dataStore.edit { it[BULLET_LIST_MAKER] = value }
+    suspend fun setMathSymbolPad(value: Boolean) = dataStore.edit { it[MATH_SYMBOL_PAD] = value }
+    suspend fun setCurrencySymbolPad(value: Boolean) = dataStore.edit { it[CURRENCY_SYMBOL_PAD] = value }
+    suspend fun setFractionHelper(value: Boolean) = dataStore.edit { it[FRACTION_HELPER] = value }
+    suspend fun setPasswordStrengthChecker(value: Boolean) = dataStore.edit { it[PASSWORD_STRENGTH_CHECKER] = value }
 
     /** A separate font for Bangla letters, or null to use the main key font for both. */
     suspend fun setBanglaKeyFont(value: KeyFont?) = dataStore.edit {
@@ -683,6 +717,14 @@ class KeyboardSettingsRepository @Inject constructor(
         val HAPTICS = stringPreferencesKey("haptics")
         val KEY_SOUND = booleanPreferencesKey("key_sound")
         val SOUND_VOLUME = floatPreferencesKey("sound_volume")
+        val PASSWORD_GENERATOR = booleanPreferencesKey("tool_password_generator")
+        val REMOVE_EXTRA_SPACES = booleanPreferencesKey("tool_remove_extra_spaces")
+        val NUMBER_LIST_MAKER = booleanPreferencesKey("tool_number_list_maker")
+        val BULLET_LIST_MAKER = booleanPreferencesKey("tool_bullet_list_maker")
+        val MATH_SYMBOL_PAD = booleanPreferencesKey("tool_math_symbol_pad")
+        val CURRENCY_SYMBOL_PAD = booleanPreferencesKey("tool_currency_symbol_pad")
+        val FRACTION_HELPER = booleanPreferencesKey("tool_fraction_helper")
+        val PASSWORD_STRENGTH_CHECKER = booleanPreferencesKey("tool_password_strength_checker")
 
         /** Not in backups: the font file isn't backed up, so a restored "custom" falls back to the phone's font. */
         val CUSTOM_FONT_NAME = stringPreferencesKey("custom_key_font_name")
@@ -699,6 +741,7 @@ class KeyboardSettingsRepository @Inject constructor(
             CLIPBOARD_RETENTION, CURSOR_SWIPE, CURSOR_PAD, GLOBE_ACTION, BOTTOM_GLOBE, GLOBE_EMOJI_SWAP, LANGUAGE_ORDER, TRACKPAD_VERTICAL, ENTER_HOLD_EMOJI, ENTER_HOLD_SELECT, LONG_PRESS, PREDICTIVE_TOUCH, TOUCH_CALIBRATION, GESTURES, TOOLBAR, TOOLBAR_SEEN, LAYOUTS_SEEN, PANEL_PLACEMENT, APP_THEME_MODE, KEY_LOOK, EMOJI_TONE, EMOJI_SUGGESTIONS, SMART_PREDICTIONS, ENGLISH_MODEL, BANGLA_MODEL, BANGLISH_MODEL, BANGLISH_SUGGESTIONS, VOICE_LANGUAGE, THEME_ID,
             HEIGHT_PORTRAIT, HEIGHT_LANDSCAPE, NUMBER_ROW, CORNER_SYMBOLS, ONE_HANDED, FLOATING, FLOAT_X, FLOAT_Y, HAPTICS, KEY_SOUND, SOUND_VOLUME,
             KEY_FONT, BANGLA_KEY_FONT, SOUND_PACK, SPLIT_KEYS, FESTIVAL_THEMES, GIF_SEARCH,
+            PASSWORD_GENERATOR, REMOVE_EXTRA_SPACES, NUMBER_LIST_MAKER, BULLET_LIST_MAKER, MATH_SYMBOL_PAD, CURRENCY_SYMBOL_PAD, FRACTION_HELPER, PASSWORD_STRENGTH_CHECKER,
         ).map { it.name }.toSet()
     }
 }

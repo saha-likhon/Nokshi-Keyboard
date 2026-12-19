@@ -65,6 +65,8 @@ data class KeyboardTheme(
     val colorBlock: Boolean = false,
     /** প্যালেস্টাইন পতাকা: flag bands + red triangle drawn behind translucent keys. */
     val palestineFlag: Boolean = false,
+    /** A per-key colour mosaic (see [OrbitCollectedPattern]), or null for flat key colours. */
+    val keyPattern: KeyPattern? = null,
 ) {
     val isCustom: Boolean get() = id.startsWith(CUSTOM_PREFIX)
 
@@ -1006,10 +1008,13 @@ object BuiltInThemes {
             ),
         ).sanitized().let(ThemeColors::accessible)
     }
-    /** The best-loved classic themes as frosted glass. */
+    /** The best-loved classic themes as frosted glass. (Ten glass variants — Grape, Ruby,
+     *  Cloud, Sky, Mint, Lavender, Peach, Lagoon, Mocha and Graphite — were removed in
+     *  v4.0.5 to keep the total at 160 when the ten collected themes arrived; their ids
+     *  fall back to their base themes — see [removedFallbacks].) */
     val classicGlass: List<KeyboardTheme> = listOf(
-        LIGHT, DARK, AMOLED, CLOUD, SKY, MINT, LAVENDER, PEACH, SAKURA, LAGOON,
-        OLIVE_NIGHT, ARCTIC_NIGHT, MIDNIGHT, MOCHA, GRAPHITE, EMERALD, SAPPHIRE, RUBY, GRAPE,
+        LIGHT, DARK, AMOLED, SAKURA,
+        OLIVE_NIGHT, ARCTIC_NIGHT, MIDNIGHT, EMERALD, SAPPHIRE,
     ).map(::glassOf)
     // ---------------------------------------------------------------- Orbit Board (v1.0.3)
     // Orbit Board's presets (fahitakrim/Orbit-Board, Apache 2.0 — LICENSE.md verified
@@ -1049,7 +1054,113 @@ object BuiltInThemes {
         ORBIT_STEEL_GREY, ORBIT_SUNFLOWER,
         )
 
-    val all: List<KeyboardTheme> = classic + coolDark + chameleon + ambient + dynamicThemes + iphone + classicGlass + orbit
+    // ---------------------------------------------------------------- collected (v4.0.5)
+    // Themes collected from other keyboards, shown in their own "Collected" section with
+    // the credit under each card (see [collectedCredits]). Victory 71 and Orbit's colours
+    // come from their .bornothemepack files, including Orbit's per-key mosaic
+    // (see [OrbitCollectedPattern]); the other eight Borno themes arrived in a closed
+    // format, so their colours are matched to Borno's public theme previews (closest
+    // visual match, approved by the user 19 Dec 2026), not exact hex codes.
+    /** Victory 71: deep green keys with a red Enter. Collected from Borno Keyboard. */
+    val COLLECTED_VICTORY_71 = KeyboardTheme(
+        id = "builtin:collected-victory-71", name = "Victory 71", dark = true,
+        background = c(0xFF092E23), key = c(0xFF154B3B), keyPressed = c(0xFF206651), functionKey = c(0xFF0F3B2E),
+        text = c(0xFFF4F6F0), hint = c(0xFFBBD6CA), accent = c(0xFFCC1D33), onAccent = c(0xFFFFFFFF),
+        keyRadiusDp = 8f,
+    )
+    /** Orbit: a red/grey/light-grey per-key mosaic on near-black, red Shift and
+     *  Enter, blue only while Shift is active. A second Orbit beside [ORBIT] (its
+     *  own id), not a replacement. Orbit Theme collected from Orbit Board. The
+     *  flat colours below are the pack's base palette; the mosaic itself lives in
+     *  [OrbitCollectedPattern] and is switched on by [KeyboardTheme.keyPattern]. */
+    val COLLECTED_ORBIT = KeyboardTheme(
+        id = "builtin:collected-orbit", name = "Orbit", dark = true,
+        background = c(0xFF101318), key = c(0xFF191C21), keyPressed = c(0xFFEFE7E5), functionKey = c(0xFF242428),
+        text = c(0xFFEFE7E5), hint = c(0xFFC7C9D1), accent = c(0xFFCE2810), onAccent = c(0xFFEFE7E5),
+        shadow = false, keyRadiusDp = 8f, keyPattern = KeyPattern.ORBIT_COLLECTED,
+    )
+
+    /** Pocket Capsule: cream keys on tan, red Enter. Collected from Borno Keyboard.
+     *  The function keys are a mid tan, not the preview's dark slate: Nokshi draws
+     *  function labels/icons in the theme's text colour, and dark-on-dark was
+     *  unreadable (contrast 1.34). */
+    val COLLECTED_POCKET_CAPSULE = KeyboardTheme(
+        id = "builtin:collected-pocket-capsule", name = "Pocket Capsule", dark = false,
+        background = c(0xFFE9D0B2), key = c(0xFFF6F5EE), keyPressed = c(0xFFE8DCC8), functionKey = c(0xFFB7A284),
+        text = c(0xFF2B2B2B), hint = c(0xFF8A7A63), accent = c(0xFFC52A37), onAccent = c(0xFFFFFFFF),
+        keyRadiusDp = 9f,
+    )
+    /** FontBD: near-black green with a green Enter. Collected from Borno Keyboard. */
+    val COLLECTED_FONTBD = KeyboardTheme(
+        id = "builtin:collected-fontbd", name = "FontBD", dark = true,
+        background = c(0xFF0D1A12), key = c(0xFF152219), keyPressed = c(0xFF22382A), functionKey = c(0xFF111B15),
+        text = c(0xFFF2F2E9), hint = c(0xFF7AC74F), accent = c(0xFF7AC74F), onAccent = c(0xFF0D1A12),
+        shadow = false, keyRadiusDp = 8f,
+    )
+    /** Bidroho: dark grey keys, red Shift and Enter. Collected from Borno Keyboard. */
+    val COLLECTED_BIDROHO = KeyboardTheme(
+        id = "builtin:collected-bidroho", name = "Bidroho", dark = true,
+        background = c(0xFF111317), key = c(0xFF202226), keyPressed = c(0xFF33363D), functionKey = c(0xFF16181C),
+        text = c(0xFFF5F5F5), hint = c(0xFF9A9DA6), accent = c(0xFFC1272D), onAccent = c(0xFFFFFFFF),
+        shadow = false, keyRadiusDp = 8f,
+    )
+    /** Cyber Neon 3D: indigo keys, cyan letters, pink Enter. Collected from Borno Keyboard. */
+    val COLLECTED_CYBER_NEON_3D = KeyboardTheme(
+        id = "builtin:collected-cyber-neon-3d", name = "Cyber Neon 3D", dark = true,
+        background = c(0xFF1C1935), key = c(0xFF353159), keyPressed = c(0xFF4A4480), functionKey = c(0xFF2A2650),
+        text = c(0xFF7DE8F7), hint = c(0xFFB388FF), accent = c(0xFFFF2E88), onAccent = c(0xFFFFFFFF),
+        shadow = false, keyRadiusDp = 7f,
+    )
+    /** Retro 8bit: pale blocky keys on near-black, green Enter. Collected from Borno
+     *  Keyboard. Function keys lightened from slate for the same reason as Pocket
+     *  Capsule (dark text on them was contrast 1.96). */
+    val COLLECTED_RETRO_8BIT = KeyboardTheme(
+        id = "builtin:collected-retro-8bit", name = "Retro 8bit", dark = true,
+        background = c(0xFF15151E), key = c(0xFFD8D7CC), keyPressed = c(0xFFB9B8AC), functionKey = c(0xFF8B909C),
+        text = c(0xFF22242E), hint = c(0xFF6B6E7A), accent = c(0xFF1B9A63), onAccent = c(0xFFFFFFFF),
+        shadow = false, keyRadiusDp = 3f,
+    )
+    /** Avocado: cream keys, avocado-green space, orange Enter. Collected from Borno Keyboard. */
+    val COLLECTED_AVOCADO = KeyboardTheme(
+        id = "builtin:collected-avocado", name = "Avocado", dark = false,
+        background = c(0xFFF0E4D3), key = c(0xFFFBF8F2), keyPressed = c(0xFFEDE3CF), functionKey = c(0xFFE7DFC8),
+        text = c(0xFF4A4A42), hint = c(0xFF7E7867), accent = c(0xFFD96F38), onAccent = c(0xFFFFFFFF),
+        keyRadiusDp = 9f,
+    )
+    /** Mocha Latte: warm cream gradient, taupe Enter. Collected from Borno Keyboard. */
+    val COLLECTED_MOCHA_LATTE = KeyboardTheme(
+        id = "builtin:collected-mocha-latte", name = "Mocha Latte", dark = false,
+        background = c(0xFFF3E3CE), backgroundEnd = c(0xFFEBC39C), key = c(0xFFFBF8F2), keyPressed = c(0xFFF0DFC6),
+        functionKey = c(0xFFEAD9C2), text = c(0xFF6B5B53), hint = c(0xFF8A7263), accent = c(0xFF9C8982),
+        onAccent = c(0xFFFFFFFF), keyRadiusDp = 9f,
+    )
+    /** Pastel Macaron: cream keys on lilac, mint Enter. Collected from Borno Keyboard. */
+    val COLLECTED_PASTEL_MACARON = KeyboardTheme(
+        id = "builtin:collected-pastel-macaron", name = "Pastel Macaron", dark = false,
+        background = c(0xFFBFB6CE), key = c(0xFFF7EFDB), keyPressed = c(0xFFE9DCC0), functionKey = c(0xFFB7A8D9),
+        text = c(0xFF4A4458), hint = c(0xFF8E84A3), accent = c(0xFF8FD0C9), onAccent = c(0xFF2E4A47),
+        keyRadiusDp = 9f,
+    )
+    val collected: List<KeyboardTheme> = listOf(
+        COLLECTED_VICTORY_71, COLLECTED_POCKET_CAPSULE, COLLECTED_FONTBD, COLLECTED_BIDROHO,
+        COLLECTED_CYBER_NEON_3D, COLLECTED_RETRO_8BIT, COLLECTED_AVOCADO, COLLECTED_MOCHA_LATTE,
+        COLLECTED_PASTEL_MACARON, COLLECTED_ORBIT,
+    )
+    /** The credit shown under each collected theme's card, by theme id. */
+    val collectedCredits: Map<String, String> = mapOf(
+        COLLECTED_VICTORY_71.id to "Collected from Borno Keyboard",
+        COLLECTED_POCKET_CAPSULE.id to "Collected from Borno Keyboard",
+        COLLECTED_FONTBD.id to "Collected from Borno Keyboard",
+        COLLECTED_BIDROHO.id to "Collected from Borno Keyboard",
+        COLLECTED_CYBER_NEON_3D.id to "Collected from Borno Keyboard",
+        COLLECTED_RETRO_8BIT.id to "Collected from Borno Keyboard",
+        COLLECTED_AVOCADO.id to "Collected from Borno Keyboard",
+        COLLECTED_MOCHA_LATTE.id to "Collected from Borno Keyboard",
+        COLLECTED_PASTEL_MACARON.id to "Collected from Borno Keyboard",
+        COLLECTED_ORBIT.id to "Orbit Theme collected from Orbit Board",
+    )
+
+    val all: List<KeyboardTheme> = classic + coolDark + chameleon + ambient + dynamicThemes + iphone + classicGlass + orbit + collected
 
     // ---------------------------------------------------------------- festivals (2026-11-08)
     // Shown on their own in Themes, and used for the day when "Festival themes" is on (see [Festivals]).
@@ -1149,7 +1260,9 @@ object BuiltInThemes {
     )
 
     /**
-     * Themes removed in v3.0.0 (63 near-duplicates): the id each one falls back to, so a
+     * Themes removed in v3.0.0 (63 near-duplicates) and v4.0.5 (ten glass variants:
+     * Grape, Ruby, Cloud, Sky, Mint, Lavender, Peach, Lagoon, Mocha, Graphite):
+     * the id each one falls back to, so a
      * phone that had one keeps a close theme instead of jumping to Black. Anything not
      * listed here falls back to [DEFAULT] (see ThemeRepository.resolve). Custom themes
      * live in their own store and are never touched by this list.
@@ -1183,8 +1296,18 @@ object BuiltInThemes {
         "builtin:fx-soft-slate" to "builtin:fx-rubber",
         "builtin:glass" to "builtin:aurora",
         "builtin:glass-lilac" to "builtin:glass-blush",
+        "builtin:glass-of-cloud" to "builtin:cloud",
+        "builtin:glass-of-graphite" to "builtin:graphite",
+        "builtin:glass-of-grape" to "builtin:grape",
+        "builtin:glass-of-lagoon" to "builtin:lagoon",
+        "builtin:glass-of-lavender" to "builtin:lavender",
+        "builtin:glass-of-mint" to "builtin:mint",
+        "builtin:glass-of-mocha" to "builtin:mocha",
+        "builtin:glass-of-peach" to "builtin:peach",
+        "builtin:glass-of-sky" to "builtin:sky",
         "builtin:glass-of-misty-blue" to "builtin:glass-of-arctic-night",
         "builtin:glass-of-rose-gold" to "builtin:glass-of-sakura",
+        "builtin:glass-of-ruby" to "builtin:ruby",
         "builtin:glass-silver" to "builtin:ios26-glass",
         "builtin:glass-sky" to "builtin:ios26-glass",
         "builtin:honey" to "builtin:vanilla",
@@ -1285,6 +1408,7 @@ object ThemeCodec {
         }
         t.pressEffect?.let { put("pressEffect", it.name) }
         t.effectColor?.let { put("effectColor", hex(it)) }
+        t.keyPattern?.let { put("keyPattern", it.name) }
         if (withLive) {
             if (t.dynamic) put("dynamic", true)
             when (val live = t.live) {
@@ -1356,6 +1480,7 @@ object ThemeCodec {
             // An effect this version doesn't know is dropped rather than failing the import.
             pressEffect = o["pressEffect"]?.jsonPrimitive?.content?.let { n -> PressEffect.entries.firstOrNull { it.name == n } },
             effectColor = runCatching { optColor("effectColor") }.getOrNull(),
+            keyPattern = o["keyPattern"]?.jsonPrimitive?.content?.let { n -> KeyPattern.entries.firstOrNull { it.name == n } },
             dynamic = withLive && flag("dynamic", false),
             // Something this version can't read (a newer kind, a broken stop) leaves the theme still.
             live = if (withLive) runCatching { live(o["live"]) }.getOrNull() else null,

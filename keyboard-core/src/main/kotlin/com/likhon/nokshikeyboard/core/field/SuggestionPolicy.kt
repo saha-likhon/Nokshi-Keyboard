@@ -27,7 +27,7 @@ data class SuggestionPolicy(
         val OFF = SuggestionPolicy()
 
         fun of(field: FieldInfo): SuggestionPolicy {
-            if (field.isPassword) return OFF
+            if (field.isPassword || field.isOneTimeCode) return OFF
             val prose = field.kind == FieldKind.TEXT
             val email = field.kind == FieldKind.EMAIL
             if (!prose && !email && field.kind != FieldKind.URI) return OFF

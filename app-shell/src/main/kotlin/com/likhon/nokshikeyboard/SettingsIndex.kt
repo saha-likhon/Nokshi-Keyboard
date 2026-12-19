@@ -66,6 +66,15 @@ object SettingsIndex {
         s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Predictive touch", "স্মার্ট টাচ", "touch accuracy tap target miss typo wrong key bigger keys")
         s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Learn my touch", "আমার টাচ শেখা", "touch calibration learn tap fingers thumb accuracy")
         s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Reset learned touch", "শেখা টাচ রিসেট", "reset forget touch calibration")
+        // ---- New tools (v4.0.5, off by default; switches live on the Typing screen)
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Password generator", "পাসওয়ার্ড বানানোর টুল", "password generate strong new random clipboard corner key pasword banano shokto")
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Password strength checker", "পাসওয়ার্ড কতটা শক্ত যাচাই", "password strength check strong weak meter pasword shokto durbol jachai")
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Remove extra spaces", "বাড়তি স্পেস পরিষ্কার", "extra spaces clean double space trim blank lines space porishkar")
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Number list maker", "নম্বর দিয়ে তালিকা", "number list numbered lines 1 2 3 talika nombor list")
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Bullet list maker", "বুলেট দিয়ে তালিকা", "bullet list points dot lines talika bullet")
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Math symbol pad", "গণিতের চিহ্নের প্যাড", "math symbols pad multiply divide root pi gonit chinho")
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Currency symbol pad", "মুদ্রার চিহ্নের প্যাড", "currency money taka dollar euro pound sign mudra taka chinho")
+        s(typ, "Typing & gestures", "টাইপিং ও জেসচার", "Fraction helper", "ভগ্নাংশ লেখার সাহায্য", "fraction half quarter vulgar bhognangsho ordhek")
         // ---- Custom gestures
         val ges = Destination.GESTURES
         s(ges, "Custom gestures", "নিজের মতো জেসচার", "Gesture shortcuts", "জেসচার শর্টকাট", "gesture swipe shortcuts turn on off enable")

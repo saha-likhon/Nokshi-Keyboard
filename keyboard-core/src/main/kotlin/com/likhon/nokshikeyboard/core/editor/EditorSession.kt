@@ -112,6 +112,16 @@ class EditorSession(
         before.replace(deleteCount, text.toString(), stillComposing = false)
     }
 
+    override fun replaceSurrounding(beforeCount: Int, afterCount: Int, text: CharSequence) {
+        val ic = connection() ?: return
+        ic.beginBatchEdit()
+        if (beforeCount > 0 || afterCount > 0) ic.deleteSurroundingText(beforeCount, afterCount)
+        ic.commitText(text, 1)
+        ic.endBatchEdit()
+        if (hasSelection()) before.moveTo(-1)
+        before.replace(beforeCount, text.toString(), stillComposing = false)
+    }
+
     override fun deleteBackward() {
         val ic = connection() ?: return
         if (hasSelection()) {

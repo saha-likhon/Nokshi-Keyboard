@@ -124,16 +124,18 @@ class AppUpdatesTest {
         assertFalse(url.contains(" ")) // fully encoded
     }
 
-    @Test fun `whats new starts with 4_0_4 down to 4_0_1 and support link is the live page`() {
+    @Test fun `whats new starts with 4_0_5 down to 4_0_1 and support link is the live page`() {
         assertEquals(
-            listOf("4.0.4", "4.0.3", "4.0.2", "4.0.1", "4.0.0"),
-            Changelog.RELEASES.take(5).map { it.version },
+            listOf("4.0.5", "4.0.4", "4.0.3", "4.0.2", "4.0.1", "4.0.0"),
+            Changelog.RELEASES.take(6).map { it.version },
         )
-        // 4.0.4 is built but not released yet, so it carries no date; its seven changes
-        // are written in Bangla and English pairs.
+        // 4.0.5 is built but not released yet, so it carries no date; its changes
+        // are written in Bangla and English pairs. 4.0.4 was released on 17 Dec 2026.
         assertFalse(Changelog.RELEASES.first().released)
-        assertEquals(14, Changelog.RELEASES.first().changes.size)
-        assertTrue(Changelog.RELEASES.drop(1).take(3).all { it.released && it.changes.size % 2 == 0 })
+        assertEquals(20, Changelog.RELEASES.first().changes.size)
+        assertEquals("17 Dec 2026", Changelog.RELEASES[1].date)
+        assertEquals(14, Changelog.RELEASES[1].changes.size)
+        assertTrue(Changelog.RELEASES.drop(1).take(4).all { it.released && it.changes.size % 2 == 0 })
         assertEquals("https://getyoink.asf.run/support", NokshiLinks.SUPPORT)
     }
 

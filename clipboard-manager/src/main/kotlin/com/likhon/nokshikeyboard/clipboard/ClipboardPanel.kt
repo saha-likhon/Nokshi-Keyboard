@@ -95,6 +95,12 @@ interface ClipboardPanelActions {
     /** Puts the clip back on the system clipboard. */
     fun copyToClipboard(clip: ClipEntity)
 
+    /**
+     * Puts [text] on the system clipboard marked sensitive, so it is not saved to the
+     * clipboard history or shown in previews (a generated password).
+     */
+    fun copyText(text: String) {}
+
     fun openManager()
     fun close()
 
@@ -122,6 +128,13 @@ fun ClipboardPanel(
     colors: PanelColors,
     actions: ClipboardPanelActions,
     query: String = "",
+    /** Optional password tools in the panel's top corner (off by default; Settings → New tools). */
+    passwordGenerator: Boolean = false,
+    passwordStrength: Boolean = false,
+    /** Makes a strong password of the given length, on the phone (supplied by the service). */
+    generatePassword: (Int) -> String = { "" },
+    /** How strong a password is, 0 (very weak) to 4 (very strong). */
+    strengthOf: (String) -> Int = { 0 },
 ) {
     val clips by repository.clips.collectAsState(initial = emptyList())
     val folders by repository.folders.collectAsState(initial = emptyList())
@@ -135,6 +148,7 @@ fun ClipboardPanel(
     var menuFor by remember { mutableStateOf<Long?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
     var confirmClear by remember { mutableStateOf(false) }
+    var passwordToolsOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(notice) {
         if (notice != null) {
@@ -170,6 +184,37 @@ fun ClipboardPanel(
                 category = null
                 menuFor = null
             }
+            // The password tools' corner: a small key button at the panel's top right,
+            // only when the user turned the generator or the strength checker on.
+            if (passwordGenerator || passwordStrength) {
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(if (passwordToolsOpen) colors.accent else colors.surface)
+                        .semantics {
+                            contentDescription = "Password tools"
+                            role = Role.Button
+                        }
+                        .clickable { passwordToolsOpen = !passwordToolsOpen },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("🔑", fontSize = 16.sp)
+                }
+            }
+        }
+
+        if (passwordToolsOpen && (passwordGenerator || passwordStrength)) {
+            PasswordToolsCard(
+                generator = passwordGenerator,
+                strength = passwordStrength,
+                colors = colors,
+                generatePassword = generatePassword,
+                strengthOf = strengthOf,
+                onCopy = { actions.copyText(it); notice = "Password copied" },
+                onInsert = { actions.pasteText(it) },
+            )
         }
 
         // Filters and tools.
@@ -395,6 +440,117 @@ private fun SnippetList(snippets: List<SnippetEntity>, colors: PanelColors, onPi
                 Text(s.text, color = colors.hint, fontSize = 12.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
+    }
+}
+
+/**
+ * The password corner's card: make a strong password (length 8–32), copy it (marked
+ * sensitive, so it never lands in the history) or insert it where you are typing; and
+ * check how strong a password is — the one just made, or the one you copied. Nothing
+ * here is saved or sent anywhere.
+ */
+@Composable
+private fun PasswordToolsCard(
+    generator: Boolean,
+    strength: Boolean,
+    colors: PanelColors,
+    generatePassword: (Int) -> String,
+    strengthOf: (String) -> Int,
+    onCopy: (String) -> Unit,
+    onInsert: (String) -> Unit,
+) {
+    var length by remember { mutableStateOf(16) }
+    var password by remember { mutableStateOf(if (generator) generatePassword(length) else "") }
+    var checked by remember { mutableStateOf<String?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.surface)
+            .border(1.dp, colors.hint.copy(alpha = 0.18f), RoundedCornerShape(16.dp))
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (generator) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    password,
+                    color = colors.text,
+                    fontSize = 15.sp,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Chip("↻ New", false, colors) { password = generatePassword(length) }
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Chip("−", false, colors) {
+                    length = (length - 2).coerceAtLeast(8)
+                    password = generatePassword(length)
+                }
+                Text("$length", color = colors.hint, fontSize = 13.sp)
+                Chip("+", false, colors) {
+                    length = (length + 2).coerceAtMost(32)
+                    password = generatePassword(length)
+                }
+                Spacer(Modifier.weight(1f))
+                Chip("Copy", false, colors) { onCopy(password) }
+                Chip("Insert", true, colors) { onInsert(password) }
+            }
+            if (strength) StrengthMeter(strengthOf(password), colors)
+        }
+        if (strength) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Chip("Check copied password", false, colors) {
+                    val cm = context.getSystemService(android.content.ClipboardManager::class.java)
+                    checked = runCatching {
+                        cm?.primaryClip?.takeIf { it.itemCount > 0 }
+                            ?.getItemAt(0)?.coerceToText(context)?.toString()
+                    }.getOrNull()
+                }
+                if (checked == null) {
+                    Text("Copy a password first, then check it here", color = colors.hint, fontSize = 12.sp, maxLines = 1)
+                }
+            }
+            checked?.let { text ->
+                if (text.isBlank()) {
+                    Text("Nothing copied yet", color = colors.hint, fontSize = 12.sp)
+                } else {
+                    StrengthMeter(strengthOf(text.trim()), colors)
+                }
+            }
+        }
+    }
+}
+
+/** Five bars and a word: how strong a password is (0 very weak … 4 very strong). */
+@Composable
+private fun StrengthMeter(score: Int, colors: PanelColors) {
+    val labels = listOf("Very weak", "Weak", "Okay", "Strong", "Very strong")
+    val barColors = listOf(
+        Color(0xFFE5484D), Color(0xFFF76B15), Color(0xFFFFC53D), Color(0xFF46A758), Color(0xFF30A46C),
+    )
+    val s = score.coerceIn(0, 4)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        repeat(5) { i ->
+            Box(
+                Modifier
+                    .width(26.dp)
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(3.dp))
+                    .background(if (i <= s) barColors[s] else colors.hint.copy(alpha = 0.25f)),
+            )
+        }
+        Text(labels[s], color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp))
     }
 }
 

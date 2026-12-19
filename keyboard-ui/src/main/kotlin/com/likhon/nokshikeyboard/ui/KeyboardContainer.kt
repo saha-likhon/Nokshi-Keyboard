@@ -187,7 +187,7 @@ class KeyboardContainer(
                 Panel.NONE -> Unit
                 // Emoji and clipboard open above the toolbar, unless the user put them in place of the keys.
                 Panel.EMOJI, Panel.CLIPBOARD -> if (!s.panelsAbove) servicePanel(s.panel, panelColors, s)
-                Panel.EDITING -> EditingPanel(s.selecting, s.textStyle, panelColors, onAction)
+                Panel.EDITING -> EditingPanel(s.selecting, s.textStyle, panelColors, onAction, s.tools)
                 else -> servicePanel(s.panel, panelColors, s)
             }
         }
@@ -224,7 +224,7 @@ class KeyboardContainer(
                             androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120))
                     },
                     label = "upper",
-                ) { panel -> if (panel == Panel.EDITING) EditingPanel(s.selecting, s.textStyle, panelColors, onAction) else servicePanel(panel, panelColors, s) }
+                ) { panel -> if (panel == Panel.EDITING) EditingPanel(s.selecting, s.textStyle, panelColors, onAction, s.tools) else servicePanel(panel, panelColors, s) }
             }
         }
     }

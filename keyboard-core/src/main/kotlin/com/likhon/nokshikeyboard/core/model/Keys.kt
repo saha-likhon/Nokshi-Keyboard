@@ -79,6 +79,12 @@ sealed interface KeyAction {
     /** A text-editing command from the editing panel or a gesture. */
     data class Edit(val command: EditCommand) : KeyAction
 
+    /**
+     * An optional writing tool from the editing panel (extra spaces, number/bullet list,
+     * fraction): rewrites the selection, or the whole field when nothing is selected.
+     */
+    data class ApplyTextTool(val tool: com.likhon.nokshikeyboard.core.tools.TextTool) : KeyAction
+
     /** Move the cursor by [steps] characters (negative = left), from the space-bar swipe. */
     data class MoveCursor(val steps: Int) : KeyAction
 

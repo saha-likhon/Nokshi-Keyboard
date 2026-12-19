@@ -27,6 +27,8 @@ class FakeEditor(initial: String = "") : TextEditor {
     override fun textBeforeCursor(maxChars: Int): CharSequence = text.substring(maxOf(0, text.length - maxChars))
     override fun textAfterCursor(maxChars: Int): CharSequence = ""
     override fun hasSelection() = selection.let { it != null && it.first != it.second }
+    override fun selectedText(maxChars: Int): CharSequence =
+        selection?.let { (s, e) -> text.substring(minOf(s, e), maxOf(s, e)).take(maxChars) } ?: ""
     override fun selectionStart(): Int = selection?.first ?: text.length
     override fun selectionEnd(): Int = selection?.second ?: text.length
     override fun setSelection(start: Int, end: Int) {
@@ -41,6 +43,12 @@ class FakeEditor(initial: String = "") : TextEditor {
     override fun commit(text: CharSequence) {
         if (composingStart >= 0) this.text.setLength(composingStart)
         composingStart = -1
+        // Like a real field: committing over a selection replaces it.
+        selection?.takeIf { it.first != it.second }?.let { (s, e) ->
+            this.text.replace(minOf(s, e), maxOf(s, e), text.toString())
+            selection = null
+            return
+        }
         this.text.append(text)
     }
 
@@ -56,6 +64,14 @@ class FakeEditor(initial: String = "") : TextEditor {
     override fun replaceBefore(deleteCount: Int, text: CharSequence) {
         composingStart = -1
         this.text.setLength(this.text.length - deleteCount)
+        this.text.append(text)
+    }
+
+    override fun replaceSurrounding(beforeCount: Int, afterCount: Int, text: CharSequence) {
+        // The cursor is at the end in this fake, so afterCount is always 0 in practice.
+        composingStart = -1
+        selection = null
+        this.text.setLength(maxOf(0, this.text.length - beforeCount - afterCount))
         this.text.append(text)
     }
 

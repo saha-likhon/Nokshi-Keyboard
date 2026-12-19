@@ -15,6 +15,8 @@ enum class ThemeFamily(val label: String) {
     GLASS("Glass"),
     /** Orbit Board's presets, ported in v1.0.3. */
     ORBIT("Orbit"),
+    /** Themes collected from other keyboards, credited under each card (v4.0.5). */
+    COLLECTED("Collected"),
 }
 
 /**
@@ -150,6 +152,10 @@ object ThemeTypes {
         ThemeType(
             "Orbit Board", ThemeFamily.ORBIT, "Orbit Board's presets kept in v3.0.0: Orbit, AMOLED Dark Purple, Steel Grey and Sunflower (the rest were near-duplicates of themes already shipped)",
             b.orbit,
+        ),
+        ThemeType(
+            "Collected", ThemeFamily.COLLECTED, "Collected from other keyboards, with the credit under each theme",
+            b.collected,
         ),
         ThemeType(
             "Drifting glow", ThemeFamily.DYNAMIC, "Glows that drift slowly while the keyboard is on screen; still with battery saver",

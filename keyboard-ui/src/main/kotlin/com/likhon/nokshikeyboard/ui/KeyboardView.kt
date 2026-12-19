@@ -85,7 +85,11 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
     val keyCorner: Float get() = radius
     var popup: KeyPopupView? = null
 
-    private class Cell(val key: Key, val hit: RectF, val draw: RectF, val row: Int = 0, val col: Int = 0) {
+    private class Cell(
+        val key: Key, val hit: RectF, val draw: RectF, val row: Int = 0, val col: Int = 0,
+        /** Collected Orbit mosaic colour for this key, worked out once at layout time. */
+        val pattern: com.likhon.nokshikeyboard.theme.PatternKeyColour? = null,
+    ) {
         // Prepared once, so drawing doesn't build strings.
         val label: String = DisplayLabel.of(key.label)
         // Bangla labels use the Bangla letters font (they differ when the fonts are mixed).
@@ -160,8 +164,9 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             }
         }
     private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
-    // Colour roles for icons: 0 = label, 1 = on the accent colour, 2 = accent.
-    private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent, com.likhon.nokshikeyboard.theme.ColorBlock.BLACK))
+    // Colour roles for icons: 0 = label, 1 = on the accent colour, 2 = accent,
+    // 3 = Color Block black, 4 = collected Orbit's dark label colour.
+    private val icons = KeyIconCache(context, intArrayOf(palette.text, palette.onAccent, palette.accent, com.likhon.nokshikeyboard.theme.ColorBlock.BLACK, com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.DARK_TEXT))
     private var regular: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
     private var medium: Typeface = if (palette.boldLabels) Typeface.DEFAULT_BOLD else Typeface.create("sans-serif-medium", Typeface.NORMAL)
     private var banglaRegular: Typeface = regular
@@ -474,6 +479,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         val squeeze = (width - gap) / width
         val middle = width / 2f
         fun fx(x: Float): Float = if (!split) x else if (x <= middle) x * squeeze else x * squeeze + gap
+        val firstRow = layout.rows.firstOrNull()?.keys.orEmpty()
+        val numberRow = firstRow.isNotEmpty() && firstRow.all { it.label.length == 1 && it.label[0].isDigit() }
         layout.rows.forEachIndexed { r, row ->
             val top = padV + r * rh
             var x = padH + (layout.units - row.units) / 2f * unit
@@ -488,6 +495,14 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
                     hit = RectF(hitLeft, if (r == 0) 0f else top, hitRight, if (r == layout.rows.lastIndex) height.toFloat().coerceAtLeast(top + rh) else top + rh),
                     draw = RectF(left + gapH, top + gapV, right - gapH, top + rh - gapV),
                     row = r, col = i,
+                    pattern = if (palette.keyPattern == com.likhon.nokshikeyboard.theme.KeyPattern.ORBIT_COLLECTED) {
+                        com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.colourFor(
+                            label = if (key.icon == KeyIcon.LANGUAGE) "🌐" else DisplayLabel.of(key.label),
+                            style = key.style.name,
+                            row = if (numberRow) r - 1 else r,
+                            col = i,
+                        )
+                    } else null,
                 )
                 x += key.width * unit
             }
@@ -569,6 +584,18 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         // Enter is always the accent key (the one action you look for); caps lock lights up too.
         val enter = key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION
         val accentBg = enter || (key.style == KeyStyle.SHIFT && shift == ShiftState.LOCKED)
+        // Collected Orbit: every key has its own mosaic colour (see
+        // OrbitCollectedPattern); Shift turns the pack's blue while active.
+        val pattern = if (cell.pattern != null && key.style == KeyStyle.SHIFT && shift != ShiftState.OFF) {
+            com.likhon.nokshikeyboard.theme.PatternKeyColour(
+                com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.SHIFT_ACTIVE, 0xFF191C21.toInt(),
+            )
+        } else cell.pattern
+        // Orbit's pressed colour is near-white, so its label turns dark while pressed
+        // (Enter stays red, as in the pack, and keeps its light label).
+        val patternForeground = if (pattern != null && pressed && !enter && pressAmount > 0.45f) {
+            com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.DARK_TEXT
+        } else pattern?.foreground
         val blockColour = if (palette.colorBlock) when {
             key.style == KeyStyle.SPACE -> com.likhon.nokshikeyboard.theme.ColorBlock.BLACK
             key.style == KeyStyle.ENTER || key.style == KeyStyle.ENTER_ACTION -> com.likhon.nokshikeyboard.theme.ColorBlock.RED
@@ -576,7 +603,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             key.style == KeyStyle.DELETE -> com.likhon.nokshikeyboard.theme.ColorBlock.CREAM
             else -> com.likhon.nokshikeyboard.theme.ColorBlock.colourFor(cell.label, cell.row, cell.col)
         } else null
-        val base = blockColour ?: when {
+        val base = pattern?.background ?: blockColour ?: when {
             accentBg -> palette.accent
             key.style == KeyStyle.CHARACTER || key.style == KeyStyle.SPACE -> palette.key
             else -> palette.functionKey
@@ -613,6 +640,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         val icon = key.icon?.let(::keyboardIcon)
         if (icon != null) {
             val role = when {
+                pattern != null -> if (patternForeground == com.likhon.nokshikeyboard.theme.OrbitCollectedPattern.DARK_TEXT) 4 else 0
                 blockColour != null -> if (com.likhon.nokshikeyboard.theme.ColorBlock.textFor(blockColour) == com.likhon.nokshikeyboard.theme.ColorBlock.BLACK) 3 else 0
                 accentBg -> 1
                 shiftOn -> 2
@@ -622,6 +650,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             icons.draw(canvas, icon, role, r.centerX(), r.centerY(), size)
         } else {
             labelPaint.color = when {
+                patternForeground != null -> patternForeground
                 blockColour != null && key.style == KeyStyle.SPACE -> palette.hint
                 blockColour != null -> com.likhon.nokshikeyboard.theme.ColorBlock.textFor(blockColour)
                 accentBg -> palette.onAccent
@@ -649,7 +678,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             // জাতীয় corner hint (ঠ on ট): small, top-right, first long-press choice.
             val hint = key.hint
             if (showKeyHints && hint != null && key.style == KeyStyle.CHARACTER) {
-                hintPaint.color = blockColour?.let { com.likhon.nokshikeyboard.theme.ColorBlock.textFor(it) } ?: palette.hint
+                hintPaint.color = patternForeground ?: blockColour?.let { com.likhon.nokshikeyboard.theme.ColorBlock.textFor(it) } ?: palette.hint
                 hintPaint.textSize = palette.labelScale * widthScale * sp(11f)
                 hintPaint.typeface = banglaRegular
                 val hfm = hintPaint.fontMetrics

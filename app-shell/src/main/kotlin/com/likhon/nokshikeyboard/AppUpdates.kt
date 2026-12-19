@@ -42,7 +42,32 @@ object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
         ChangelogRelease(
-            "4.0.4", null,
+            "4.0.5", null,
+            listOf(
+                "নতুন ১০টা collected থিম আলাদা Collected সেকশনে, creditসহ: Victory 71, Pocket Capsule, FontBD, Bidroho, Cyber Neon 3D, Retro 8bit, Avocado, Mocha Latte, Pastel Macaron (Collected from Borno Keyboard) আর Orbit (Orbit Theme collected from Orbit Board); মোট থিম ১৬০টাই থাকছে",
+                "10 new collected themes in their own Collected section, with credits: Victory 71, Pocket Capsule, FontBD, Bidroho, Cyber Neon 3D, Retro 8bit, Avocado, Mocha Latte and Pastel Macaron (Collected from Borno Keyboard), and Orbit (Orbit Theme collected from Orbit Board); still 160 themes in total",
+                "বিল্ট-ইন GIF ঠিক করা হয়েছে: অ্যাপের ভিতরেই চলবে, আলাদা key বা সেটআপ লাগবে না",
+                "Built-in GIFs fixed: they work inside the app, with no key or setup needed",
+                "পাসওয়ার্ড জেনারেটর: ক্লিপবোর্ডের কোণা থেকে শক্ত পাসওয়ার্ড বানিয়ে কপি করা যাবে (চালু করলে দেখা যাবে)",
+                "Password generator: make and copy a strong password from the clipboard corner (shown when turned on)",
+                "অতিরিক্ত স্পেস সরানো: লেখার বাড়তি স্পেস একবারে পরিষ্কার করা যাবে (ডিফল্টে বন্ধ)",
+                "Remove extra spaces: clean up the extra spaces in your text at once (off by default)",
+                "নম্বর ও বুলেট লিস্ট: লাইনগুলোকে নম্বর দেওয়া বা বুলেট লিস্ট বানানো যাবে (ডিফল্টে বন্ধ)",
+                "Number and bullet lists: turn lines into a numbered or bulleted list (off by default)",
+                "গণিত ও মুদ্রার চিহ্নের প্যাড: সেটিংস থেকে চালু করলে গণিতের চিহ্ন আর মুদ্রার চিহ্ন সহজে লেখা যাবে (ডিফল্টে বন্ধ)",
+                "Math and currency symbol pads: turn them on in Settings to type math symbols and currency signs easily (off by default)",
+                "ভগ্নাংশ সহায়ক: ভগ্নাংশ ঠিকভাবে লিখতে সাহায্য করবে (ডিফল্টে বন্ধ)",
+                "Fraction helper: helps you write fractions properly (off by default)",
+                "পাসওয়ার্ড শক্তি পরীক্ষক: পাসওয়ার্ড কতটা শক্ত, তা দেখে নেওয়া যাবে (ডিফল্টে বন্ধ)",
+                "Password strength checker: see how strong a password is (off by default)",
+                "নতুন অপশনগুলোর পাশে সেটিংসে বাংলায় কাজের বিবরণ দেওয়া আছে",
+                "The new options have an explanation in Bangla beside them in Settings",
+                "ভেরিফিকেশন কোডের ঘরে সংখ্যা এখন ঠিকমতো বসবে: WhatsApp, Gmail-এর মতো কোডের ঘরে সব লেআউটেই সংখ্যা সরাসরি ইংরেজি সংখ্যায় যাবে",
+                "Digits now land properly in verification-code boxes: in code boxes like WhatsApp's and Gmail's, digits go in directly as English digits in every layout",
+            ),
+        ),
+        ChangelogRelease(
+            "4.0.4", "17 Dec 2026",
             listOf(
                 "প্যাক পেজ গোছানো হয়েছে: প্যাকগুলো এখন পরিষ্কারভাবে ভাগ করে সাজানো",
                 "Packs page tidied: packs are now neatly grouped",

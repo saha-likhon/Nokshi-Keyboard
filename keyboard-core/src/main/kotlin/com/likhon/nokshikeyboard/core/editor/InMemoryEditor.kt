@@ -46,6 +46,13 @@ class InMemoryEditor : TextEditor {
         buffer.append(text)
     }
 
+    override fun replaceSurrounding(beforeCount: Int, afterCount: Int, text: CharSequence) {
+        // The cursor is always at the end here, so there is never text after it.
+        composingStart = -1
+        buffer.setLength(maxOf(0, buffer.length - beforeCount))
+        buffer.append(text)
+    }
+
     override fun deleteBackward() {
         composingStart = -1
         buffer.setLength(buffer.length - Deletion.lengthToDelete(buffer))

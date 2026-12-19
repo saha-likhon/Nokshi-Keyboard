@@ -54,6 +54,19 @@ class SettingsIndexTest {
         assertEquals(Destination.SOUND, first("volume sound"))
     }
 
+    @Test fun `new tools are findable`() {
+        assertEquals(Destination.TYPING, first("password generator"))
+        assertEquals(Destination.TYPING, first("password strength"))
+        assertEquals(Destination.TYPING, first("extra spaces"))
+        assertEquals(Destination.TYPING, first("number list"))
+        assertEquals(Destination.TYPING, first("bullet list"))
+        assertEquals(Destination.TYPING, first("math symbol"))
+        assertEquals(Destination.TYPING, first("currency"))
+        assertEquals(Destination.TYPING, first("fraction"))
+        assertEquals(Destination.TYPING, first("ভগ্নাংশ"))
+        assertEquals(Destination.TYPING, first("পাসওয়ার্ড"))
+    }
+
     @Test fun `every screen is reachable by its name`() {
         for (e in SettingsIndex.entries.filter { it.isScreen }) {
             assertTrue(e.en, SettingsIndex.search(e.en).any { it.screen == e.screen })

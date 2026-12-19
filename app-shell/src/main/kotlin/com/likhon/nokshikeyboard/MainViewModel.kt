@@ -281,6 +281,39 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repository.setCornerSymbols(v) }
     }
 
+    // Optional writing tools (v4.0.5, all off by default).
+    fun setPasswordGenerator(v: Boolean) {
+        viewModelScope.launch { repository.setPasswordGenerator(v) }
+    }
+
+    fun setRemoveExtraSpaces(v: Boolean) {
+        viewModelScope.launch { repository.setRemoveExtraSpaces(v) }
+    }
+
+    fun setNumberListMaker(v: Boolean) {
+        viewModelScope.launch { repository.setNumberListMaker(v) }
+    }
+
+    fun setBulletListMaker(v: Boolean) {
+        viewModelScope.launch { repository.setBulletListMaker(v) }
+    }
+
+    fun setMathSymbolPad(v: Boolean) {
+        viewModelScope.launch { repository.setMathSymbolPad(v) }
+    }
+
+    fun setCurrencySymbolPad(v: Boolean) {
+        viewModelScope.launch { repository.setCurrencySymbolPad(v) }
+    }
+
+    fun setFractionHelper(v: Boolean) {
+        viewModelScope.launch { repository.setFractionHelper(v) }
+    }
+
+    fun setPasswordStrengthChecker(v: Boolean) {
+        viewModelScope.launch { repository.setPasswordStrengthChecker(v) }
+    }
+
     fun setKeyFont(v: com.likhon.nokshikeyboard.core.settings.KeyFont) {
         viewModelScope.launch { repository.setKeyFont(v) }
     }

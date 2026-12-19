@@ -150,6 +150,8 @@ data class KeyboardUiState(
     val textStyle: com.likhon.nokshikeyboard.core.tools.TextStyle? = null,
     /** English corner symbols are on: draw the small symbol in each letter key's corner. */
     val cornerSymbols: Boolean = false,
+    /** Optional writing tools the user turned on (all off by default); panels show only these. */
+    val tools: Set<com.likhon.nokshikeyboard.core.tools.ToolFeature> = emptySet(),
 )
 
 /**
@@ -322,6 +324,15 @@ class KeyboardController(
     /** Undo and redo of Nokshi's own edits in this field (see [UndoHistory]). */
     private val history = UndoHistory()
 
+    /** Undo for writing-tool rewrites, which can span the whole field (past the
+     *  ordinary history window and either side of the cursor). */
+    private data class ToolUndo(
+        val start: Int, val original: String, val changed: String,
+        val selBefore: IntRange, val selAfter: IntRange,
+    )
+    private val toolUndo = ArrayDeque<ToolUndo>()
+    private val toolRedo = ArrayDeque<ToolUndo>()
+
     /** Whether the last Undo/Redo was done by Nokshi itself (false: it was passed to the app). */
     var lastUndoHandled: Boolean = false
         private set
@@ -384,6 +395,7 @@ class KeyboardController(
      */
     private val directCommitField: Boolean
         get() = editorField.kind in DIRECT_COMMIT_KINDS || editorField.isPassword ||
+            editorField.isOneTimeCode ||
             (editorField.forceAscii && activeLayout != LayoutId.ENGLISH)
 
     private fun avroCandidates(term: String): AvroCandidates? {
@@ -434,7 +446,8 @@ class KeyboardController(
         // view, so moving from a text field to a number or phone field arrives as a *restart*
         // on that view. A different kind of field is a new field: it gets its own page (the
         // number pad) and layout, as if it had started fresh.
-        val newFieldStarted = !restarting || newField.kind != editorField.kind || newField.isPassword != editorField.isPassword
+        val newFieldStarted = !restarting || newField.kind != editorField.kind || newField.isPassword != editorField.isPassword ||
+            newField.isOneTimeCode != editorField.isOneTimeCode
         editorField = newField
         suggestionGeneration++
         enterClearedContext = null
@@ -460,6 +473,7 @@ class KeyboardController(
             selecting = false
             endSelectSlide()
             history.clear() // undo steps belong to the field they were made in
+            toolUndo.clear(); toolRedo.clear()
         } else {
             dropLostComposition()
         }
@@ -550,6 +564,9 @@ class KeyboardController(
         // Nokshi's own undo history (so Undo works in every app): mark a step before the edit.
         val isUndoRedo = action is KeyAction.Edit && (action.command == EditCommand.UNDO || action.command == EditCommand.REDO)
         if (!isUndoRedo) history.before(undoKindOf(action), appEditor, clock())
+        if (!isUndoRedo && action !is KeyAction.ApplyTextTool && undoKindOf(action) != UndoHistory.Kind.OTHER) {
+            toolUndo.clear(); toolRedo.clear()
+        }
         val undo = undoableCorrection
         undoableCorrection = null
         if (action !is KeyAction.Shift && action !is KeyAction.SwitchPage) offerToAdd = null
@@ -681,16 +698,17 @@ class KeyboardController(
             is KeyAction.SelectLayout -> selectLayout(action.id)
             is KeyAction.PasteText -> {
                 endComposing()
-                editor.commit(action.text)
+                editor.commit(if (directCommitField) asciiDigits(action.text) else action.text)
             }
             is KeyAction.InsertSnippet -> {
                 endComposing()
                 val start = editor.selectionStart()
                 val filled = fillSnippet(action.text)
-                editor.commit(filled.text)
+                editor.commit(if (directCommitField) asciiDigits(filled.text) else filled.text)
                 filled.cursor?.let { at -> if (start >= 0) editor.setSelection(start + at, start + at) }
             }
             is KeyAction.SetTextStyle -> setTextStyle(action.style)
+            is KeyAction.ApplyTextTool -> applyTextTool(action.tool)
             is KeyAction.Shortcut -> runShortcut(action)
             is KeyAction.OpenEmojiTab -> {
                 if (searchPanel != null) endSearch(keepQuery = false)
@@ -700,7 +718,7 @@ class KeyboardController(
             }
             is KeyAction.ReplaceBefore -> {
                 endComposing()
-                editor.replaceBefore(action.count, action.text)
+                editor.replaceBefore(action.count, if (directCommitField) asciiDigits(action.text) else action.text)
             }
             is KeyAction.ExpandSnippet -> expandSnippet(action.shortcut)
             is KeyAction.Edit -> {
@@ -718,7 +736,7 @@ class KeyboardController(
             }
             is KeyAction.InsertDateTime -> {
                 endComposing()
-                editor.commit(formatDateTime(action.kind))
+                editor.commit(if (directCommitField) asciiDigits(formatDateTime(action.kind)) else formatDateTime(action.kind))
             }
             is KeyAction.ShowPanel -> {
                 // Emoji and clipboard toggle: asking for the open one again (the 😊 key, a
@@ -767,7 +785,7 @@ class KeyboardController(
                 if (!voiceComposing) endComposing()
                 voiceComposing = false
                 val text = action.text.trim()
-                if (text.isEmpty()) appEditor.finishComposing() else appEditor.commit("$text ")
+                if (text.isEmpty()) appEditor.finishComposing() else appEditor.commit(if (directCommitField) asciiDigits(text) else "$text ")
             }
             KeyAction.StartCheck -> {
                 if (searchPanel != null) endSearch(keepQuery = false)
@@ -873,7 +891,7 @@ class KeyboardController(
         action is KeyAction.CommitCandidate || action is KeyAction.PasteText || action is KeyAction.InsertSnippet ||
             action is KeyAction.ReplaceBefore || action is KeyAction.ExpandSnippet || action is KeyAction.InsertDateTime ||
             action is KeyAction.InsertEmoji || action is KeyAction.FixIssue || action is KeyAction.FixAllIssues ||
-            action is KeyAction.CommitTranslation -> UndoHistory.Kind.INSERT
+            action is KeyAction.CommitTranslation || action is KeyAction.ApplyTextTool -> UndoHistory.Kind.INSERT
         action is KeyAction.Edit -> when (action.command) {
             EditCommand.CUT, EditCommand.PASTE, EditCommand.DELETE_WORD -> UndoHistory.Kind.INSERT
             else -> UndoHistory.Kind.OTHER
@@ -1199,11 +1217,11 @@ class KeyboardController(
             EditCommand.PASTE -> editor.run(EditorCommand.PASTE)
             // Our own history first (works in every app); otherwise ask the app (Ctrl+Z).
             EditCommand.UNDO -> {
-                lastUndoHandled = !typingInBox && history.undo(appEditor)
+                lastUndoHandled = !typingInBox && (undoTool() || history.undo(appEditor))
                 if (!lastUndoHandled) editor.run(EditorCommand.UNDO)
             }
             EditCommand.REDO -> {
-                lastUndoHandled = !typingInBox && history.redo(appEditor)
+                lastUndoHandled = !typingInBox && (redoTool() || history.redo(appEditor))
                 if (!lastUndoHandled) editor.run(EditorCommand.REDO)
             }
             EditCommand.LEFT -> editor.run(EditorCommand.LEFT, selecting)
@@ -1293,9 +1311,85 @@ class KeyboardController(
      * From the editing panel: with text selected, restyle it (and keep it selected so another
      * style can be tried); with nothing selected, turn styled typing on or off.
      */
+    /**
+     * An optional writing tool (extra spaces, lists, fractions): rewrites the selection;
+     * with nothing selected it takes the whole field, like Copy/Cut do. Never in a
+     * password field, and never while typing into the keyboard's own boxes. The result
+     * stays selected, so the user sees what changed and can undo in the app.
+     */
+    private fun applyTextTool(tool: com.likhon.nokshikeyboard.core.tools.TextTool) {
+        if (typingInBox || editorField.isPassword || editorField.isOneTimeCode) return
+        endComposing()
+        if (editor.hasSelection()) {
+            val start = editor.selectionStart()
+            val span = editor.selectionEnd() - start
+            // Never rewrite a selection we could not read in full: selectedText() is
+            // capped, and committing a capped copy over the whole selection would
+            // delete everything past the cap.
+            if (start < 0 || span <= 0 || span > MAX_TOOL_CHARS) return
+            val selected = editor.selectedText(MAX_TOOL_CHARS).toString()
+            if (selected.length != span) return
+            val changed = com.likhon.nokshikeyboard.core.tools.TextTools.apply(tool, selected)
+            if (changed == selected) return
+            editor.commit(changed)
+            editor.setSelection(start, start + changed.length)
+            toolUndo.addLast(ToolUndo(start, selected, changed, start..start + span, start..start + changed.length))
+            toolRedo.clear()
+            return
+        }
+        // Nothing selected: the whole field. Read it around the cursor and replace it
+        // in place — SELECT_ALL + read-back does not work here, because the app
+        // reports the new selection back asynchronously, after this has already run
+        // (and a no-change tap would have left the whole field selected, so the next
+        // key press would replace everything).
+        val cursor = editor.selectionStart()
+        if (cursor < 0) return
+        val before = editor.textBeforeCursor(MAX_TOOL_CHARS).toString()
+        val after = editor.textAfterCursor(MAX_TOOL_CHARS).toString()
+        // A side that came back full may be truncated; rewriting then would lose text.
+        if (before.length >= MAX_TOOL_CHARS || after.length >= MAX_TOOL_CHARS) return
+        val whole = before + after
+        if (whole.isEmpty()) return
+        val changed = com.likhon.nokshikeyboard.core.tools.TextTools.apply(tool, whole)
+        if (changed == whole) return
+        editor.replaceSurrounding(before.length, after.length, changed)
+        // Map the cursor through the change: apply the tool to the part before it
+        // (a list prefix or collapsed spaces there shift everything after).
+        val at = com.likhon.nokshikeyboard.core.tools.TextTools.apply(tool, before).length
+            .coerceIn(0, changed.length)
+        editor.setSelection(at, at)
+        toolUndo.addLast(ToolUndo(0, whole, changed, cursor..cursor, at..at))
+        toolRedo.clear()
+    }
+
+    private fun undoTool(): Boolean = moveTool(toolUndo, toolRedo, undo = true)
+    private fun redoTool(): Boolean = moveTool(toolRedo, toolUndo, undo = false)
+
+    private fun moveTool(from: ArrayDeque<ToolUndo>, to: ArrayDeque<ToolUndo>, undo: Boolean): Boolean {
+        val step = from.lastOrNull() ?: return false
+        val current = if (undo) step.changed else step.original
+        val target = if (undo) step.original else step.changed
+        val sel = if (undo) step.selBefore else step.selAfter
+        val prevStart = editor.selectionStart(); val prevEnd = editor.selectionEnd()
+        editor.setSelection(step.start, step.start + current.length)
+        if (editor.selectedText(current.length + 1).toString() != current) {
+            if (prevStart >= 0) editor.setSelection(prevStart, prevEnd)
+            from.clear(); to.clear()
+            return false
+        }
+        editor.commit(target)
+        editor.setSelection(sel.first, sel.last)
+        from.removeLast(); to.addLast(step)
+        return true
+    }
+
     private fun setTextStyle(style: com.likhon.nokshikeyboard.core.tools.TextStyle?) {
-        val selected = if (editor.hasSelection()) editor.selectedText().toString() else ""
-        if (selected.isNotEmpty()) {
+        // Same guard as the writing tools: a selection that could not be read in
+        // full (selectedText() is capped) is never rewritten from the capped copy.
+        val span = if (editor.hasSelection()) editor.selectionEnd() - editor.selectionStart() else 0
+        if (span > MAX_TOOL_CHARS) return // selected, but too big to read back in full: do nothing
+        val selected = if (span in 1..MAX_TOOL_CHARS) editor.selectedText(MAX_TOOL_CHARS).toString() else ""
+        if (selected.isNotEmpty() && selected.length == span) {
             val start = editor.selectionStart()
             val styled = if (style == null) {
                 com.likhon.nokshikeyboard.core.tools.TextStyle.plain(selected)
@@ -1428,6 +1522,7 @@ class KeyboardController(
     }
 
     private fun commitCandidate(action: KeyAction.CommitCandidate) {
+        if (editorField.isOneTimeCode) return
         val composition = processor.composition
         if (composition != null) {
             val previous = banglaContextBefore()
@@ -1700,7 +1795,7 @@ class KeyboardController(
         val wanted = settings.autoCapitalize &&
             activeLayout == LayoutId.ENGLISH &&
             page == KeyboardPage.LETTERS &&
-            !editorField.isPassword &&
+            !editorField.isPassword && !editorField.isOneTimeCode &&
             !editor.hasSelection() &&
             editor.isCapsModeAtCursor()
         val before = shift
@@ -1824,6 +1919,16 @@ class KeyboardController(
         emojiSkinTone = settings.emojiSkinTone,
         textStyle = textStyle,
         cornerSymbols = settings.cornerSymbols,
+        tools = buildSet {
+            if (settings.removeExtraSpaces) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.REMOVE_EXTRA_SPACES)
+            if (settings.numberListMaker) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.NUMBER_LIST)
+            if (settings.bulletListMaker) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.BULLET_LIST)
+            if (settings.mathSymbolPad) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.MATH_PAD)
+            if (settings.currencySymbolPad) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.CURRENCY_PAD)
+            if (settings.fractionHelper) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.FRACTION_HELPER)
+            if (settings.passwordGenerator) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.PASSWORD_GENERATOR)
+            if (settings.passwordStrengthChecker) add(com.likhon.nokshikeyboard.core.tools.ToolFeature.PASSWORD_STRENGTH)
+        },
     )
 
     private companion object {
@@ -1855,5 +1960,8 @@ class KeyboardController(
 
         /** Characters read on each side of the cursor for the Check card. */
         const val CHECK_WINDOW = 1500
+
+        /** Most text a writing tool (or a style restyle) will read and rewrite at once. */
+        const val MAX_TOOL_CHARS = 50_000
     }
 }
