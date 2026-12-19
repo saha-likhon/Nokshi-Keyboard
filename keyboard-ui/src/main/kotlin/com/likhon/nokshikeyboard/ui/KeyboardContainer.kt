@@ -1120,7 +1120,13 @@ class KeyboardContainer(
     }
 
     /** Suggestions or tools in the top bar; the lead button switches while suggestions exist. */
+    private var stripModeShown: Pair<Boolean, Boolean>? = null
+
     private fun applyStripMode(hasStrip: Boolean) {
+        // Called on every state render (every keystroke): touch views only on a real change.
+        val mode = hasStrip to toolsWhileTyping
+        if (mode == stripModeShown) return
+        stripModeShown = mode
         val showStrip = hasStrip && !toolsWhileTyping
         stripScroll.visibility = if (showStrip) View.VISIBLE else View.GONE
         idleRow.visibility = if (showStrip) View.GONE else View.VISIBLE
@@ -1198,20 +1204,39 @@ class KeyboardContainer(
      */
     private fun renderStrip(items: List<StripItem>) = traced("Nokshi.strip") { buildStrip(items) }
 
+    // Suggestion cells are reused: the strip changes on nearly every keystroke, and making
+    // fresh TextViews (with autosize setup) each time was part of the heavy typing feel.
+    private val stripCells = ArrayList<TextView>()
+    private val stripDividers = ArrayList<View>()
+
+    private fun stripCell(index: Int): TextView {
+        while (stripCells.size <= index) {
+            stripCells += toolbarText("", 16f).apply {
+                setPadding((14 * density).toInt(), 0, (14 * density).toInt(), 0)
+                minWidth = (56 * density).toInt()
+                // Shrink before truncating: a long suggestion stays whole down to 11sp.
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                    this, 11, 16, 1, TypedValue.COMPLEX_UNIT_SP,
+                )
+            }
+        }
+        return stripCells[index]
+    }
+
+    private fun stripDivider(index: Int): View {
+        while (stripDividers.size <= index) stripDividers += divider()
+        return stripDividers[index]
+    }
+
     private fun buildStrip(items: List<StripItem>) {
         stripRow.removeAllViews()
         val fill = items.size <= 3
         stripScroll.scrollTo(0, 0)
         items.forEachIndexed { i, item ->
-            if (i > 0) stripRow.addView(divider(), LinearLayout.LayoutParams(dividerWidth, (18 * density).toInt()))
-            val cell = toolbarText(item.label, 16f).apply {
-                setPadding((14 * density).toInt(), 0, (14 * density).toInt(), 0)
-                minWidth = (56 * density).toInt()
-                if (item.emphasized) typeface = Typeface.DEFAULT_BOLD
-                // Shrink before truncating: a long suggestion stays whole down to 11sp.
-                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                    this, 11, 16, 1, TypedValue.COMPLEX_UNIT_SP,
-                )
+            if (i > 0) stripRow.addView(stripDivider(i - 1), LinearLayout.LayoutParams(dividerWidth, (18 * density).toInt()))
+            val cell = stripCell(i).apply {
+                text = item.label
+                typeface = if (item.emphasized) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
                 contentDescription = item.label
                 setOnClickListener { onAction(item.action) }
             }

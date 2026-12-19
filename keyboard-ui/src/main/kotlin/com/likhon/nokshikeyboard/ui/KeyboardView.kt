@@ -414,8 +414,13 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (rowsChanged) requestLayout()
         }
         shift = newShift
-        invalidate()
-        if (changed) accessibility.invalidateRoot()
+        // State is published on every keystroke; redrawing all keys each time made typing
+        // feel heavy on slower phones. Only a new layout or shift changes what keys show —
+        // press feedback invalidates just the pressed key (see invalidateCell).
+        if (changed) {
+            invalidate()
+            accessibility.invalidateRoot()
+        }
     }
 
     /** Ends every touch in progress, e.g. when the keyboard is hidden. */
@@ -527,12 +532,27 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
 
     override fun onDraw(canvas: Canvas) = traced("Nokshi.drawKeys") { drawKeys(canvas) }
 
+    private val clipRect = Rect()
+    private val dirtyRect = Rect()
+
+    /** Redraws only [cell] (plus room for its shadow / spring wobble), not the whole grid. */
+    private fun invalidateCell(cell: Cell) {
+        val r = cell.draw
+        val mx = (r.width() * 0.14f + 4 * density).toInt()
+        val my = (r.height() * 0.14f + 4 * density).toInt()
+        invalidate(r.left.toInt() - mx, r.top.toInt() - my, r.right.toInt() + mx, r.bottom.toInt() + my)
+    }
+
     private fun drawKeys(canvas: Canvas) {
         if (press.size != cells.size) resetPress()
         val now = android.os.SystemClock.uptimeMillis()
         val dt = if (lastFrame == 0L) FRAME_MS else (now - lastFrame).coerceIn(0L, 64L).toFloat()
         lastFrame = now
+        // Only keys inside the dirty region are drawn: during a press animation that is
+        // the one pressed key, not all ~40. Press amounts still advance for every key.
+        canvas.getClipBounds(clipRect)
         var animating = false
+        dirtyRect.setEmpty()
         for (i in cells.indices) {
             val cell = cells[i]
             val down = isPressed(cell)
@@ -540,15 +560,26 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (down && a < 1f) a = (a + dt / PRESS_IN_MS).coerceAtMost(1f)
             if (!down && a > 0f) a = (a - dt / PRESS_OUT_MS).coerceAtLeast(0f)
             press[i] = a
-            if ((down && a < 1f) || (!down && a > 0f)) animating = true
-            val e = a * a * (3 - 2 * a) // smoothstep: gentle start and end
             val sp = springiness
+            var keyAnimating = (down && a < 1f) || (!down && a > 0f)
             if (sp != null) {
                 // Bouncy keys: a spring per key squashes it from the top (its base stays put)
                 // and lets it wobble back when released.
                 val target = if (down) 1f else 0f
                 com.likhon.nokshikeyboard.theme.RubberSpring.step(rubberPos, rubberVel, i, target, dt, sp)
-                if (!com.likhon.nokshikeyboard.theme.RubberSpring.settled(rubberPos[i], rubberVel[i], target)) animating = true
+                if (!com.likhon.nokshikeyboard.theme.RubberSpring.settled(rubberPos[i], rubberVel[i], target)) keyAnimating = true
+            }
+            if (keyAnimating) {
+                animating = true
+                val r = cell.draw
+                val mx = (r.width() * 0.14f + 4 * density).toInt()
+                val my = (r.height() * 0.14f + 4 * density).toInt()
+                dirtyRect.union(r.left.toInt() - mx, r.top.toInt() - my, r.right.toInt() + mx, r.bottom.toInt() + my)
+            }
+            val r = cell.draw
+            if (r.right < clipRect.left || r.left > clipRect.right || r.bottom < clipRect.top || r.top > clipRect.bottom) continue
+            val e = a * a * (3 - 2 * a) // smoothstep: gentle start and end
+            if (sp != null) {
                 val s = rubberPos[i]
                 canvas.withScale(
                     com.likhon.nokshikeyboard.theme.RubberSpring.scaleX(s, sp), com.likhon.nokshikeyboard.theme.RubberSpring.scaleY(s, sp),
@@ -559,7 +590,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
                 canvas.withScale(scale, scale, cell.draw.centerX(), cell.draw.centerY()) { drawKey(this, cell, e) }
             }
         }
-        if (animating) postInvalidateOnAnimation() else lastFrame = 0L
+        if (animating) postInvalidateOnAnimation(dirtyRect.left, dirtyRect.top, dirtyRect.right, dirtyRect.bottom)
+        else lastFrame = 0L
     }
 
     /**
@@ -838,7 +870,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             if (!cursorSwipe) emit(KeyAction.Delete)
             handler.postDelayed(p.repeat, REPEAT_START_MS)
         }
-        invalidate()
+        invalidateCell(cell)
     }
 
     /** Handles space-bar and backspace swipes. Returns true if the move was used for a swipe. */
@@ -975,7 +1007,8 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
         handler.removeCallbacks(p.longPress)
         p.cell = next
         startPress(p, next)
-        invalidate()
+        invalidateCell(current)
+        invalidateCell(next)
     }
 
     private fun pointerUp(id: Int) {
@@ -1007,7 +1040,7 @@ class KeyboardView(context: Context, private val palette: KeyboardPalette) : Vie
             return
         }
         popup?.hidePreview()
-        invalidate()
+        if (cell != null) invalidateCell(cell) else invalidate()
         if (p.consumed || cell == null) return
         if (p.swiping) {
             // Space swipe already moved the cursor; a backspace swipe deletes what it selected
