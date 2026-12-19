@@ -710,12 +710,13 @@ open class NokshiImeService : InputMethodService(), LifecycleOwner, SavedStateRe
             noteTypingApp(info.packageName)
             rebuildIfAppearanceChanged()
         }
+        // EditorInfo carries no autofill hints (those live on the target View, which an
+        // IME cannot see), so code boxes are recognised from the hint text alone here.
         controller.onStartInput(
             FieldClassifier.classify(
                 info.inputType,
                 info.imeOptions,
                 hintText = info.hintText,
-                autofillHints = info.autofillHints,
             ),
             restarting,
         )
