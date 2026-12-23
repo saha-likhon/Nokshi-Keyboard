@@ -295,7 +295,7 @@ Keep the lines you reuse under short `@tags`, search and pin what you copied, an
 
 | | |
 |---|---|
-| **Latest version** | **v4.1.0** (versionCode 22) — 12 layouts incl. বর্ণক্রমিক, জাতীয় 2018, Arabic Harakat, Hindi and Urdu, downloadable language packs, OTP suggestions, 160 curated themes |
+| **Latest version** | **v4.1.0** (versionCode 23) — 12 layouts incl. বর্ণক্রমিক, জাতীয় 2018, Arabic Harakat, Hindi and Urdu, downloadable language packs, OTP suggestions, 160 curated themes |
 | **Download APK** | [**NokshiKeyboard-v4.1.0-arm64-v8a.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.1.0) — 23,917,764 bytes (~23 MB), for most phones |
 | **Release page** | [Nokshi Keyboard v4.1.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.1.0) |
 | **All versions** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
