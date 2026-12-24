@@ -139,6 +139,20 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 .bn-sec .meta2{margin-top:20px;font-size:15px;position:relative;font-weight:600}
 .cs{margin:0 0 40px;font-size:20px;max-width:60ch}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* language + theme toggles (lang toggle designed by Claude, 24 Dec 2026) */
+.hdr-btns{display:flex;align-items:center;gap:10px;margin-left:6px}
+.nokshi-lang{--nokshi-red:#B23A22;--nokshi-cream:#FFF3DF;display:inline-flex;align-items:stretch;gap:2px;height:40px;padding:3px;border:1px solid rgba(255,243,223,.65);border-radius:999px;background:rgba(21,23,42,.28);font-family:"Hind Siliguri",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nokshi-lang__opt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0 10px;border-radius:999px;font-size:14px;font-weight:600;line-height:1;color:var(--nokshi-cream);position:relative;transition:background-color .18s ease,color .18s ease}
+.nokshi-lang__opt.is-active{background:var(--nokshi-cream);color:var(--nokshi-red);font-weight:700}
+.nokshi-lang__opt.is-active::after{content:"";position:absolute;left:50%;bottom:4px;width:16px;transform:translateX(-50%);border-bottom:2px dashed rgba(178,58,34,.85)}
+.nokshi-lang:hover .nokshi-lang__opt:not(.is-active){background:rgba(255,243,223,.16)}
+.nokshi-lang:focus-visible,.theme-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,243,223,.65);border-radius:999px;background:rgba(21,23,42,.28);color:#FFF3DF;font-size:17px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.theme-btn:hover{background:rgba(255,243,223,.16)}
+html[data-lang="en"] #bangla,html[data-lang="en"] #bn-new,html[data-lang="en"] #bn-features,html[data-lang="en"] #bn-install,html[data-lang="en"] #bn-faq{display:none}
+html[data-lang="bn"] #whats-new,html[data-lang="bn"] #features,html[data-lang="bn"] #install,html[data-lang="bn"] #faq{display:none}
+@media (max-width:860px){.hdr-btns{margin-left:auto}nav .btn{display:none}.nokshi-lang__opt{min-width:40px;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -146,8 +160,8 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 <a class="skip" href="#features">Skip to content</a>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="brand" href="#top" aria-label="Nokshi Keyboard home"><img src="assets/icon.png" alt="" width="34" height="34" style="border-radius:9px;display:block"><span>নকশী</span></a>
-<ul><li><a href="#whats-new">What’s new</a></li><li><a href="#features">Features</a></li><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li><li><a href="#bangla" lang="bn">বাংলা</a></li></ul>
-<a class="btn sm" data-dl href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v4.1.0/NokshiKeyboard-v4.1.0-arm64-v8a.apk">Download</a>
+<ul><li><a href="#whats-new">What’s new</a></li><li><a href="#features">Features</a></li><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li></ul>
+<a class="btn sm" data-dl href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v4.1.0/NokshiKeyboard-v4.1.0-arm64-v8a.apk">Download</a><span class="hdr-btns"><button class="theme-btn" id="theme-btn" type="button" aria-label="Dark / light mode" title="Dark / light">☾</button><button class="nokshi-lang" id="lang-btn" type="button" aria-pressed="false" aria-label="Language / ভাষা"><span class="nokshi-lang__opt is-active" data-lang="en" lang="en">EN</span><span class="nokshi-lang__opt" data-lang="bn" lang="bn">বাংলা</span></button></span>
 </nav></div></header>
 <main id="top">
 <div class="hero"><svg class="alpbg" viewBox="0 0 200 200" aria-hidden="true"><use href="#alp"/></svg>
@@ -357,6 +371,44 @@ links.forEach(function(a){a.href=apk.browser_download_url;
 if(/v\d+\.\d+\.\d+/.test(a.textContent))a.textContent=a.textContent.replace(/v\d+\.\d+\.\d+/,rel.tag_name);});
 break;}})
 .catch(function(){});})();
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function applyLang(lang){
+    root.setAttribute('data-lang',lang);
+    root.setAttribute('lang',lang==='bn'?'bn':'en');
+    var btn=document.getElementById('lang-btn');
+    if(btn){btn.setAttribute('aria-pressed',String(lang==='bn'));
+      btn.querySelectorAll('.nokshi-lang__opt').forEach(function(o){o.classList.toggle('is-active',o.dataset.lang===lang)});}
+    try{localStorage.setItem('nokshi-lang',lang)}catch(e){}
+  }
+  var start='en';
+  try{start=localStorage.getItem('nokshi-lang')||'en'}catch(e){}
+  if(location.hash==='#bangla'||location.hash.indexOf('#bn-')===0)start='bn';
+  applyLang(start==='bn'?'bn':'en');
+  if(start==='bn'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} window.scrollTo(0,0);}
+  var lb=document.getElementById('lang-btn');
+  if(lb)lb.addEventListener('click',function(){
+    var next=root.getAttribute('data-lang')==='bn'?'en':'bn';
+    applyLang(next);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  var tb=document.getElementById('theme-btn');
+  function applyTheme(t){
+    if(t)root.setAttribute('data-theme',t);else root.removeAttribute('data-theme');
+    if(tb)tb.textContent=(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'☀':'☾';
+    try{if(t)localStorage.setItem('nokshi-theme',t)}catch(e){}
+  }
+  var savedTheme=null;
+  try{savedTheme=localStorage.getItem('nokshi-theme')}catch(e){}
+  applyTheme(savedTheme);
+  if(tb)tb.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(dark?'light':'dark');
+  });
+})();
 </script>
 </body>
 </html>
