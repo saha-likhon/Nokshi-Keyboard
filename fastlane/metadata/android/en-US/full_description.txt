@@ -1,0 +1,5 @@
+Nokshi Keyboard is a free, ad-free Bengali keyboard for Android by a student developer in Bangladesh.
+
+Avro phonetic, Jatiya and Probhat layouts, 160 themes, glide typing, built-in GIF, voice typing and on-device suggestions. No account needed.
+
+Note: GIF search, voice typing, update checks and optional pack downloads use the internet when you use those features. Typing itself works offline, and typed text is not sent anywhere.
