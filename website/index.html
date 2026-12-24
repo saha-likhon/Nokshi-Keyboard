@@ -165,7 +165,7 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 <div class="kb" lang="bn"><b>অ</b><b>আ</b><b>ই</b><b>ঈ</b><b>উ</b><b>ঊ</b><b>এ</b><b>ঐ</b><b>ও</b><b>ক</b><b>খ</b><b>গ</b><b>ঘ</b><b>ঙ</b><b>চ</b><b>ছ</b><b>জ</b><b>ঝ</b><b>ট</b><b>ঠ</b><b>ড</b><b>ঢ</b><b>ণ</b><b>ত</b><b>থ</b><b>দ</b><b>ধ</b><b class="w">বাংলা</b><b class="sp">নকশী কিবোর্ড</b><b class="w">।</b></div>
 </div>
 </div></div>
-<div class="stats" role="region" aria-label="Key numbers"><div class="wrap"><div><b>12</b><span>layouts</span></div><div><b>84</b><span>snippets</span></div><div><b>160</b><span>themes</span></div><div><b>35</b><span>fonts</span></div><div><b>100s</b><span>automated tests</span></div><div><b id="dl-count">153</b><span>downloads</span></div></div></div>
+<div class="stats" role="region" aria-label="Key numbers"><div class="wrap"><div><b>12</b><span>layouts</span></div><div><b>84</b><span>snippets</span></div><div><b>160</b><span>themes</span></div><div><b>35</b><span>fonts</span></div><div><b>100s</b><span>automated tests</span></div><div><b id="dl-count">239</b><span>downloads</span></div></div></div>
 
 <section id="whats-new" class="dark"><div class="wrap">
 <p class="kick">Fresh off the needle</p><h2>What’s new</h2>
@@ -334,15 +334,15 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 </script>
 <script>
 (function(){var el=document.getElementById("dl-count");if(!el)return;
-var KEY="nokshi-dl-count",last=0;
+var KEY="nokshi-dl-count",last=0,good=parseInt(el.textContent.replace(/[^0-9]/g,""),10)||239;
 try{var c=JSON.parse(localStorage.getItem(KEY)||"null");
-if(c&&c.n>0){last=c.t||0;if(c.n>parseInt(el.textContent.replace(/[^0-9]/g,""),10))el.textContent=c.n.toLocaleString("en-US");}}catch(e){}
+if(c&&c.n>0){last=c.t||0;if(c.n>good)good=c.n;el.textContent=good.toLocaleString("en-US");}}catch(e){}
 function upd(){last=Date.now();
 fetch("https://api.github.com/repos/saha-likhon/Nokshi-Keyboard/releases?per_page=100",{headers:{"Accept":"application/vnd.github+json"}})
 .then(function(r){if(!r.ok)throw 0;return r.json()})
 .then(function(rels){var n=0;rels.forEach(function(rel){(rel.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name))n+=a.download_count||0})});
-if(n>0){el.textContent=n.toLocaleString("en-US");
-try{localStorage.setItem(KEY,JSON.stringify({n:n,t:Date.now()}))}catch(e){}}})
+if(n>0){if(n>good)good=n;el.textContent=good.toLocaleString("en-US");
+try{localStorage.setItem(KEY,JSON.stringify({n:good,t:Date.now()}))}catch(e){}}})
 .catch(function(){});}
 upd();setInterval(upd,300000);document.addEventListener("visibilitychange",function(){if(!document.hidden)upd();});})();
 </script>
