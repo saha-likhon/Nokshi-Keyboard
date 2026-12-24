@@ -153,6 +153,21 @@ footer{background:var(--ink);color:var(--ivory);padding:44px 0 36px;font-size:15
 html[data-lang="en"] #bangla,html[data-lang="en"] #bn-new,html[data-lang="en"] #bn-features,html[data-lang="en"] #bn-install,html[data-lang="en"] #bn-faq{display:none}
 html[data-lang="bn"] #whats-new,html[data-lang="bn"] #features,html[data-lang="bn"] #install,html[data-lang="bn"] #faq{display:none}
 @media (max-width:860px){.hdr-btns{margin-left:auto}nav .btn{display:none}.nokshi-lang__opt{min-width:40px;padding:0 8px}}
+
+/* dark/light must change the whole page, hero included */
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"] .hero{background:#14101f}
+:root[data-theme="dark"] .hero .alpbg{color:rgba(242,177,52,.16)}
+:root[data-theme="dark"] .stats{background:#8A2A17;color:#FBF3E4}
+:root[data-theme="dark"] .stats div{border-left-color:rgba(251,243,228,.5)}
+:root[data-theme="dark"] .bn-sec{background:#3a2a12;color:#F5EDDC}
+:root[data-theme="dark"] .bn-sec .pull{color:#F2B134}
+:root[data-theme="dark"] .bn-sec li{border-bottom-color:rgba(245,237,220,.5)}
+:root[data-theme="dark"] .bn-sec .btn{background:#F2B134;color:#15172A;box-shadow:5px 5px 0 #B23A22}
+:root[data-theme="dark"] .install{background:#241016}
+:root[data-theme="dark"] .lay li:hover{background:#F2B134;color:#15172A}
+:root[data-theme="light"] body{background:#F5EDDC;color:#15172A}
 </style>
 </head>
 <body>
@@ -403,6 +418,7 @@ break;}})
   }
   var savedTheme=null;
   try{savedTheme=localStorage.getItem('nokshi-theme')}catch(e){}
+  try{var q=new URLSearchParams(location.search);if(q.get('theme')==='dark'||q.get('theme')==='light')savedTheme=q.get('theme');if(q.get('lang')==='bn'||q.get('lang')==='en')applyLang(q.get('lang'));}catch(e){}
   applyTheme(savedTheme);
   if(tb)tb.addEventListener('click',function(){
     var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
