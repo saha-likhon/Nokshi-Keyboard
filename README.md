@@ -25,6 +25,14 @@ A free, ad-free Bangla keyboard for Android. No account. Your typing stays on yo
 
 **Get it:** [GitHub Releases — v4.1.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.1.0) · [BengalLaunch](https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd) · [itch.io](https://rakeshsahalikhon.itch.io/nokshi-keyboard) · [SourceForge](https://sourceforge.net/projects/nokshi-keyboard/)
 
+<p align="center">
+  <a href="https://store.appforshare.io/apps/com.likhon.nokshikeyboard"><img src="https://img.shields.io/badge/Also%20on-AppForShare-174B36?style=for-the-badge" alt="Also on AppForShare"></a>
+  <a href="https://www.opensourceplaystore.com/app/nokshi-keyboard/"><img src="https://img.shields.io/badge/Also%20on-Open%20Source%20Play%20Store-2E7D32?style=for-the-badge" alt="Also on Open Source Play Store"></a>
+  <a href="https://appteka.store/app/571r353016"><img src="https://img.shields.io/badge/Also%20on-Appteka-6A1B9A?style=for-the-badge" alt="Also on Appteka"></a>
+  <a href="https://www.producthunt.com/products/nokshi-keyboard"><img src="https://img.shields.io/badge/Also%20on-Product%20Hunt-DA552F?style=for-the-badge" alt="Also on Product Hunt"></a>
+  <a href="https://github.com/pcqpcq/open-source-android-apps"><img src="https://img.shields.io/badge/Also%20on-pcqpcq%20list-0A0A0C?style=for-the-badge" alt="Also on pcqpcq list"></a>
+</p>
+
 **New in v4.1.0:** 10 new collected themes with credits (160 total), much lighter/smoother typing, verification-code digits fixed (WhatsApp/Gmail), built-in GIFs with no setup, a password generator, and 7 optional writing tools (off by default, explained in Bangla in Settings). Signed APKs for all four ABIs, plus `SHA256SUMS.txt`, are attached to the [v4.1.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.1.0). **Community:** [Facebook Page](https://www.facebook.com/profile.php?id=61597336420119) · [Facebook Group](https://www.facebook.com/groups/3657172294461142) · [Telegram](https://t.me/nokshikeyboard)
 
 ---
