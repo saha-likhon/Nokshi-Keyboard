@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.2.0 — 28 Dec 2026
+
+- Glide typing for Bangla and Avro too (when glide is on): slide over জাতীয়, প্রভাত, বর্ণক্রমিক / বাংলা (বাংলাদেশ) or Avro letters to write Bangla words, with alternatives in the strip.
+- New optional tools, all off by default with Bangla explanations in Settings: phrase suggestions; find & replace in the editing panel; actions for selected text (call, message, open link, email); smart paste (paste only the OTP/code, number, link, email or amount part of a clip); money amount in words (15000 tk → পনেরো হাজার টাকা); send an emoji as a sticker (long-press an emoji).
+- Remember the last layout for each app (optional, off by default).
+- Hold Enter can now open clipboard, voice typing or GIFs, not only emoji (choose in Settings).
+- Corner-letter hold time slider now goes down to 40 ms.
+- 3 new themes: Christmas Candy (Collected from zilluzion), Retro 95 (Collected from Majid Khan) and Pixel Grass (original). Total themes 160 → 163.
+- Suggestions: everyday Bangla, English and Banglish daily-word lists added to ranking.
+- versionName 4.2.0, versionCode 24.
+
+## 4.1.0 — 22 Dec 2026
+
+- Much lighter APK: about 37 MB → 22.8 MB. The colour-emoji font and the English/Banglish next-word models moved out of the APK into core packs (emoji-font-v410.zip, models-en-banglish-v410.zip) that the app downloads itself in the background with retry and fallback; the Bangla model stays in the APK, so the core Bangla keyboard works fully offline. Older phones (below Android 13) never download the emoji pack and keep using their system emoji font.
+- Glide typing (beta) for English and Banglish: slide a finger over the letters to write a word. Off by default; turn it on in Settings.
+- 6 new jewel glass themes (Ruby, Jade, Cobalt, Amethyst, Teal and Amber glass) in the Liquid glass group, replacing 6 weaker themes (Fjord, Vanilla, Matcha, Bubblegum, Periwinkle, Crystal lavender, which fall back to their closest remaining theme). Still 160 themes in total.
+- Theme share codes: a theme can be turned into a share code and restored from someone else's code.
+- Banglish suggestions polished: short shorthand (kmn, tmr and the like) and digit shorthand are understood properly, and emoji hints match better.
+- Privacy wording corrected: what you type is never sent anywhere, and exactly what leaves the phone for GIFs, voice, updates and pack downloads is stated clearly.
+- versionName 4.1.0, versionCode 23.
+
 ## 4.0.5 — 19 Dec 2026
 
 - Ten collected themes in their own Collected section, with credits: Victory 71, Pocket Capsule, FontBD, Bidroho, Cyber Neon 3D, Retro 8bit, Avocado, Mocha Latte and Pastel Macaron (Collected from Borno Keyboard), and Orbit (Orbit Theme collected from Orbit Board). Still 160 themes in total; ten glass variants were removed and fall back to their base themes.
