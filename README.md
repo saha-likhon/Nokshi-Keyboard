@@ -8,13 +8,13 @@
 A free, ad-free Bangla keyboard for Android. No account. Your typing stays on your phone.</p>
 
 <p align="center">
-  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0"><img src="https://img.shields.io/badge/Download-APK%20v4.2.0-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download APK v4.2.0"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0"><img src="https://img.shields.io/badge/Download-APK%20v4.3.0-A83232?style=for-the-badge&logo=android&logoColor=white" alt="Download APK v4.3.0"></a>
   <a href="https://getnokshi.asf.run/"><img src="https://img.shields.io/badge/Website-getnokshi.asf.run-174B36?style=for-the-badge" alt="Website"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases"><img src="https://img.shields.io/github/downloads/saha-likhon/Nokshi-Keyboard/total?label=downloads&color=6E8A2C" alt="Downloads"></a>
-  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0"><img src="https://img.shields.io/badge/release-v4.2.0-B5C94A" alt="Latest release v4.2.0"></a>
+  <a href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0"><img src="https://img.shields.io/badge/release-v4.3.0-B5C94A" alt="Latest release v4.3.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/saha-likhon/Nokshi-Keyboard?color=4E6120" alt="License"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-174B36" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/ads-none-A83232" alt="No ads">
@@ -23,7 +23,7 @@ A free, ad-free Bangla keyboard for Android. No account. Your typing stays on yo
 
 **Nokshi Keyboard** is a Bangla-first keyboard for Android: Avro phonetic, জাতীয়, প্রভাত and more, with smart suggestions, emoji and GIFs, 163 themes and 84 ready-made snippets — completely free, with no ads and no account. It works offline, and what you type never leaves your phone.
 
-**Get it:** [GitHub Releases — v4.2.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0) · [BengalLaunch](https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd) · [itch.io](https://rakeshsahalikhon.itch.io/nokshi-keyboard) · [SourceForge](https://sourceforge.net/projects/nokshi-keyboard/)
+**Get it:** [GitHub Releases — v4.3.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0) · [BengalLaunch](https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd) · [itch.io](https://rakeshsahalikhon.itch.io/nokshi-keyboard) · [SourceForge](https://sourceforge.net/projects/nokshi-keyboard/)
 
 <p align="center">
   <a href="https://store.appforshare.io/apps/com.likhon.nokshikeyboard"><img src="https://img.shields.io/badge/Also%20on-AppForShare-174B36?style=for-the-badge" alt="Also on AppForShare"></a>
@@ -33,7 +33,7 @@ A free, ad-free Bangla keyboard for Android. No account. Your typing stays on yo
   <a href="https://github.com/pcqpcq/open-source-android-apps"><img src="https://img.shields.io/badge/Also%20on-pcqpcq%20list-0A0A0C?style=for-the-badge" alt="Also on pcqpcq list"></a>
 </p>
 
-**New in v4.2.0:** Bangla glide typing on the জাতীয়, প্রভাত, বর্ণক্রমিক, বাংলা (বাংলাদেশ) and অভ্র layouts; new optional tools (off by default, explained in Bangla in Settings) — phrase suggestions, find & replace, actions on selected text (call, message, link, email), smart paste (OTP/code, number, link, email and money parts), taka amounts in words (15000 tk → পনেরো হাজার টাকা) and emoji stickers on long-press; optional per-app layout memory; hold Enter to pick clipboard, voice or GIF; key hold time adjustable down to 40 ms; 3 new themes — Christmas Candy (credit: zilluzion), Retro 95 (credit: Majid Khan) and Pixel Grass (original) — 163 themes in all; daily-word lists added. Signed APKs for all four ABIs, plus `SHA256SUMS.txt`, are attached to the [v4.2.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0). **Community:** [Facebook Page](https://www.facebook.com/profile.php?id=61597336420119) · [Facebook Group](https://www.facebook.com/groups/3657172294461142) · [Telegram](https://t.me/nokshikeyboard)
+**New in v4.3.0:** capitalization cycle (select English text, press Shift: Title Case → UPPERCASE → lowercase); clipboard with Recent on top and Pinned below, pinned items editable; cleaner top bar with the globe key on by default; newest emoji on Android 8+ via the downloaded emoji font, one font across panel, suggestions and stickers, sticker delete; কার joining fix; customisable full-stop bar (keys, order, size, rows, borders); settings export/import; What's new and update-notes card; keyboard height reset; editing panel in two tabs; Settings → Logs; English-only panel labels. Signed APKs for all four ABIs, plus `SHA256SUMS.txt`, are attached to the [v4.3.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0). **Community:** [Facebook Page](https://www.facebook.com/profile.php?id=61597336420119) · [Facebook Group](https://www.facebook.com/groups/3657172294461142) · [Telegram](https://t.me/nokshikeyboard)
 
 ---
 
@@ -79,6 +79,16 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
 ---
 
 ## 🆕 What's new
+
+### v4.3.0 — clipboard, emoji, settings (1 Jan 2027)
+
+- **Capitalization cycle** — select English text and press Shift: Title Case → UPPERCASE → lowercase.
+- **Clipboard** — Recent on top, Pinned below; pinned items can be edited.
+- **Cleaner top bar** — globe key on by default.
+- **Newest emoji on Android 8+** — downloaded emoji font, one font in panel, suggestions and stickers; stickers can be deleted.
+- **কার fix** and a **customisable full-stop bar** (keys, order, size, rows, borders).
+- **Settings export/import**, **What's new + update-notes card**, **keyboard height reset**.
+- **Editing panel in two tabs**, **Settings → Logs**, English-only panel labels.
 
 ### v4.2.0 — Bangla glide typing, smart tools, 163 themes (28 Dec 2026)
 
@@ -239,7 +249,7 @@ When you open the app, **VEXON** — a friendly white ghost — greets you with 
 ### 👆 Gestures — learn them once, use them everywhere
 
 - ↔️ **Hold space, then slide** — move the cursor through your text without lifting your thumb.
-- 🔄 **Hold the language button, then slide** — pick a layout from the strip above it; double-tap to jump back to the last one.
+- 🔄 **Hold the globe key, then slide** — pick a layout from the strip above it; double-tap to jump back to the last one.
 - ✂️ **Hold Enter and slide** — select text, sideways or up and down, by whole Bangla letters with their kar.
 - 👆 **Key shortcuts** — give any key a swipe, hold or double-tap shortcut of your own.
 - 🎓 **Learn gestures** — a “Learn gestures” card at the top of the home page teaches every gesture with short lessons, animations and a practice pad.
@@ -316,33 +326,33 @@ Keep the lines you reuse under short `@tags`, search and pin what you copied, an
 
 ---
 
-## ⬇️ Download Nokshi Keyboard APK (v4.2.0)
+## ⬇️ Download Nokshi Keyboard APK (v4.3.0)
 
 | | |
 |---|---|
-| **Latest version** | **v4.2.0** (versionCode 24) — 12 layouts incl. বর্ণক্রমিক, জাতীয় 2018, Arabic Harakat, Hindi and Urdu, downloadable language packs, OTP suggestions, 163 curated themes |
-| **Download APK** | [**NokshiKeyboard-v4.2.0-arm64-v8a.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0) — 24,002,568 bytes (~24.0 MB), for most phones |
-| **Release page** | [Nokshi Keyboard v4.2.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0) |
+| **Latest version** | **v4.3.0** (versionCode 33) — 12 layouts incl. বর্ণক্রমিক, জাতীয় 2018, Arabic Harakat, Hindi and Urdu, downloadable language packs, OTP suggestions, 163 curated themes |
+| **Download APK** | [**NokshiKeyboard-v4.3.0-arm64-v8a.apk**](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0) — 24,061,828 bytes (~24.1 MB), for most phones |
+| **Release page** | [Nokshi Keyboard v4.3.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0) |
 | **All versions** | [Releases](https://github.com/saha-likhon/Nokshi-Keyboard/releases) |
 | **Package** | `com.likhon.nokshikeyboard` |
 | **Requires** | Android 8.0 (Oreo) or newer |
 | **Price** | Free, no ads, no subscription, no account |
 
-**Which file do I download?** Most phones: `NokshiKeyboard-v4.2.0-arm64-v8a.apk`. Older 32-bit phones: the `armeabi-v7a` file. Emulators: `x86_64` / `x86`. The in-app updater picks the right file for your phone automatically. See [Download & install](#install) below for the install steps.
+**Which file do I download?** Most phones: `NokshiKeyboard-v4.3.0-arm64-v8a.apk`. Older 32-bit phones: the `armeabi-v7a` file. Emulators: `x86_64` / `x86`. The in-app updater picks the right file for your phone automatically. See [Download & install](#install) below for the install steps.
 
 ### Verify the download
 
-- **SHA-256 (arm64-v8a):** `3fa999725cdad9e5a2c21ccd5c6311d8f9b0a8e398fe21f22081d97640a8785d`
-- See `SHA256SUMS.txt` on the [v4.2.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0) for all four ABI checksums. The in-app updater checks this file before installing an update, so it is published with every release.
+- **SHA-256 (arm64-v8a):** `f30bc21ff15854139b824949b48c51d288828a57e684049ac3f3f4d492e0c366`
+- See `SHA256SUMS.txt` on the [v4.3.0 release page](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0) for all four ABI checksums. The in-app updater checks this file before installing an update, so it is published with every release.
 
-> **No uninstall needed.** v4.2.0 is signed with the same key as earlier versions, so it updates in place — just install it over your current version. Your words, settings, snippets and themes stay.
+> **No uninstall needed.** v4.3.0 is signed with the same key as earlier versions, so it updates in place — just install it over your current version. Your words, settings, snippets and themes stay.
 
 <a id="install"></a>
 
 ### How to install
 
 1. Tap **Download APK** at the top of this page.
-2. Open the downloaded `NokshiKeyboard-v4.2.0-arm64-v8a.apk` file.
+2. Open the downloaded `NokshiKeyboard-v4.3.0-arm64-v8a.apk` file.
 3. If Android asks, allow installing from your browser/files app.
 4. Open **Nokshi Keyboard**, follow the 3-step setup, and turn the keyboard on in Settings.
 5. Switch to it from any keyboard with the globe/switch key. ⌨️
@@ -350,9 +360,9 @@ Keep the lines you reuse under short `@tags`, search and pin what you copied, an
 <details>
 <summary><b>If the install is blocked</b></summary>
 
-- **“App not installed”** — first uninstall any older Nokshi Keyboard that was signed with a different key (versions before v1.0.3 used a different signing key), then install v4.2.0 fresh. From v1.0.3 onwards every version uses the same key, so future updates install over the old version.
+- **“App not installed”** — first uninstall any older Nokshi Keyboard that was signed with a different key (versions before v1.0.3 used a different signing key), then install v4.3.0 fresh. From v1.0.3 onwards every version uses the same key, so future updates install over the old version.
 - **“Install blocked / unknown sources”** — allow installing from your browser or files app when Android asks, then try again.
-- **“Parse error”** — the download may be incomplete. Check the file is 24,002,568 bytes and matches the SHA-256 above, then download it again.
+- **“Parse error”** — the download may be incomplete. Check the file is 24,061,828 bytes and matches the SHA-256 above, then download it again.
 
 </details>
 
@@ -373,7 +383,7 @@ Keep the lines you reuse under short `@tags`, search and pin what you copied, an
 ### Switch layouts
 
 - Tap the globe / language key to switch to the next layout.
-- Hold the language button and slide to pick one from the strip; double-tap it to jump back to the last layout.
+- Hold the globe key and slide to pick one from the strip; double-tap it to jump back to the last layout.
 - Turn layouts on or off in Settings, and change their order. Avro, Jatiya, Probhat, বাংলা (বাংলাদেশ), Banglish, English and Sanskrit can all be on at once.
 
 ### Hidden characters and symbols
@@ -432,7 +442,7 @@ Everything in Nokshi Keyboard, in one place. The [Features](#features) section a
 <details>
 <summary><b>Is Nokshi Keyboard really free?</b></summary>
 
-Yes. Free, no ads, no subscription, no locked features. Download the APK from the [v4.2.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0) — nothing to pay, ever.
+Yes. Free, no ads, no subscription, no locked features. Download the APK from the [v4.3.0 release](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0) — nothing to pay, ever.
 
 </details>
 
@@ -646,7 +656,7 @@ Nokshi Keyboard is open source under the [Apache License 2.0](LICENSE). Free to 
 ### ইনস্টল করবেন যেভাবে
 
 1. উপরে **Download APK**-এ ট্যাপ করুন।
-2. ডাউনলোড করা `NokshiKeyboard-v4.2.0-arm64-v8a.apk` ফাইলটি খুলুন।
+2. ডাউনলোড করা `NokshiKeyboard-v4.3.0-arm64-v8a.apk` ফাইলটি খুলুন।
 3. ফোন অনুমতি চাইলে ব্রাউজার/ফাইল অ্যাপ থেকে ইনস্টল করতে দিন।
 4. **নকশী কিবোর্ড** খুলে ৩ ধাপের সেটআপ শেষ করুন, তারপর Settings থেকে কিবোর্ডটি চালু করুন।
 5. যেকোনো কিবোর্ড থেকে গ্লোব/বদল বোতামে ট্যাপ করে এটাতে আসুন। ⌨️
@@ -774,7 +784,7 @@ Android 8.0 (Oreo) বা তার উপরের যেকোনো ভার
 
 </details>
 
-ডাউনলোড: [সর্বশেষ রিলিজ v4.2.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.2.0) · ওয়েবসাইট: [getnokshi.asf.run](https://getnokshi.asf.run/) · টেলিগ্রাম: [t.me/nokshikeyboard](https://t.me/nokshikeyboard)
+ডাউনলোড: [সর্বশেষ রিলিজ v4.3.0](https://github.com/saha-likhon/Nokshi-Keyboard/releases/tag/v4.3.0) · ওয়েবসাইট: [getnokshi.asf.run](https://getnokshi.asf.run/) · টেলিগ্রাম: [t.me/nokshikeyboard](https://t.me/nokshikeyboard)
 
 ## Support · সাপোর্ট
 

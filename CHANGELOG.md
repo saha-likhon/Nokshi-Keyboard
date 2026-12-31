@@ -1,5 +1,40 @@
 # Changelog
 
+## 4.3.0 — 1 Jan 2027
+
+- Capitalization cycle: select English text and press Shift — Title Case, then UPPERCASE, then lowercase, then round again. The selection stays selected.
+- Clipboard layout: recent copies on top, pinned items in their own section below (keyboard panel and the app's clipboard screen).
+- Pinned items can be edited where they sit (long-press → Edit in the panel, edit button in the app); the edit is saved to the same pinned entry.
+- Top bar cleaned: no language switch in the top bar. The bottom-row globe key is on by default now (a saved on/off choice is kept); space-bar swipe in the Ridmik look and gesture shortcuts still switch layouts.
+- Modern emoji: a "New · নতুন" section in the emoji panel surfaces the Emoji 15–17 additions; the panel's draw check now also considers the downloaded colour-emoji pack font, so the newest emoji are no longer hidden on phones with an older system font. Android 10–12 now downloads the CBDT bitmap build of the same font in the background (SHA-256 verified, like the other packs), so the new faces show there too — in the panel and in emoji suggestions; until it lands, and below Android 10, the system font is used as before.
+- Kaomoji readable on dark themes: panel text (kaomoji faces, tab labels) now picks a colour that contrasts with its chip, so on the Black theme it no longer sits black-on-black looking like empty space.
+- Kar fix: ক, a mistaken space, delete the space, then a kar (া ি ী ু ূ ৃ ে ৈ ো ৌ) now joins properly (কা) — the consonant cluster and kar are committed together.
+- Long-press punctuation bar never runs off the screen: choices wrap into two rows when one row is too wide, first choices (including ? !) in the bottom row nearest the finger. Rows now flow away from the key's side too, so on the full-stop key ? and ! sit above the finger instead of at the far end of the bar.
+- Recent emoji stay put while the emoji panel is open: tapping one no longer moves it to the front under your finger, so the same emoji can be tapped again and again. The new order shows when the panel is reopened.
+- Translate box cursor: tap or drag in the text to place the cursor in an earlier word and fix it there; typing, backspace and paste act at the cursor, not only at the end.
+- Privacy fixes before release: the settings DataStore is now excluded from Android cloud backup and device transfer, like the typing-history database already was; downloadable font packs are verified against a pinned SHA-256 hash before they are installed; the dead next-word-prediction setting (it changed nothing) is removed.
+- Docs: README now says globe key instead of the old language button; the website privacy policy covers pack downloads, ML Kit model downloads, prayer location and notification permissions; the website snippet count now includes the Winter pack (84 in all).
+- Settings export/import: Backup & restore now also has Export settings / Import settings — a file with only your settings (now including winter snowfall, prayer notifications/city and the emoji font name), nothing else. A full backup can be used for Import settings too, and a settings file given to Restore says so instead of failing.
+- What's new on the home screen, and the update card now shows the release notes: tap "Update available" to read what changed before tapping Update. The redirect fallback for update checks also pointed at a wrong APK file name (with the tag's "v"); fixed.
+- Keyboard height reset: Size & layout can put both heights back to 100%. Settings pages tidied: smaller page titles and descriptions, bigger choice buttons, shorter explanations (Bangla and English).
+- One emoji font everywhere: once the emoji pack has landed it draws every emoji in the panel and suggestion strip, old and new alike, so a custom emoji font no longer leaves the newest emoji in the system style.
+- Kaomoji readable in Recent too: kaomoji faces in Recent, Favourites and search results now use a colour readable on dark themes (they drew black before), at a size that fits the cell.
+- Full-stop bar customisation (Settings → Typing & gestures → Full-stop bar): choose which punctuation keys it holds and their order, the bar's size, 1/2/3 rows, and key borders like the main keyboard. Default unchanged (? ! nearest the finger, two rows); the choices travel with settings export/import.
+- Suggestion-strip emoji now really use the pack font: a TextView typeface left emoji in the system style on Android 11, so strip emoji are drawn with the pack font (bitmap) like the panel.
+- Emoji font on Android 8+: the CBDT pack now serves Android 8–12 (was 10–12); downloads resume where they stopped, fall back to a mirror host (same pinned SHA-256), and the panel shows a status line with a Retry button. Settings → Packs also shows the emoji font state with a manual Download/Retry.
+- Your own emoji font wins: adding a .ttf now changes the panel, suggestion strip and stickers at once, even after the pack font has landed; removing it returns to the pack font.
+- Emoji stickers draw with your font, then the pack font, then the system font — only a font that has the glyph — so a sticker no longer arrives as a blank box; if none can draw it yet, it says so instead of sending.
+- Stickers can be deleted: long-press a sticker in the panel and confirm (in-panel bar, no dialog crash from the keyboard window).
+- Editing panel split into two tabs — Edit (cursor, select, copy/cut/paste) and Insert & Style (date/time, text styles, tools) — tap or swipe between them, so buttons stay big at small keyboard heights.
+- Full-stop bar keys are separate boxes with gaps, like the main keyboard's letter keys, and its shadow no longer falls inside the box below.
+- Panel labels are English only: Edit, Insert & Style, Recent, Pinned, Search emoji and the other tab/button labels no longer carry Bangla beside them.
+- Every emoji the same visible size: emoji are drawn measured by their ink box and scaled to match, so the newest ZWJ emoji (e.g. the head-shaking faces) no longer draw tiny beside full-size neighbours in the panel, suggestion strip or stickers. The head-shaking faces also really take that path now: their arrow parts (↔/↕) were missing from the emoji-only check, so the panel mistook them for kaomoji and drew them as small plain text — the same fix covers ©️ ®️ ™️ ℹ️ Ⓜ️, arrow/symbol emoji, keycaps and subdivision flags.
+- Emoji panel layout: compact search/category/mode rows, the category row folds away while scrolling, and GIFs show whole (fit, smaller cells) instead of cropped — the top block no longer eats the panel.
+- Emoji size by painted pixels: the head-shaking faces still drew tiny because the colour font reported a full-size box while painting small inside it; emoji are now measured from the painted pixels and scaled to match in the panel, strip and stickers.
+- GIF topic bar (Trending/Recent/Haha…) folds away while scrolling and returns at the top, like the emoji category row.
+- Settings → Logs: an on-phone debug log (emoji font/draw, cache, GIF panel) that can be viewed and copied when reporting a problem; no key or password is ever logged.
+- versionName 4.3.0, versionCode 33. Icon and all 163 themes unchanged.
+
 ## 4.2.0 — 28 Dec 2026
 
 - Glide typing for Bangla and Avro too (when glide is on): slide over জাতীয়, প্রভাত, বর্ণক্রমিক / বাংলা (বাংলাদেশ) or Avro letters to write Bangla words, with alternatives in the strip.
