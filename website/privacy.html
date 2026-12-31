@@ -70,11 +70,11 @@ footer a{color:var(--ivory)}
 <header><div class="wrap"><nav aria-label="Main">
 <a class="brand" href="" aria-label="Nokshi Keyboard home"><img src="assets/icon.png" alt="" width="34" height="34" style="border-radius:9px;display:block"><span>নকশী</span></a>
 <ul><li><a href="./#whats-new">What’s new</a></li><li><a href="./#features">Features</a></li><li><a href="./#install">Install</a></li><li><a href="./#faq">FAQ</a></li><li><a href="./#bangla" lang="bn">বাংলা</a></li></ul>
-<a class="btn sm" data-dl href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v4.2.0/NokshiKeyboard-v4.2.0-arm64-v8a.apk">Download</a>
+<a class="btn sm" data-dl href="https://github.com/saha-likhon/Nokshi-Keyboard/releases/download/v4.3.0/NokshiKeyboard-v4.3.0-arm64-v8a.apk">Download</a>
 </nav></div></header>
 <main><div class="wrap article">
 <h1>Privacy Policy — Nokshi Keyboard</h1>
-<p class="muted">Last updated: 13 December 2026 · Developer: Rakesh Saha Likhon · Contact: <a href="mailto:sahalikhon.official@gmail.com">sahalikhon.official@gmail.com</a></p>
+<p class="muted">Last updated: 30 December 2026 · Developer: Rakesh Saha Likhon · Contact: <a href="mailto:sahalikhon.official@gmail.com">sahalikhon.official@gmail.com</a></p>
 
 <p>Nokshi Keyboard is a free Android keyboard for Bengali typing. It has no user account and shows no ads.</p>
 
@@ -85,11 +85,13 @@ footer a{color:var(--ivory)}
 <ul>
 <li><strong>GIF search:</strong> when you search for GIFs, only your GIF search words are sent to the GIF service in use (KLIPY by default, or GIPHY if you add your own GIPHY key). Those services handle that request under their own privacy policies.</li>
 <li><strong>Update check:</strong> the app checks GitHub for a newer Nokshi Keyboard release. No typed text is sent with that check.</li>
+<li><strong>Pack downloads:</strong> the app downloads its core pack (suggestion models and the colour-emoji font), and language and font packs you choose, from GitHub. Each download is checked against a pinned SHA-256 hash before it is used. No typed text is sent with these downloads.</li>
+<li><strong>Translation and proofreading models:</strong> offline translation and spelling/grammar checking use Google ML Kit on the device. The first time you use them, ML Kit may download its language/proofreading model from Google; after that they work offline and your text is processed on the device.</li>
 <li><strong>Voice typing:</strong> if you use voice typing, speech recognition is provided by your device's speech service, which may process audio under its own policy.</li>
 </ul>
 
 <h2>Prayer-time notifications</h2>
-<p>Prayer times are calculated on the device for the city you choose. This feature is off by default and can be turned on or off in Settings.</p>
+<p>Prayer times are calculated on the device for the city you choose. This feature is off by default and can be turned on or off in Settings. If you turn it on and allow location, the app reads your device's last-known coarse location on the device only, to pick the right city — the location is not sent anywhere. Prayer and update notifications use the notification permission, and a boot permission lets prayer alarms be rescheduled after the phone restarts.</p>
 
 <h2>Data collection and sharing</h2>
 <p>The developer does not collect, sell or share your personal data, typed text, clipboard contents or contacts. Nokshi Keyboard does not require an account.</p>
@@ -102,7 +104,7 @@ footer a{color:var(--ivory)}
 
 <hr>
 <h2 lang="bn">বাংলায় সংক্ষেপে</h2>
-<p lang="bn">নকশী কিবোর্ডে কোনো অ্যাকাউন্ট লাগে না, বিজ্ঞাপন নেই। টাইপিং, সাজেশন, বানান ঠিক করা, অনুবাদ, ক্লিপবোর্ড, স্নিপেট, থিম আর নামাজের সময়ের হিসাব ফোনেই হয়—আপনার লেখা ডেভেলপারের কাছে পাঠানো হয় না। শুধু GIF খুঁজলে খোঁজার শব্দগুলো GIF সার্ভিসে যায়, আর আপডেট চেকের জন্য GitHub-এ অনুরোধ যায়। নামাজের নোটিফিকেশন ডিফল্টে বন্ধ থাকে।</p>
+<p lang="bn">নকশী কিবোর্ডে কোনো অ্যাকাউন্ট লাগে না, বিজ্ঞাপন নেই। টাইপিং, সাজেশন, বানান ঠিক করা, অনুবাদ, ক্লিপবোর্ড, স্নিপেট, থিম আর নামাজের সময়ের হিসাব ফোনেই হয়—আপনার লেখা ডেভেলপারের কাছে পাঠানো হয় না। শুধু GIF খুঁজলে খোঁজার শব্দগুলো GIF সার্ভিসে যায়; আপডেট চেক আর pack (সাজেশন মডেল, emoji/font pack) নামানোর জন্য GitHub-এ অনুরোধ যায়, প্রতিটা download hash দিয়ে যাচাই হয়। অনুবাদ/বানান যাচাইয়ের ML Kit মডেল প্রথমবার Google থেকে নামতে পারে, তারপর ফোনেই চলে। নামাজের নোটিফিকেশন ডিফল্টে বন্ধ থাকে; চালু করে অনুমতি দিলে location শুধু ফোনেই পড়া হয়, কোথাও পাঠানো হয় না।</p>
 <p><a href="./">← Nokshi Keyboard</a></p>
 </div></main>
 <footer><div class="wrap"><p class="mid">Made in Bangladesh <span lang="bn">· বাংলাদেশে তৈরি</span></p><div class="foot"><div><a href="https://github.com/saha-likhon/Nokshi-Keyboard">GitHub</a><a href="https://www.bengallaunch.com/p/nokshi-keyboard-nkshii-kibordd">BengalLaunch</a><a href="https://rakeshsahalikhon.itch.io/nokshi-keyboard">itch.io</a><a href="https://sourceforge.net/projects/nokshi-keyboard/">SourceForge</a><a href="https://www.facebook.com/profile.php?id=61597336420119">Facebook Page</a><a href="https://www.facebook.com/groups/3657172294461142">Facebook Group</a><a href="https://t.me/nokshikeyboard">Telegram</a><a href="mailto:sahalikhon.official@gmail.com">sahalikhon.official@gmail.com</a></div><div>Free · No ads · Offline</div></div><div style="margin-top:14px"><a href="blog/best-bangla-keyboard.html">সেরা বাংলা কিবোর্ড কোনটি? ফ্রি বাংলা কিবোর্ড ডাউনলোড গাইড</a> · <a href="blog/avro-bangla-typing-guide.html">অভ্র দিয়ে বাংলা লেখার গাইড</a> · <a href="blog/bangla-juktakkhor-guide.html">বাংলা যুক্তাক্ষর লেখার গাইড</a> · <a href="blog/nokshi-faq.html">FAQ ও সমস্যার সমাধান</a> · <a href="privacy.html">Privacy Policy</a></div></div></footer>
