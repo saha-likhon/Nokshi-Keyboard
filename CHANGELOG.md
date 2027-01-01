@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.1 — 1 Jan 2027
+- Offline voice typing in Bangla and English — download the voice engine and model from Settings to use it fully offline. 
+- 160 themes, including 4 new professional themes, with a theme store for browsing and applying themes. 
+- Snippet packs with a Mine page for your own snippets. 
+- Next-word prediction and accent letters. 
+- A single "Nokshi Keyboard" input method entry. 
+- Bug fixes and improvements.
+
 ## 4.3.0 — 1 Jan 2027
 
 - Capitalization cycle: select English text and press Shift — Title Case, then UPPERCASE, then lowercase, then round again. The selection stays selected.
